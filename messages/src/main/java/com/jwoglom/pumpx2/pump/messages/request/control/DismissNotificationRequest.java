@@ -9,7 +9,9 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.response.control.DismissNotificationResponse;
 import com.jwoglom.pumpx2.pump.messages.response.currentStatus.AlertStatusResponse;
 
-// Tandem app (TDCBleKit): AAMAcknowledgeRequest (opcode 184, CONTROL)
+/**
+ * <p>Named {@code AAMAcknowledgeRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-72,
     size=6,

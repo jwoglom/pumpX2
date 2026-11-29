@@ -11,7 +11,9 @@ import com.jwoglom.pumpx2.pump.messages.response.control.ChangeTimeDateResponse;
 
 import java.time.Instant;
 
-// Tandem app (TDCBleKit): SetPumpTimeRequest (opcode 214, CONTROL)
+/**
+ * <p>Named {@code SetPumpTimeRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-42,
     size=4,

@@ -10,8 +10,9 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.BolusPermissionCh
 
 /**
  * TODO: causes an ErrorResponse!
+ *
+ * <p>Named {@code BolusPermissionChangeInfoRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): BolusPermissionChangeInfoRequest (opcode 168, CURRENT_STATUS)
 @MessageProps(
     opCode=-88, // 168
     size=2,

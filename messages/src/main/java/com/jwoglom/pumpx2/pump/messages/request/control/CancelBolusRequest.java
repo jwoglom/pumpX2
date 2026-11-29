@@ -13,8 +13,9 @@ import com.jwoglom.pumpx2.pump.messages.response.control.CancelBolusResponse;
  * also known as BolusTerminationRequest.
  * Can be used on boluses which are initiated from the phone as well as the pump.
  * Works for extended boluses.
+ *
+ * <p>Named {@code TerminateBolusRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): TerminateBolusRequest (opcode 160, CONTROL)
 @MessageProps(
     opCode=-96,
     size=4, // 28 with 24 byte padding

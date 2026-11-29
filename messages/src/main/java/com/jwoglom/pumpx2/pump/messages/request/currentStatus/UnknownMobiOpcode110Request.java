@@ -10,7 +10,9 @@ import com.jwoglom.pumpx2.pump.messages.models.KnownApiVersion;
 import com.jwoglom.pumpx2.pump.messages.models.SupportedDevices;
 import com.jwoglom.pumpx2.pump.messages.response.currentStatus.UnknownMobiOpcode110Response;
 
-// Tandem app (TDCBleKit): PumpStatusRequest (opcode 110, CURRENT_STATUS)
+/**
+ * <p>Named {@code PumpStatusRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=110,
     size=0,

@@ -8,17 +8,14 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.response.currentStatus.CGMInfoStringsResponse;
 
 /**
- * Requests the CGM transmitter info strings (firmware/hardware versions, IDs) from the pump.
+ * Requests the CGM transmitter info strings (firmware/hardware versions, IDs) from the pump. Distinct
+ * from {@link com.jwoglom.pumpx2.pump.messages.request.currentStatus.CGMHardwareInfoRequest}.
  *
- * <p>Discovered in the Tandem Mobi / t:slim X2 apps (TDCBleKit name {@code CGMInfoStrings}). Distinct
- * from the existing {@code CGMHardwareInfo} message. Not previously modelled by pumpx2.
- *
- * <p>Opcode 134 request / 135 response (CURRENT_STATUS) is firm. The request appears to carry no
- * cargo.
+ * <p>Named {@code CGMInfoStringsRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit); not
+ * previously modelled by pumpx2. The request carries no cargo.
  */
-// Tandem app (TDCBleKit) name: CGMInfoStringsRequest
 @MessageProps(
-    opCode=-122, // 134
+    opCode=-122,
     size=0,
     type=MessageType.REQUEST,
     characteristic=Characteristic.CURRENT_STATUS,

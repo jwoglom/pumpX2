@@ -9,13 +9,12 @@ import com.jwoglom.pumpx2.pump.messages.request.control.ExerciseControlRequest;
 /**
  * Acknowledgement of {@link ExerciseControlRequest}.
  *
- * <p>Discovered in the Tandem Mobi / t:slim X2 apps (TDCBleKit name {@code ExerciseControl}). Opcode
- * 247 (CONTROL) is firm. TODO (needs packet capture to confirm): modelled as a one-byte status
- * response; confirm its size/meaning before relying on it.
+ * <p>Named {@code ExerciseControlResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit); not
+ * previously modelled by pumpx2. Modelled as a one-byte status acknowledgement; the exact size is
+ * not yet confirmed against a packet capture.
  */
-// Tandem app (TDCBleKit) name: ExerciseControlResponse
 @MessageProps(
-    opCode=-9, // 247
+    opCode=-9,
     size=1,
     variableSize=true,
     type=MessageType.RESPONSE,

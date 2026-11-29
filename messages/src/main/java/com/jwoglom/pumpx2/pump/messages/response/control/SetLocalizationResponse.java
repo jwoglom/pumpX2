@@ -9,13 +9,12 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetLocalizationRequest;
 /**
  * Acknowledgement of {@link SetLocalizationRequest}.
  *
- * <p>Discovered in the Tandem Mobi / t:slim X2 apps (TDCBleKit name {@code SetLocalization}). Opcode
- * 139 (CONTROL) is firm. TODO (needs packet capture to confirm): modelled as the usual one-byte
- * control status response; confirm the status byte's size/meaning before relying on it.
+ * <p>Named {@code SetLocalizationResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit); not
+ * previously modelled by pumpx2. Modelled as a one-byte status acknowledgement; the exact size is
+ * not yet confirmed against a packet capture.
  */
-// Tandem app (TDCBleKit) name: SetLocalizationResponse
 @MessageProps(
-    opCode=-117, // 139
+    opCode=-117,
     size=1,
     variableSize=true,
     type=MessageType.RESPONSE,

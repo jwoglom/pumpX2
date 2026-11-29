@@ -9,7 +9,9 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.KnownApiVersion;
 import com.jwoglom.pumpx2.pump.messages.response.control.SetG6TransmitterIdResponse;
 
-// Tandem app (TDCBleKit): SetCGMTransmitterIDRequest (opcode 176, CONTROL)
+/**
+ * <p>Named {@code SetCGMTransmitterIDRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-80,
     size=16,

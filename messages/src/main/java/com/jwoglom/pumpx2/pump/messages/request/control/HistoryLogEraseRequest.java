@@ -7,20 +7,15 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.response.control.HistoryLogEraseResponse;
 
 /**
- * Erases the pump's history logs.
+ * Erases the pump's history logs. Appears to be a service/factory command and is destructive; it is
+ * not part of any normal user flow.
  *
- * <p>Discovered in the Tandem Mobi / t:slim X2 apps (TDCBleKit name {@code HistoryLogErase}). This
- * appears to be a service/factory command and is <b>destructive</b> (it clears stored history logs);
- * it is not part of any normal user flow. Not previously modelled by pumpx2.
- *
- * <p>Opcode 234 request / 235 response (CONTROL) is firm. TODO (needs packet capture to confirm):
- * the app's Swift type metadata showed no stored request fields, so this is modelled as an empty
- * (erase-all) command — confirm whether it instead takes a log range/selector before use.
- * {@code variableSize=true} keeps parsing lenient if it does carry cargo.
+ * <p>Named {@code HistoryLogEraseRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit); not
+ * previously modelled by pumpx2. The app exposes no request fields, so this is modelled as an empty
+ * (erase-all) command; whether it instead takes a log range is not yet confirmed.
  */
-// Tandem app (TDCBleKit) name: HistoryLogEraseRequest
 @MessageProps(
-    opCode=-22, // 234
+    opCode=-22,
     size=0,
     variableSize=true,
     type=MessageType.REQUEST,

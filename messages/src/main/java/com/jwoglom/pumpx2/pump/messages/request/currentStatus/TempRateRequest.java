@@ -6,7 +6,9 @@ import com.jwoglom.pumpx2.pump.messages.MessageType;
 import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.response.currentStatus.TempRateResponse;
 
-// Tandem app (TDCBleKit): TempRateStatusRequest (opcode 42, CURRENT_STATUS)
+/**
+ * <p>Named {@code TempRateStatusRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=42,
     size=0,

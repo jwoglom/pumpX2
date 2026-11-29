@@ -11,23 +11,20 @@ import com.jwoglom.pumpx2.pump.messages.request.control.FuelGaugeDataRequest;
 /**
  * Battery fuel-gauge readings, in reply to {@link FuelGaugeDataRequest}.
  *
- * <p>Discovered in the Tandem Mobi / t:slim X2 apps (TDCBleKit name {@code FuelGaugeData}).
+ * <p>Named {@code FuelGaugeDataResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit); not
+ * previously modelled by pumpx2.
  *
- * <p>Cargo layout (8 bytes, little-endian) — confirmed from the app's Swift type metadata (the four
- * stored properties and their exact widths were read at runtime via Frida; the technique was
- * validated against {@code LocalizationResponse}, whose metadata sizes reproduce pumpx2's known
- * 7-byte layout):
- * <pre>
+ * Cargo layout (8 bytes, little-endian):
  *   [0-1] batteryVoltage          uint16
  *   [2-3] batteryCurrent          int16   (signed; negative while charging)
  *   [4-5] remainingChargeCapacity uint16
  *   [6-7] fullChargeCapacity      uint16
- * </pre>
- * TODO (needs packet capture to confirm): the units (mV / mA / mAh assumed) are not yet verified.
+ *
+ * The field names and widths were read from the app's Swift type metadata. The units (mV / mA / mAh
+ * assumed) are not yet confirmed.
  */
-// Tandem app (TDCBleKit): FuelGaugeDataResponse (opcode 209, CONTROL)
 @MessageProps(
-    opCode=-47, // 209
+    opCode=-47,
     size=8,
     type=MessageType.RESPONSE,
     characteristic=Characteristic.CONTROL,
@@ -57,7 +54,7 @@ public class FuelGaugeDataResponse extends Message {
         Validate.isTrue(raw.length == props().size());
         this.cargo = raw;
         this.batteryVoltage = Bytes.readShort(raw, 0);
-        this.batteryCurrent = (short) Bytes.readShort(raw, 2); // signed int16
+        this.batteryCurrent = (short) Bytes.readShort(raw, 2);
         this.remainingChargeCapacity = Bytes.readShort(raw, 4);
         this.fullChargeCapacity = Bytes.readShort(raw, 6);
     }
@@ -70,22 +67,18 @@ public class FuelGaugeDataResponse extends Message {
             Bytes.firstTwoBytesLittleEndian(fullChargeCapacity));
     }
 
-    /** Battery voltage (uint16; units assumed mV, unconfirmed). */
     public int getBatteryVoltage() {
         return batteryVoltage;
     }
 
-    /** Battery current (signed int16; negative while charging; units assumed mA, unconfirmed). */
     public int getBatteryCurrent() {
         return batteryCurrent;
     }
 
-    /** Remaining charge capacity (uint16; units assumed mAh, unconfirmed). */
     public int getRemainingChargeCapacity() {
         return remainingChargeCapacity;
     }
 
-    /** Full charge capacity (uint16; units assumed mAh, unconfirmed). */
     public int getFullChargeCapacity() {
         return fullChargeCapacity;
     }

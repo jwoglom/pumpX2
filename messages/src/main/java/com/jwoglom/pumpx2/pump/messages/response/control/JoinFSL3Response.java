@@ -16,8 +16,9 @@ import com.jwoglom.pumpx2.pump.messages.request.control.JoinFSL3Request;
  *   raw[1]: statusType (uint8)
  *
  * Derived from the decompiled t:connect Android app (JoinFSL3Response, opcode 121).
+ *
+ * <p>Named {@code StartLibre3SensorResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): StartLibre3SensorResponse (opcode 121, CONTROL)
 @MessageProps(
     opCode=121,
     size=2,

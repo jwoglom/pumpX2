@@ -1,28 +1,23 @@
 package com.jwoglom.pumpx2.pump.messages.request.control;
 
 import com.jwoglom.pumpx2.pump.messages.bluetooth.Characteristic;
-import com.jwoglom.pumpx2.pump.messages.helpers.Bytes;
 import com.jwoglom.pumpx2.pump.messages.Message;
 import com.jwoglom.pumpx2.pump.messages.MessageType;
 import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.response.control.SetLocalizationResponse;
 
 /**
- * Sets the pump's localization (glucose unit of measure, language and region).
+ * Sets the pump's localization (glucose unit of measure, language and region). The control-side
+ * setter counterpart of the read-only {@link com.jwoglom.pumpx2.pump.messages.request.currentStatus.LocalizationRequest}.
  *
- * <p>Discovered in the Tandem Mobi / t:slim X2 apps (TDCBleKit name {@code SetLocalization}). This
- * is the CONTROL-characteristic setter counterpart of the existing read-only
- * {@code LocalizationRequest}/{@code LocalizationResponse} (currentStatus opcode 166).
+ * <p>Named {@code SetLocalizationRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit); not
+ * previously modelled by pumpx2.
  *
- * <p>The opcode (138 request / 139 response) was read directly from the app's control opcode table
- * and is firm. TODO (needs packet capture to confirm): the cargo layout below is inferred from the
- * read-side {@code LocalizationResponse} ({@code glucoseUOM}, {@code languageSelected},
- * {@code regionSetting}; the languages-available bitmask is read-only and assumed omitted here).
- * Confirm the exact settable fields before use. {@code variableSize=true} keeps parsing lenient.
+ * Cargo layout is inferred from the read-side LocalizationResponse (glucoseUOM, languageSelected,
+ * regionSetting, each uint8) and is not yet confirmed against a packet capture.
  */
-// Tandem app (TDCBleKit) name: SetLocalizationRequest
 @MessageProps(
-    opCode=-118, // 138
+    opCode=-118,
     size=3,
     variableSize=true,
     type=MessageType.REQUEST,

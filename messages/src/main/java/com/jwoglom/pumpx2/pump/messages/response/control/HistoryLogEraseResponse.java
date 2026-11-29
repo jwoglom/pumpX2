@@ -9,13 +9,12 @@ import com.jwoglom.pumpx2.pump.messages.request.control.HistoryLogEraseRequest;
 /**
  * Acknowledgement of {@link HistoryLogEraseRequest}.
  *
- * <p>Discovered in the Tandem Mobi / t:slim X2 apps (TDCBleKit name {@code HistoryLogErase}). Opcode
- * 235 (CONTROL) is firm. TODO (needs packet capture to confirm): modelled as a one-byte status
- * response; confirm its size/meaning before relying on it.
+ * <p>Named {@code HistoryLogEraseResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit); not
+ * previously modelled by pumpx2. Modelled as a one-byte status acknowledgement; the exact size is
+ * not yet confirmed against a packet capture.
  */
-// Tandem app (TDCBleKit) name: HistoryLogEraseResponse
 @MessageProps(
-    opCode=-21, // 235
+    opCode=-21,
     size=1,
     variableSize=true,
     type=MessageType.RESPONSE,

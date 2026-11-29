@@ -8,7 +8,9 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.request.control.EnterChangeCartridgeModeRequest;
 
-// Tandem app (TDCBleKit): ChangeCartridgeResponse (opcode 145, CONTROL)
+/**
+ * <p>Named {@code ChangeCartridgeResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-111,
     size=1,

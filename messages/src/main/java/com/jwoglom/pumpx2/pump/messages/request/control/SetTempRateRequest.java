@@ -12,8 +12,9 @@ import com.jwoglom.pumpx2.pump.messages.response.control.SetTempRateResponse;
 
 /**
  * Sets a temp rate for basal delivery. Note that ControlIQ must be off before setting a temp rate.
+ *
+ * <p>Named {@code SetTemporaryBasalRateRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): SetTemporaryBasalRateRequest (opcode 164, CONTROL)
 @MessageProps(
     opCode=-92,
     size=6, // 30 with signed

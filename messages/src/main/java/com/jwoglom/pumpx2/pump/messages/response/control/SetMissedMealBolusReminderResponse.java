@@ -8,7 +8,9 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.request.control.SetMissedMealBolusReminderRequest;
 
-// Tandem app (TDCBleKit): SetPumpMissedMealBolusReminderResponse (opcode 219, CONTROL)
+/**
+ * <p>Named {@code SetPumpMissedMealBolusReminderResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-37,
     size=1,

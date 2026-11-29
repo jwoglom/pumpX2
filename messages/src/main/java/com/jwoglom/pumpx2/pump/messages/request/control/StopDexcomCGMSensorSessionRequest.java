@@ -9,8 +9,9 @@ import com.jwoglom.pumpx2.pump.messages.response.control.StopDexcomCGMSensorSess
 
 /**
  * Stop either G6 or G7 active CGM sensor session.
+ *
+ * <p>Named {@code StopCGMSessionRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): StopCGMSessionRequest (opcode 180, CONTROL)
 @MessageProps(
     opCode=-76,
     size=0,

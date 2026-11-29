@@ -12,7 +12,9 @@ import java.math.BigInteger;
 import java.util.Set;
 import java.util.TreeSet;
 
-// Tandem app (TDCBleKit): PumpSupportedFeaturesResponse (opcode 161, CURRENT_STATUS)
+/**
+ * <p>Named {@code PumpSupportedFeaturesResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-95,
     size=6,

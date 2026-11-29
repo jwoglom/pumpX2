@@ -18,8 +18,9 @@ import org.apache.commons.lang3.Validate;
  *   [4]   alertType         uint8   - 0=HIGH, 1=LOW
  *   [5]   enableAlert       uint8   - 0=disabled, 1=enabled
  *   [6]   bitmask           uint8   - change bitmask (bits: 0=enabled, 1=threshold, 2=repeatDuration)
+ *
+ * <p>Named {@code SetCGMHighLowAlertRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): SetCGMHighLowAlertRequest (opcode 194, CONTROL)
 @MessageProps(
     opCode=-62,
     size=7,

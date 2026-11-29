@@ -7,7 +7,9 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.helpers.Bytes;
 import com.jwoglom.pumpx2.pump.messages.request.currentStatus.HomeScreenMirrorRequest;
 
-// Tandem app (TDCBleKit): HomeScreenGUIResponse (opcode 57, CURRENT_STATUS)
+/**
+ * <p>Named {@code HomeScreenGUIResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=57,
     size=9,

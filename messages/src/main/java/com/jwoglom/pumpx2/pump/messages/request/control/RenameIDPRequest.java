@@ -11,8 +11,9 @@ import com.jwoglom.pumpx2.pump.messages.response.control.RenameIDPResponse;
 
 /**
  * Updates the Insulin Delivery Profile with the given idpId with a new profile name.
+ *
+ * <p>Named {@code SetIdpNameRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): SetIdpNameRequest (opcode 168, CONTROL)
 @MessageProps(
     opCode=-88,
     size=19,

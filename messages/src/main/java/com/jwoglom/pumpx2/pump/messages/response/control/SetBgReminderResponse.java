@@ -8,7 +8,9 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.request.control.SetBgReminderRequest;
 
-// Tandem app (TDCBleKit): SetPumpBGReminderResponse (opcode 217, CONTROL)
+/**
+ * <p>Named {@code SetPumpBGReminderResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-39,
     size=1,

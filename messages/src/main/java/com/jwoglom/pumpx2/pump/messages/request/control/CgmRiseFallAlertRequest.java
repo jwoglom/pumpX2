@@ -17,8 +17,9 @@ import org.apache.commons.lang3.Validate;
  *   [1]  enable     uint8  - 0=disabled, 1=enabled
  *   [2]  mgPerDl    uint8  - rate threshold in mg/dL/min
  *   [3]  bitmask    uint8  - change bitmask (bits: 0=enabled, 1=minValue)
+ *
+ * <p>Named {@code SetCGMRiseFallAlertRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): SetCGMRiseFallAlertRequest (opcode 196, CONTROL)
 @MessageProps(
     opCode=-60,
     size=4,

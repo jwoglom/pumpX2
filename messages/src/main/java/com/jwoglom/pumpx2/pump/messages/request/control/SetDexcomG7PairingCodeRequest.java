@@ -8,7 +8,9 @@ import com.jwoglom.pumpx2.pump.messages.MessageType;
 import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.response.control.SetDexcomG7PairingCodeResponse;
 
-// Tandem app (TDCBleKit): StartG7SensorRequest (opcode 252, CONTROL)
+/**
+ * <p>Named {@code StartG7SensorRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-4,
     size=8, // +24

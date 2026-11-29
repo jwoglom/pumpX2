@@ -11,7 +11,9 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetPumpSoundsRequest;
 
 import java.math.BigInteger;
 
-// Tandem app (TDCBleKit): SetAnnunciationSettingsResponse (opcode 229, CONTROL)
+/**
+ * <p>Named {@code SetAnnunciationSettingsResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-27,
     size=1,

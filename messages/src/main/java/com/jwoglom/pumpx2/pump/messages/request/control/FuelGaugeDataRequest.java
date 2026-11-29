@@ -10,15 +10,11 @@ import com.jwoglom.pumpx2.pump.messages.response.control.FuelGaugeDataResponse;
 /**
  * Requests the battery fuel-gauge readings from the pump.
  *
- * <p>Discovered in the Tandem Mobi / t:slim X2 apps (TDCBleKit), where this message pair is named
- * {@code FuelGaugeData}. Not previously modelled by pumpx2.
- *
- * <p>The opcode (208 request / 209 response, CONTROL characteristic) was read directly from the
- * app's control-message opcode table and is firm. The request appears to carry no cargo.
+ * <p>Named {@code FuelGaugeDataRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit); not
+ * previously modelled by pumpx2. The request carries no cargo.
  */
-// Tandem app (TDCBleKit) name: FuelGaugeDataRequest
 @MessageProps(
-    opCode=-48, // 208
+    opCode=-48,
     size=0,
     type=MessageType.REQUEST,
     characteristic=Characteristic.CONTROL,

@@ -9,21 +9,15 @@ import com.jwoglom.pumpx2.pump.messages.request.currentStatus.CGMInfoStringsRequ
 /**
  * CGM transmitter info strings, in reply to {@link CGMInfoStringsRequest}.
  *
- * <p>Discovered in the Tandem Mobi / t:slim X2 apps (TDCBleKit name {@code CGMInfoStrings}). The
- * app's Swift type metadata (mock response layout) exposes six string-valued properties, in this
- * order: {@code transmitterFwVersion, transmitterHwVersion, transmitterBleHwId, transmitterSwNumber,
- * pairingCode, serialNumber}.
- *
- * <p>Opcode 135 (CURRENT_STATUS) is firm. Runtime inspection of the app's Swift metadata (via Frida)
- * shows these six properties are each a byte array ({@code [UInt8]}), so the on-wire total length is
- * variable. TODO (needs packet capture to confirm): the per-field encoding (fixed-width vs
- * length-prefixed vs NUL-terminated) is still unknown. For now the raw cargo is retained and
- * {@link #getRawCargo()} exposes it; typed accessors should be added once the encoding is captured.
- * {@code variableSize=true} keeps parsing lenient.
+ * <p>Named {@code CGMInfoStringsResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit); not
+ * previously modelled by pumpx2. The app's Swift metadata exposes six byte-array fields
+ * (transmitterFwVersion, transmitterHwVersion, transmitterBleHwId, transmitterSwNumber, pairingCode,
+ * serialNumber), so the on-wire length is variable. The per-field encoding is not yet confirmed, so
+ * the raw cargo is retained via {@link #getRawCargo()}; typed accessors should be added once a packet
+ * capture confirms the layout.
  */
-// Tandem app (TDCBleKit) name: CGMInfoStringsResponse
 @MessageProps(
-    opCode=-121, // 135
+    opCode=-121,
     size=0,
     variableSize=true,
     type=MessageType.RESPONSE,
@@ -39,7 +33,6 @@ public class CGMInfoStringsResponse extends Message {
 
     public void parse(byte[] raw) {
         this.cargo = raw;
-        // TODO: decode the six string fields once the on-wire string encoding is confirmed.
     }
 
     public byte[] getRawCargo() {

@@ -12,7 +12,9 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetActiveIDPRequest;
 
 import java.math.BigInteger;
 
-// Tandem app (TDCBleKit): ActivateIdpResponse (opcode 237, CONTROL)
+/**
+ * <p>Named {@code ActivateIdpResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-19,
     size=1,

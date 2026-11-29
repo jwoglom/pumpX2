@@ -9,7 +9,9 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.request.control.SetMaxBolusLimitRequest;
 
-// Tandem app (TDCBleKit): SetGlobalMaxBolusResponse (opcode 135, CONTROL)
+/**
+ * <p>Named {@code SetGlobalMaxBolusResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-121,
     size=1,

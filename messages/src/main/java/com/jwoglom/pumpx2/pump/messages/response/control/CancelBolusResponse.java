@@ -11,8 +11,9 @@ import com.jwoglom.pumpx2.pump.messages.request.control.CancelBolusRequest;
 
 /**
  * also known as BolusTerminationResponse
+ *
+ * <p>Named {@code TerminateBolusResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): TerminateBolusResponse (opcode 161, CONTROL)
 @MessageProps(
     opCode=-95,
     size=5, // 29 with 24 byte padding

@@ -14,8 +14,9 @@ import com.jwoglom.pumpx2.pump.messages.request.control.BolusPermissionReleaseRe
  * Returns whether the bolus for which permission was requested by the pump could have its permission
  * be successfully released. Doesn't appear to do anything user-facing, but probably closes out the
  * potential bolus in the history logs.
+ *
+ * <p>Named {@code ReleaseBolusPermissionResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): ReleaseBolusPermissionResponse (opcode 241, CONTROL)
 @MessageProps(
     opCode=-15,
     size=1,

@@ -17,8 +17,9 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetSensorTypeRequest;
  *
  * Derived from the decompiled Tandem Mobi Android app:
  *   SetCGMSensorTypeResponse (C2884c case 24)
+ *
+ * <p>Named {@code SetCGMSensorTypeResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): SetCGMSensorTypeResponse (opcode 193, CONTROL)
 @MessageProps(
     opCode=-63,
     size=2,

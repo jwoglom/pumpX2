@@ -8,7 +8,9 @@ import com.jwoglom.pumpx2.pump.messages.MessageType;
 import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.response.control.PlaySoundResponse;
 
-// Tandem app (TDCBleKit): FindMyPumpRequest (opcode 244, CONTROL)
+/**
+ * <p>Named {@code FindMyPumpRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-12,
     size=0,

@@ -14,8 +14,9 @@ import com.jwoglom.pumpx2.pump.messages.response.control.FillCannulaResponse;
  * Fill cannula. Precondition: insulin must be suspended.
  *
  * primeSize is in milliunits.
+ *
+ * <p>Named {@code PrimeCannulaRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): PrimeCannulaRequest (opcode 152, CONTROL)
 @MessageProps(
     opCode=-104,
     size=2, // +24

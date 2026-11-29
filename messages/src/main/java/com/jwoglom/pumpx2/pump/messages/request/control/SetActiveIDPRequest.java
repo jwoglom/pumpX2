@@ -11,8 +11,9 @@ import com.jwoglom.pumpx2.pump.messages.response.control.SetActiveIDPResponse;
 
 /**
  * Activates an Insulin Delivery Profile (aka profile).
+ *
+ * <p>Named {@code ActivateIdpRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
-// Tandem app (TDCBleKit): ActivateIdpRequest (opcode 236, CONTROL)
 @MessageProps(
     opCode=-20,
     size=2,

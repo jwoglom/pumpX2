@@ -8,7 +8,9 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.request.control.CgmOutOfRangeAlertRequest;
 
-// Tandem app (TDCBleKit): SetCGMOutOfRangeAlertResponse (opcode 199, CONTROL)
+/**
+ * <p>Named {@code SetCGMOutOfRangeAlertResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-57,
     size=1,
