@@ -301,283 +301,299 @@
 <span class="source-line-no">284</span><span id="line-284">import com.jwoglom.pumpx2.pump.messages.response.control.SetPumpSoundsResponse;</span>
 <span class="source-line-no">285</span><span id="line-285">import com.jwoglom.pumpx2.pump.messages.request.control.SetPumpAlertSnoozeRequest;</span>
 <span class="source-line-no">286</span><span id="line-286">import com.jwoglom.pumpx2.pump.messages.response.control.SetPumpAlertSnoozeResponse;</span>
-<span class="source-line-no">287</span><span id="line-287">// IMPORT_END</span>
-<span class="source-line-no">288</span><span id="line-288">import com.jwoglom.pumpx2.shared.L;</span>
-<span class="source-line-no">289</span><span id="line-289"></span>
-<span class="source-line-no">290</span><span id="line-290">import com.jwoglom.pumpx2.shared.Hex;</span>
-<span class="source-line-no">291</span><span id="line-291">import org.apache.commons.lang3.tuple.Pair;</span>
-<span class="source-line-no">292</span><span id="line-292"></span>
-<span class="source-line-no">293</span><span id="line-293">import java.util.HashMap;</span>
-<span class="source-line-no">294</span><span id="line-294">import java.util.HashSet;</span>
-<span class="source-line-no">295</span><span id="line-295">import java.util.Map;</span>
-<span class="source-line-no">296</span><span id="line-296">import java.util.Set;</span>
-<span class="source-line-no">297</span><span id="line-297"></span>
-<span class="source-line-no">298</span><span id="line-298">public enum Messages {</span>
-<span class="source-line-no">299</span><span id="line-299">    API_VERSION(ApiVersionRequest.class, ApiVersionResponse.class),</span>
-<span class="source-line-no">300</span><span id="line-300">    CENTRAL_CHALLENGE(CentralChallengeRequest.class, CentralChallengeResponse.class), // legacy</span>
-<span class="source-line-no">301</span><span id="line-301">    JPAKE_ROUND1A(Jpake1aRequest.class, Jpake1aResponse.class), // jpake</span>
-<span class="source-line-no">302</span><span id="line-302">    PUMP_CHALLENGE(PumpChallengeRequest.class, PumpChallengeResponse.class), // legacy</span>
-<span class="source-line-no">303</span><span id="line-303">    JPAKE_ROUND1B(Jpake1bRequest.class, Jpake1bResponse.class), // jpake</span>
-<span class="source-line-no">304</span><span id="line-304">    JPAKE_ROUND2(Jpake2Request.class, Jpake2Response.class), // jpake</span>
-<span class="source-line-no">305</span><span id="line-305">    JPAKE_3_SESSION_KEY(Jpake3SessionKeyRequest.class, Jpake3SessionKeyResponse.class), // jpake</span>
-<span class="source-line-no">306</span><span id="line-306">    JPAKE_4_KEY_CONFIRMATION(Jpake4KeyConfirmationRequest.class, Jpake4KeyConfirmationResponse.class), // jpake</span>
-<span class="source-line-no">307</span><span id="line-307">    ALARM_STATUS(AlarmStatusRequest.class, AlarmStatusResponse.class),</span>
-<span class="source-line-no">308</span><span id="line-308">    ALERT_STATUS(AlertStatusRequest.class, AlertStatusResponse.class),</span>
-<span class="source-line-no">309</span><span id="line-309">    CGM_HARDWARE_INFO(CGMHardwareInfoRequest.class, CGMHardwareInfoResponse.class),</span>
-<span class="source-line-no">310</span><span id="line-310">    CONTROL_IQ_IOB(ControlIQIOBRequest.class, ControlIQIOBResponse.class),</span>
-<span class="source-line-no">311</span><span id="line-311">    NON_CONTROL_IQ_IOB(NonControlIQIOBRequest.class, NonControlIQIOBResponse.class),</span>
-<span class="source-line-no">312</span><span id="line-312">    PUMP_FEATURES(PumpFeaturesV1Request.class, PumpFeaturesV1Response.class),</span>
-<span class="source-line-no">313</span><span id="line-313">    PUMP_GLOBALS(PumpGlobalsRequest.class, PumpGlobalsResponse.class),</span>
-<span class="source-line-no">314</span><span id="line-314">    PUMP_SETTINGS(PumpSettingsRequest.class, PumpSettingsResponse.class),</span>
-<span class="source-line-no">315</span><span id="line-315">    CGM_STATUS(CGMStatusRequest.class, CGMStatusResponse.class),</span>
-<span class="source-line-no">316</span><span id="line-316">    CURRENT_BATTERY_V1(CurrentBatteryV1Request.class, CurrentBatteryV1Response.class),</span>
-<span class="source-line-no">317</span><span id="line-317">    CURRENT_BATTERY_V2(CurrentBatteryV2Request.class, CurrentBatteryV2Response.class),</span>
-<span class="source-line-no">318</span><span id="line-318">    INSULIN_STATUS(InsulinStatusRequest.class, InsulinStatusResponse.class),</span>
-<span class="source-line-no">319</span><span id="line-319">    LAST_BG(LastBGRequest.class, LastBGResponse.class),</span>
-<span class="source-line-no">320</span><span id="line-320">    CURRENT_BOLUS_STATUS(CurrentBolusStatusRequest.class, CurrentBolusStatusResponse.class),</span>
-<span class="source-line-no">321</span><span id="line-321">    CURRENT_BASAL_STATUS(CurrentBasalStatusRequest.class, CurrentBasalStatusResponse.class),</span>
-<span class="source-line-no">322</span><span id="line-322">    CONTROL_IQ_SLEEP_SCHEDULE(ControlIQSleepScheduleRequest.class, ControlIQSleepScheduleResponse.class),</span>
-<span class="source-line-no">323</span><span id="line-323">    CONTROL_IQ_INFO_V1(ControlIQInfoV1Request.class, ControlIQInfoV1Response.class),</span>
-<span class="source-line-no">324</span><span id="line-324">    CONTROL_IQ_INFO_V2(ControlIQInfoV2Request.class, ControlIQInfoV2Response.class),</span>
-<span class="source-line-no">325</span><span id="line-325">    CGM_ALERT_STATUS(CGMAlertStatusRequest.class, CGMAlertStatusResponse.class),</span>
-<span class="source-line-no">326</span><span id="line-326">    CGM_GLUCOSE_ALERT_SETTINGS(CGMGlucoseAlertSettingsRequest.class, CGMGlucoseAlertSettingsResponse.class),</span>
-<span class="source-line-no">327</span><span id="line-327">    CGMOOR_ALERT_SETTINGS(CGMOORAlertSettingsRequest.class, CGMOORAlertSettingsResponse.class),</span>
-<span class="source-line-no">328</span><span id="line-328">    CGM_RATE_ALERT_SETTINGS(CGMRateAlertSettingsRequest.class, CGMRateAlertSettingsResponse.class),</span>
-<span class="source-line-no">329</span><span id="line-329">    CURRENT_EGV_GUI_DATA(CurrentEGVGuiDataRequest.class, CurrentEGVGuiDataResponse.class),</span>
-<span class="source-line-no">330</span><span id="line-330">    GLOBAL_MAX_BOLUS_SETTINGS(GlobalMaxBolusSettingsRequest.class, GlobalMaxBolusSettingsResponse.class),</span>
-<span class="source-line-no">331</span><span id="line-331">    BASAL_LIMIT_SETTINGS(BasalLimitSettingsRequest.class, BasalLimitSettingsResponse.class),</span>
-<span class="source-line-no">332</span><span id="line-332">    PUMP_VERSION(PumpVersionRequest.class, PumpVersionResponse.class),</span>
-<span class="source-line-no">333</span><span id="line-333">    PUMP_SUPPORTED_FEATURES(PumpFeaturesV2Request.class, PumpFeaturesV2Response.class),</span>
-<span class="source-line-no">334</span><span id="line-334">    REMINDER_STATUS(ReminderStatusRequest.class, ReminderStatusResponse.class),</span>
-<span class="source-line-no">335</span><span id="line-335">    REMINDERS(RemindersRequest.class, RemindersResponse.class),</span>
-<span class="source-line-no">336</span><span id="line-336">    TEMP_RATE(TempRateRequest.class, TempRateResponse.class),</span>
-<span class="source-line-no">337</span><span id="line-337">    TIME_SINCE_RESET(TimeSinceResetRequest.class, TimeSinceResetResponse.class),</span>
-<span class="source-line-no">338</span><span id="line-338">    HOME_SCREEN_MIRROR(HomeScreenMirrorRequest.class, HomeScreenMirrorResponse.class),</span>
-<span class="source-line-no">339</span><span id="line-339">    PROFILE_STATUS(ProfileStatusRequest.class, ProfileStatusResponse.class),</span>
-<span class="source-line-no">340</span><span id="line-340">    IDP_SEGMENT(IDPSegmentRequest.class, IDPSegmentResponse.class),</span>
-<span class="source-line-no">341</span><span id="line-341">    EXTENDED_BOLUS_STATUS(ExtendedBolusStatusRequest.class, ExtendedBolusStatusResponse.class),</span>
-<span class="source-line-no">342</span><span id="line-342">    BASAL_IQ_ALERT_INFO(BasalIQAlertInfoRequest.class, BasalIQAlertInfoResponse.class),</span>
-<span class="source-line-no">343</span><span id="line-343">    BASAL_IQ_SETTINGS(BasalIQSettingsRequest.class, BasalIQSettingsResponse.class),</span>
-<span class="source-line-no">344</span><span id="line-344">    BASAL_IQ_STATUS(BasalIQStatusRequest.class, BasalIQStatusResponse.class),</span>
-<span class="source-line-no">345</span><span id="line-345">    HISTORY_LOG(HistoryLogRequest.class, HistoryLogResponse.class),</span>
-<span class="source-line-no">346</span><span id="line-346">    HISTORY_LOG_STREAM(NonexistentHistoryLogStreamRequest.class, HistoryLogStreamResponse.class),</span>
-<span class="source-line-no">347</span><span id="line-347">    HISTORY_LOG_STATUS(HistoryLogStatusRequest.class, HistoryLogStatusResponse.class),</span>
-<span class="source-line-no">348</span><span id="line-348">    BOLUS_CALC_DATA_SNAPSHOT(BolusCalcDataSnapshotRequest.class, BolusCalcDataSnapshotResponse.class),</span>
-<span class="source-line-no">349</span><span id="line-349">    BOLUS_PERMISSION_CHANGE_REASON(BolusPermissionChangeReasonRequest.class, BolusPermissionChangeReasonResponse.class),</span>
-<span class="source-line-no">350</span><span id="line-350">    LAST_BOLUS_STATUS_V2(LastBolusStatusV2Request.class, LastBolusStatusV2Response.class),</span>
-<span class="source-line-no">351</span><span id="line-351">    IDP_SETTINGS(IDPSettingsRequest.class, IDPSettingsResponse.class),</span>
-<span class="source-line-no">352</span><span id="line-352">    CHANGE_CARTRIDGE(EnterChangeCartridgeModeRequest.class, EnterChangeCartridgeModeResponse.class),</span>
-<span class="source-line-no">353</span><span id="line-353">    ADDITIONAL_BOLUS(AdditionalBolusRequest.class, AdditionalBolusResponse.class),</span>
-<span class="source-line-no">354</span><span id="line-354">    INITIATE_BOLUS(InitiateBolusRequest.class, InitiateBolusResponse.class),</span>
-<span class="source-line-no">355</span><span id="line-355">    BOLUS_PERMISSION(BolusPermissionRequest.class, BolusPermissionResponse.class),</span>
-<span class="source-line-no">356</span><span id="line-356">    COMMON_SOFTWARE_INFO(CommonSoftwareInfoRequest.class, CommonSoftwareInfoResponse.class),</span>
-<span class="source-line-no">357</span><span id="line-357">    SUSPEND_PUMPING(SuspendPumpingRequest.class, SuspendPumpingResponse.class),</span>
-<span class="source-line-no">358</span><span id="line-358">    CANCEL_BOLUS(CancelBolusRequest.class, CancelBolusResponse.class),</span>
-<span class="source-line-no">359</span><span id="line-359">    PUMPING_STATE_STREAM(NonexistentPumpingStateStreamRequest.class, PumpingStateStreamResponse.class),</span>
-<span class="source-line-no">360</span><span id="line-360">    LAST_BOLUS_STATUS(LastBolusStatusRequest.class, LastBolusStatusResponse.class),</span>
-<span class="source-line-no">361</span><span id="line-361">    REMOTE_BG_ENTRY(RemoteBgEntryRequest.class, RemoteBgEntryResponse.class),</span>
-<span class="source-line-no">362</span><span id="line-362">    REMOTE_CARB_ENTRY(RemoteCarbEntryRequest.class, RemoteCarbEntryResponse.class),</span>
-<span class="source-line-no">363</span><span id="line-363">    LOCALIZATION(LocalizationRequest.class, LocalizationResponse.class),</span>
-<span class="source-line-no">364</span><span id="line-364">    BOLUS_PERMISSION_RELEASE(BolusPermissionReleaseRequest.class, BolusPermissionReleaseResponse.class),</span>
-<span class="source-line-no">365</span><span id="line-365">    UNKNOWN_MOBI_OPCODE110(UnknownMobiOpcode110Request.class, UnknownMobiOpcode110Response.class),</span>
-<span class="source-line-no">366</span><span id="line-366">    LOAD_STATUS(LoadStatusRequest.class, LoadStatusResponse.class),</span>
-<span class="source-line-no">367</span><span id="line-367">    TEMP_RATE_STATUS(TempRateStatusRequest.class, TempRateStatusResponse.class),</span>
-<span class="source-line-no">368</span><span id="line-368">    PUMP_VERSION_B(PumpVersionBRequest.class, PumpVersionBResponse.class),</span>
-<span class="source-line-no">369</span><span id="line-369">    ACTIVE_AAM_BITS(ActiveAamBitsRequest.class, ActiveAamBitsResponse.class),</span>
-<span class="source-line-no">370</span><span id="line-370">    LAST_BOLUS_STATUS_V3(LastBolusStatusV3Request.class, LastBolusStatusV3Response.class),</span>
-<span class="source-line-no">371</span><span id="line-371">    CGM_STATUS_V2(CgmStatusV2Request.class, CgmStatusV2Response.class),</span>
-<span class="source-line-no">372</span><span id="line-372">    CGM_STATUS_C(CGMStatusCRequest.class, CGMStatusCResponse.class),</span>
-<span class="source-line-no">373</span><span id="line-373">    BLE_SOFTWARE_INFO(BleSoftwareInfoRequest.class, BleSoftwareInfoResponse.class),</span>
-<span class="source-line-no">374</span><span id="line-374">    CURRENT_ACTIVE_IDP_VALUES(CurrentActiveIdpValuesRequest.class, CurrentActiveIdpValuesResponse.class),</span>
-<span class="source-line-no">375</span><span id="line-375">    EXTENDED_BOLUS_STATUS_V2(ExtendedBolusStatusV2Request.class, ExtendedBolusStatusV2Response.class),</span>
-<span class="source-line-no">376</span><span id="line-376">    SECRET_MENU(SecretMenuRequest.class, SecretMenuResponse.class),</span>
-<span class="source-line-no">377</span><span id="line-377">    CURRENT_EGV_GUI_DATA_V2(CurrentEgvGuiDataV2Request.class, CurrentEgvGuiDataV2Response.class),</span>
-<span class="source-line-no">378</span><span id="line-378">    STREAM_DATA_READINESS(StreamDataReadinessRequest.class, StreamDataReadinessResponse.class),</span>
-<span class="source-line-no">379</span><span id="line-379">    CGM_SUPPORT_PACKAGE_STATUS(CgmSupportPackageStatusRequest.class, CgmSupportPackageStatusResponse.class),</span>
-<span class="source-line-no">380</span><span id="line-380">    SEND_TIPS_CONTROL_GENERIC_TEST(SendTipsControlGenericTestRequest.class, SendTipsControlGenericTestResponse.class),</span>
-<span class="source-line-no">381</span><span id="line-381">    FACTORY_RESET_B(FactoryResetBRequest.class, FactoryResetBResponse.class),</span>
-<span class="source-line-no">382</span><span id="line-382">    STREAM_DATA_PREFLIGHT(StreamDataPreflightRequest.class, StreamDataPreflightResponse.class),</span>
-<span class="source-line-no">383</span><span id="line-383">    USER_INTERACTION(UserInteractionRequest.class, UserInteractionResponse.class),</span>
-<span class="source-line-no">384</span><span id="line-384">    ACTIVATE_SHELF_MODE(ActivateShelfModeRequest.class, ActivateShelfModeResponse.class),</span>
-<span class="source-line-no">385</span><span id="line-385">    SET_SENSOR_TYPE(SetSensorTypeRequest.class, SetSensorTypeResponse.class),</span>
-<span class="source-line-no">386</span><span id="line-386">    CGM_HIGH_LOW_ALERT(CgmHighLowAlertRequest.class, CgmHighLowAlertResponse.class),</span>
-<span class="source-line-no">387</span><span id="line-387">    CGM_RISE_FALL_ALERT(CgmRiseFallAlertRequest.class, CgmRiseFallAlertResponse.class),</span>
-<span class="source-line-no">388</span><span id="line-388">    CGM_OUT_OF_RANGE_ALERT(CgmOutOfRangeAlertRequest.class, CgmOutOfRangeAlertResponse.class),</span>
-<span class="source-line-no">389</span><span id="line-389">    SET_BG_REMINDER(SetBgReminderRequest.class, SetBgReminderResponse.class),</span>
-<span class="source-line-no">390</span><span id="line-390">    SET_MISSED_MEAL_BOLUS_REMINDER(SetMissedMealBolusReminderRequest.class, SetMissedMealBolusReminderResponse.class),</span>
-<span class="source-line-no">391</span><span id="line-391">    SET_SITE_CHANGE_REMINDER(SetSiteChangeReminderRequest.class, SetSiteChangeReminderResponse.class),</span>
-<span class="source-line-no">392</span><span id="line-392">    SET_LOW_INSULIN_ALERT(SetLowInsulinAlertRequest.class, SetLowInsulinAlertResponse.class),</span>
-<span class="source-line-no">393</span><span id="line-393">    SET_AUTO_OFF_ALERT(SetAutoOffAlertRequest.class, SetAutoOffAlertResponse.class),</span>
-<span class="source-line-no">394</span><span id="line-394">    FACTORY_RESET(FactoryResetRequest.class, FactoryResetResponse.class),</span>
-<span class="source-line-no">395</span><span id="line-395">    PRIME_TUBING_SUSPEND(PrimeTubingSuspendRequest.class, PrimeTubingSuspendResponse.class),</span>
-<span class="source-line-no">396</span><span id="line-396">    SET_MODES(SetModesRequest.class, SetModesResponse.class),</span>
-<span class="source-line-no">397</span><span id="line-397">    SET_SLEEP_SCHEDULE(SetSleepScheduleRequest.class, SetSleepScheduleResponse.class),</span>
-<span class="source-line-no">398</span><span id="line-398">    SET_TEMP_RATE(SetTempRateRequest.class, SetTempRateResponse.class),</span>
-<span class="source-line-no">399</span><span id="line-399">    STOP_TEMP_RATE(StopTempRateRequest.class, StopTempRateResponse.class),</span>
-<span class="source-line-no">400</span><span id="line-400">    RESUME_PUMPING(ResumePumpingRequest.class, ResumePumpingResponse.class),</span>
-<span class="source-line-no">401</span><span id="line-401">    CHANGE_CONTROL_IQ_SETTINGS(ChangeControlIQSettingsRequest.class, ChangeControlIQSettingsResponse.class),</span>
-<span class="source-line-no">402</span><span id="line-402">    ENTER_FILL_TUBING_MODE(EnterFillTubingModeRequest.class, EnterFillTubingModeResponse.class),</span>
-<span class="source-line-no">403</span><span id="line-403">    SET_QUICK_BOLUS_SETTINGS(SetQuickBolusSettingsRequest.class, SetQuickBolusSettingsResponse.class),</span>
-<span class="source-line-no">404</span><span id="line-404">    DISMISS_NOTIFICATION(DismissNotificationRequest.class, DismissNotificationResponse.class),</span>
-<span class="source-line-no">405</span><span id="line-405">    SET_G6_TRANSMITTER_ID(SetG6TransmitterIdRequest.class, SetG6TransmitterIdResponse.class),</span>
-<span class="source-line-no">406</span><span id="line-406">    START_DEXCOM_G6_SENSOR_SESSION(StartDexcomG6SensorSessionRequest.class, StartDexcomG6SensorSessionResponse.class),</span>
-<span class="source-line-no">407</span><span id="line-407">    STOP_DEXCOM_CGM_SENSOR_SESSION(StopDexcomCGMSensorSessionRequest.class, StopDexcomCGMSensorSessionResponse.class),</span>
-<span class="source-line-no">408</span><span id="line-408">    PLAY_SOUND(PlaySoundRequest.class, PlaySoundResponse.class),</span>
-<span class="source-line-no">409</span><span id="line-409">    DISCONNECT_PUMP(DisconnectPumpRequest.class, DisconnectPumpResponse.class),</span>
-<span class="source-line-no">410</span><span id="line-410">    FILL_TUBING_STATE_STREAM(NonexistentFillTubingStateStreamRequest.class, FillTubingStateStreamResponse.class),</span>
-<span class="source-line-no">411</span><span id="line-411">    MALFUNCTION_STATUS(MalfunctionStatusRequest.class, MalfunctionBitmaskStatusResponse.class),</span>
-<span class="source-line-no">412</span><span id="line-412">    HIGHEST_AAM(HighestAamRequest.class, HighestAamResponse.class),</span>
-<span class="source-line-no">413</span><span id="line-413">    SET_DEXCOM_G7_PAIRING_CODE(SetDexcomG7PairingCodeRequest.class, SetDexcomG7PairingCodeResponse.class),</span>
-<span class="source-line-no">414</span><span id="line-414">    FILL_CANNULA(FillCannulaRequest.class, FillCannulaResponse.class),</span>
-<span class="source-line-no">415</span><span id="line-415">    GET_SAVED_G7_PAIRING_CODE(GetSavedG7PairingCodeRequest.class, GetSavedG7PairingCodeResponse.class),</span>
-<span class="source-line-no">416</span><span id="line-416">    GET_G6_TRANSMITTER_HARDWARE_INFO(GetG6TransmitterHardwareInfoRequest.class, GetG6TransmitterHardwareInfoResponse.class),</span>
-<span class="source-line-no">417</span><span id="line-417">    CHANGE_TIME_DATE(ChangeTimeDateRequest.class, ChangeTimeDateResponse.class),</span>
-<span class="source-line-no">418</span><span id="line-418">    SET_ACTIVE_IDP(SetActiveIDPRequest.class, SetActiveIDPResponse.class),</span>
-<span class="source-line-no">419</span><span id="line-419">    CREATE_IDP(CreateIDPRequest.class, CreateIDPResponse.class),</span>
-<span class="source-line-no">420</span><span id="line-420">    RENAME_IDP(RenameIDPRequest.class, RenameIDPResponse.class),</span>
-<span class="source-line-no">421</span><span id="line-421">    DELETE_IDP(DeleteIDPRequest.class, DeleteIDPResponse.class),</span>
-<span class="source-line-no">422</span><span id="line-422">    SET_IDP_SETTINGS(SetIDPSettingsRequest.class, SetIDPSettingsResponse.class),</span>
-<span class="source-line-no">423</span><span id="line-423">    SET_IDP_SEGMENT(SetIDPSegmentRequest.class, SetIDPSegmentResponse.class),</span>
-<span class="source-line-no">424</span><span id="line-424">    CHANGE_CARTRIDGE_STATE_STREAM(NonexistentEnterChangeCartridgeModeStateStreamRequest.class, EnterChangeCartridgeModeStateStreamResponse.class),</span>
-<span class="source-line-no">425</span><span id="line-425">    DETECTING_CARTRIDGE_STATE_STREAM(NonexistentDetectingCartridgeStateStreamRequest.class, DetectingCartridgeStateStreamResponse.class),</span>
-<span class="source-line-no">426</span><span id="line-426">    EXIT_CHANGE_CARTRIDGE_MODE(ExitChangeCartridgeModeRequest.class, ExitChangeCartridgeModeResponse.class),</span>
-<span class="source-line-no">427</span><span id="line-427">    EXIT_FILL_TUBING_MODE(ExitFillTubingModeRequest.class, ExitFillTubingModeResponse.class),</span>
-<span class="source-line-no">428</span><span id="line-428">    EXIT_FILL_TUBING_MODE_STATE_STREAM(NonexistentExitFillTubingModeStateStreamRequest.class, ExitFillTubingModeStateStreamResponse.class),</span>
-<span class="source-line-no">429</span><span id="line-429">    FILL_CANNULA_STATE_STREAM(NonexistentFillCannulaStateStreamRequest.class, FillCannulaStateStreamResponse.class),</span>
-<span class="source-line-no">430</span><span id="line-430">    LOAD_CARTRIDGE_STATE_STREAM(NonexistentLoadCartridgeStateStreamRequest.class, LoadCartridgeStateStreamResponse.class),</span>
-<span class="source-line-no">431</span><span id="line-431">    PRIME_NUDGE_STATE_STREAM(NonexistentPrimeNudgeStateStreamRequest.class, PrimeNudgeStateStreamResponse.class),</span>
-<span class="source-line-no">432</span><span id="line-432">    SET_MAX_BOLUS_LIMIT(SetMaxBolusLimitRequest.class, SetMaxBolusLimitResponse.class),</span>
-<span class="source-line-no">433</span><span id="line-433">    SET_MAX_BASAL_LIMIT(SetMaxBasalLimitRequest.class, SetMaxBasalLimitResponse.class),</span>
-<span class="source-line-no">434</span><span id="line-434">    SET_PUMP_SOUNDS(SetPumpSoundsRequest.class, SetPumpSoundsResponse.class),</span>
-<span class="source-line-no">435</span><span id="line-435">    SET_PUMP_ALERT_SNOOZE(SetPumpAlertSnoozeRequest.class, SetPumpAlertSnoozeResponse.class),</span>
-<span class="source-line-no">436</span><span id="line-436">    JOIN_FSL3(JoinFSL3Request.class, JoinFSL3Response.class),</span>
-<span class="source-line-no">437</span><span id="line-437">    SET_CONFIGURABLE_FEATURE(SetConfigurableFeatureRequest.class, SetConfigurableFeatureResponse.class),</span>
-<span class="source-line-no">438</span><span id="line-438">    SET_RUNTIME_CONFIG(SetRuntimeConfigRequest.class, SetRuntimeConfigResponse.class),</span>
-<span class="source-line-no">439</span><span id="line-439">    // MESSAGES_END</span>
-<span class="source-line-no">440</span><span id="line-440">    ;</span>
-<span class="source-line-no">441</span><span id="line-441"></span>
-<span class="source-line-no">442</span><span id="line-442">    private static final String TAG = "Messages";</span>
-<span class="source-line-no">443</span><span id="line-443"></span>
-<span class="source-line-no">444</span><span id="line-444">    public static Map&lt;Pair&lt;Characteristic, Integer&gt;, Class&lt;? extends Message&gt;&gt; OPCODES = new HashMap&lt;&gt;();</span>
-<span class="source-line-no">445</span><span id="line-445">    public static Map&lt;Integer, Messages&gt; REQUESTS = new HashMap&lt;&gt;();</span>
-<span class="source-line-no">446</span><span id="line-446">    public static Map&lt;Integer, Messages&gt; RESPONSES = new HashMap&lt;&gt;();</span>
-<span class="source-line-no">447</span><span id="line-447"></span>
-<span class="source-line-no">448</span><span id="line-448">    static {</span>
-<span class="source-line-no">449</span><span id="line-449">        for (Messages m : Messages.values()) {</span>
-<span class="source-line-no">450</span><span id="line-450">            OPCODES.put(Pair.of(m.requestProps().characteristic(), m.requestOpCode), m.requestClass);</span>
-<span class="source-line-no">451</span><span id="line-451">            REQUESTS.put(m.requestOpCode, m);</span>
-<span class="source-line-no">452</span><span id="line-452"></span>
-<span class="source-line-no">453</span><span id="line-453">            OPCODES.put(Pair.of(m.responseProps().characteristic(), m.responseOpCode), m.responseClass);</span>
-<span class="source-line-no">454</span><span id="line-454">            RESPONSES.put(m.responseOpCode, m);</span>
-<span class="source-line-no">455</span><span id="line-455"></span>
-<span class="source-line-no">456</span><span id="line-456">            Validate.isTrue(m.requestProps().minApi().equals(m.responseProps().minApi()), "the minApi should match for " + m);</span>
-<span class="source-line-no">457</span><span id="line-457">        }</span>
-<span class="source-line-no">458</span><span id="line-458"></span>
-<span class="source-line-no">459</span><span id="line-459">        // Canonical resolution for duplicated CONTROL_STREAM opcodes.</span>
-<span class="source-line-no">460</span><span id="line-460">        // -29 is represented by DetectingCartridgeStateStreamResponse (also supports load-cartridge variant)</span>
-<span class="source-line-no">461</span><span id="line-461">        // -23 is represented by ExitFillTubingModeStateStreamResponse (also supports prime/pumping variants)</span>
-<span class="source-line-no">462</span><span id="line-462">        OPCODES.put(Pair.of(Characteristic.CONTROL_STREAM, (int) new DetectingCartridgeStateStreamResponse().opCode()), DetectingCartridgeStateStreamResponse.class);</span>
-<span class="source-line-no">463</span><span id="line-463">        OPCODES.put(Pair.of(Characteristic.CONTROL_STREAM, (int) new ExitFillTubingModeStateStreamResponse().opCode()), ExitFillTubingModeStateStreamResponse.class);</span>
-<span class="source-line-no">464</span><span id="line-464"></span>
-<span class="source-line-no">465</span><span id="line-465">        for (Characteristic c : Characteristic.values()) {</span>
-<span class="source-line-no">466</span><span id="line-466">            int errorOpcode = new ErrorResponse().opCode();</span>
-<span class="source-line-no">467</span><span id="line-467">            if (!OPCODES.containsKey(Pair.of(c, errorOpcode))) {</span>
-<span class="source-line-no">468</span><span id="line-468">                OPCODES.put(Pair.of(c, errorOpcode), ErrorResponse.class);</span>
-<span class="source-line-no">469</span><span id="line-469">            }</span>
-<span class="source-line-no">470</span><span id="line-470">        }</span>
-<span class="source-line-no">471</span><span id="line-471">    }</span>
-<span class="source-line-no">472</span><span id="line-472"></span>
-<span class="source-line-no">473</span><span id="line-473">    public static Message parse(byte[] data, int opCode, Characteristic characteristic) {</span>
-<span class="source-line-no">474</span><span id="line-474">        try {</span>
-<span class="source-line-no">475</span><span id="line-475">            Class&lt;? extends Message&gt; clazz = OPCODES.get(Pair.of(characteristic, opCode));</span>
-<span class="source-line-no">476</span><span id="line-476">            if (clazz == null) {</span>
-<span class="source-line-no">477</span><span id="line-477">                L.i(TAG, String.format("UNKNOWN-MESSAGE-OPCODE(opCode=%-3d, characteristic=%s): %s", opCode, characteristic.name(), Hex.encodeHexString(data)));</span>
-<span class="source-line-no">478</span><span id="line-478">                return null;</span>
-<span class="source-line-no">479</span><span id="line-479">            }</span>
-<span class="source-line-no">480</span><span id="line-480">            Message msg = clazz.newInstance();</span>
-<span class="source-line-no">481</span><span id="line-481">            msg.parse(data);</span>
-<span class="source-line-no">482</span><span id="line-482">            return msg;</span>
-<span class="source-line-no">483</span><span id="line-483">        } catch (Exception e) {</span>
-<span class="source-line-no">484</span><span id="line-484">            L.w(TAG, String.format("MESSAGE-PARSE-ERROR(opCode=%-3d, characteristic=%s): %s", opCode, characteristic.name(), Hex.encodeHexString(data)), e);</span>
-<span class="source-line-no">485</span><span id="line-485">            e.printStackTrace();</span>
-<span class="source-line-no">486</span><span id="line-486">            return null;</span>
-<span class="source-line-no">487</span><span id="line-487">        }</span>
-<span class="source-line-no">488</span><span id="line-488">    }</span>
-<span class="source-line-no">489</span><span id="line-489"></span>
-<span class="source-line-no">490</span><span id="line-490">    public static Set&lt;Characteristic&gt; findPossibleCharacteristicsForOpcode(int opCode) {</span>
-<span class="source-line-no">491</span><span id="line-491">        Set&lt;Characteristic&gt; items = new HashSet&lt;&gt;();</span>
-<span class="source-line-no">492</span><span id="line-492">        for (Pair&lt;Characteristic, Integer&gt; entry : OPCODES.keySet()) {</span>
-<span class="source-line-no">493</span><span id="line-493">            if (entry.getRight().equals(opCode)) {</span>
-<span class="source-line-no">494</span><span id="line-494">                items.add(entry.getLeft());</span>
+<span class="source-line-no">287</span><span id="line-287">import com.jwoglom.pumpx2.pump.messages.request.control.FuelGaugeDataRequest;</span>
+<span class="source-line-no">288</span><span id="line-288">import com.jwoglom.pumpx2.pump.messages.response.control.FuelGaugeDataResponse;</span>
+<span class="source-line-no">289</span><span id="line-289">import com.jwoglom.pumpx2.pump.messages.request.control.SetLocalizationRequest;</span>
+<span class="source-line-no">290</span><span id="line-290">import com.jwoglom.pumpx2.pump.messages.response.control.SetLocalizationResponse;</span>
+<span class="source-line-no">291</span><span id="line-291">import com.jwoglom.pumpx2.pump.messages.request.control.HistoryLogEraseRequest;</span>
+<span class="source-line-no">292</span><span id="line-292">import com.jwoglom.pumpx2.pump.messages.response.control.HistoryLogEraseResponse;</span>
+<span class="source-line-no">293</span><span id="line-293">import com.jwoglom.pumpx2.pump.messages.request.control.ExerciseControlRequest;</span>
+<span class="source-line-no">294</span><span id="line-294">import com.jwoglom.pumpx2.pump.messages.response.control.ExerciseControlResponse;</span>
+<span class="source-line-no">295</span><span id="line-295">import com.jwoglom.pumpx2.pump.messages.request.currentStatus.CGMInfoStringsRequest;</span>
+<span class="source-line-no">296</span><span id="line-296">import com.jwoglom.pumpx2.pump.messages.response.currentStatus.CGMInfoStringsResponse;</span>
+<span class="source-line-no">297</span><span id="line-297">// IMPORT_END</span>
+<span class="source-line-no">298</span><span id="line-298">import com.jwoglom.pumpx2.shared.L;</span>
+<span class="source-line-no">299</span><span id="line-299"></span>
+<span class="source-line-no">300</span><span id="line-300">import com.jwoglom.pumpx2.shared.Hex;</span>
+<span class="source-line-no">301</span><span id="line-301">import org.apache.commons.lang3.tuple.Pair;</span>
+<span class="source-line-no">302</span><span id="line-302"></span>
+<span class="source-line-no">303</span><span id="line-303">import java.util.HashMap;</span>
+<span class="source-line-no">304</span><span id="line-304">import java.util.HashSet;</span>
+<span class="source-line-no">305</span><span id="line-305">import java.util.Map;</span>
+<span class="source-line-no">306</span><span id="line-306">import java.util.Set;</span>
+<span class="source-line-no">307</span><span id="line-307"></span>
+<span class="source-line-no">308</span><span id="line-308">public enum Messages {</span>
+<span class="source-line-no">309</span><span id="line-309">    API_VERSION(ApiVersionRequest.class, ApiVersionResponse.class),</span>
+<span class="source-line-no">310</span><span id="line-310">    CENTRAL_CHALLENGE(CentralChallengeRequest.class, CentralChallengeResponse.class), // legacy</span>
+<span class="source-line-no">311</span><span id="line-311">    JPAKE_ROUND1A(Jpake1aRequest.class, Jpake1aResponse.class), // jpake</span>
+<span class="source-line-no">312</span><span id="line-312">    PUMP_CHALLENGE(PumpChallengeRequest.class, PumpChallengeResponse.class), // legacy</span>
+<span class="source-line-no">313</span><span id="line-313">    JPAKE_ROUND1B(Jpake1bRequest.class, Jpake1bResponse.class), // jpake</span>
+<span class="source-line-no">314</span><span id="line-314">    JPAKE_ROUND2(Jpake2Request.class, Jpake2Response.class), // jpake</span>
+<span class="source-line-no">315</span><span id="line-315">    JPAKE_3_SESSION_KEY(Jpake3SessionKeyRequest.class, Jpake3SessionKeyResponse.class), // jpake</span>
+<span class="source-line-no">316</span><span id="line-316">    JPAKE_4_KEY_CONFIRMATION(Jpake4KeyConfirmationRequest.class, Jpake4KeyConfirmationResponse.class), // jpake</span>
+<span class="source-line-no">317</span><span id="line-317">    ALARM_STATUS(AlarmStatusRequest.class, AlarmStatusResponse.class),</span>
+<span class="source-line-no">318</span><span id="line-318">    ALERT_STATUS(AlertStatusRequest.class, AlertStatusResponse.class),</span>
+<span class="source-line-no">319</span><span id="line-319">    CGM_HARDWARE_INFO(CGMHardwareInfoRequest.class, CGMHardwareInfoResponse.class),</span>
+<span class="source-line-no">320</span><span id="line-320">    CONTROL_IQ_IOB(ControlIQIOBRequest.class, ControlIQIOBResponse.class),</span>
+<span class="source-line-no">321</span><span id="line-321">    NON_CONTROL_IQ_IOB(NonControlIQIOBRequest.class, NonControlIQIOBResponse.class),</span>
+<span class="source-line-no">322</span><span id="line-322">    PUMP_FEATURES(PumpFeaturesV1Request.class, PumpFeaturesV1Response.class),</span>
+<span class="source-line-no">323</span><span id="line-323">    PUMP_GLOBALS(PumpGlobalsRequest.class, PumpGlobalsResponse.class),</span>
+<span class="source-line-no">324</span><span id="line-324">    PUMP_SETTINGS(PumpSettingsRequest.class, PumpSettingsResponse.class),</span>
+<span class="source-line-no">325</span><span id="line-325">    CGM_STATUS(CGMStatusRequest.class, CGMStatusResponse.class),</span>
+<span class="source-line-no">326</span><span id="line-326">    CURRENT_BATTERY_V1(CurrentBatteryV1Request.class, CurrentBatteryV1Response.class),</span>
+<span class="source-line-no">327</span><span id="line-327">    CURRENT_BATTERY_V2(CurrentBatteryV2Request.class, CurrentBatteryV2Response.class),</span>
+<span class="source-line-no">328</span><span id="line-328">    INSULIN_STATUS(InsulinStatusRequest.class, InsulinStatusResponse.class),</span>
+<span class="source-line-no">329</span><span id="line-329">    LAST_BG(LastBGRequest.class, LastBGResponse.class),</span>
+<span class="source-line-no">330</span><span id="line-330">    CURRENT_BOLUS_STATUS(CurrentBolusStatusRequest.class, CurrentBolusStatusResponse.class),</span>
+<span class="source-line-no">331</span><span id="line-331">    CURRENT_BASAL_STATUS(CurrentBasalStatusRequest.class, CurrentBasalStatusResponse.class),</span>
+<span class="source-line-no">332</span><span id="line-332">    CONTROL_IQ_SLEEP_SCHEDULE(ControlIQSleepScheduleRequest.class, ControlIQSleepScheduleResponse.class),</span>
+<span class="source-line-no">333</span><span id="line-333">    CONTROL_IQ_INFO_V1(ControlIQInfoV1Request.class, ControlIQInfoV1Response.class),</span>
+<span class="source-line-no">334</span><span id="line-334">    CONTROL_IQ_INFO_V2(ControlIQInfoV2Request.class, ControlIQInfoV2Response.class),</span>
+<span class="source-line-no">335</span><span id="line-335">    CGM_ALERT_STATUS(CGMAlertStatusRequest.class, CGMAlertStatusResponse.class),</span>
+<span class="source-line-no">336</span><span id="line-336">    CGM_GLUCOSE_ALERT_SETTINGS(CGMGlucoseAlertSettingsRequest.class, CGMGlucoseAlertSettingsResponse.class),</span>
+<span class="source-line-no">337</span><span id="line-337">    CGMOOR_ALERT_SETTINGS(CGMOORAlertSettingsRequest.class, CGMOORAlertSettingsResponse.class),</span>
+<span class="source-line-no">338</span><span id="line-338">    CGM_RATE_ALERT_SETTINGS(CGMRateAlertSettingsRequest.class, CGMRateAlertSettingsResponse.class),</span>
+<span class="source-line-no">339</span><span id="line-339">    CURRENT_EGV_GUI_DATA(CurrentEGVGuiDataRequest.class, CurrentEGVGuiDataResponse.class),</span>
+<span class="source-line-no">340</span><span id="line-340">    GLOBAL_MAX_BOLUS_SETTINGS(GlobalMaxBolusSettingsRequest.class, GlobalMaxBolusSettingsResponse.class),</span>
+<span class="source-line-no">341</span><span id="line-341">    BASAL_LIMIT_SETTINGS(BasalLimitSettingsRequest.class, BasalLimitSettingsResponse.class),</span>
+<span class="source-line-no">342</span><span id="line-342">    PUMP_VERSION(PumpVersionRequest.class, PumpVersionResponse.class),</span>
+<span class="source-line-no">343</span><span id="line-343">    PUMP_SUPPORTED_FEATURES(PumpFeaturesV2Request.class, PumpFeaturesV2Response.class),</span>
+<span class="source-line-no">344</span><span id="line-344">    REMINDER_STATUS(ReminderStatusRequest.class, ReminderStatusResponse.class),</span>
+<span class="source-line-no">345</span><span id="line-345">    REMINDERS(RemindersRequest.class, RemindersResponse.class),</span>
+<span class="source-line-no">346</span><span id="line-346">    TEMP_RATE(TempRateRequest.class, TempRateResponse.class),</span>
+<span class="source-line-no">347</span><span id="line-347">    TIME_SINCE_RESET(TimeSinceResetRequest.class, TimeSinceResetResponse.class),</span>
+<span class="source-line-no">348</span><span id="line-348">    HOME_SCREEN_MIRROR(HomeScreenMirrorRequest.class, HomeScreenMirrorResponse.class),</span>
+<span class="source-line-no">349</span><span id="line-349">    PROFILE_STATUS(ProfileStatusRequest.class, ProfileStatusResponse.class),</span>
+<span class="source-line-no">350</span><span id="line-350">    IDP_SEGMENT(IDPSegmentRequest.class, IDPSegmentResponse.class),</span>
+<span class="source-line-no">351</span><span id="line-351">    EXTENDED_BOLUS_STATUS(ExtendedBolusStatusRequest.class, ExtendedBolusStatusResponse.class),</span>
+<span class="source-line-no">352</span><span id="line-352">    BASAL_IQ_ALERT_INFO(BasalIQAlertInfoRequest.class, BasalIQAlertInfoResponse.class),</span>
+<span class="source-line-no">353</span><span id="line-353">    BASAL_IQ_SETTINGS(BasalIQSettingsRequest.class, BasalIQSettingsResponse.class),</span>
+<span class="source-line-no">354</span><span id="line-354">    BASAL_IQ_STATUS(BasalIQStatusRequest.class, BasalIQStatusResponse.class),</span>
+<span class="source-line-no">355</span><span id="line-355">    HISTORY_LOG(HistoryLogRequest.class, HistoryLogResponse.class),</span>
+<span class="source-line-no">356</span><span id="line-356">    HISTORY_LOG_STREAM(NonexistentHistoryLogStreamRequest.class, HistoryLogStreamResponse.class),</span>
+<span class="source-line-no">357</span><span id="line-357">    HISTORY_LOG_STATUS(HistoryLogStatusRequest.class, HistoryLogStatusResponse.class),</span>
+<span class="source-line-no">358</span><span id="line-358">    BOLUS_CALC_DATA_SNAPSHOT(BolusCalcDataSnapshotRequest.class, BolusCalcDataSnapshotResponse.class),</span>
+<span class="source-line-no">359</span><span id="line-359">    BOLUS_PERMISSION_CHANGE_REASON(BolusPermissionChangeReasonRequest.class, BolusPermissionChangeReasonResponse.class),</span>
+<span class="source-line-no">360</span><span id="line-360">    LAST_BOLUS_STATUS_V2(LastBolusStatusV2Request.class, LastBolusStatusV2Response.class),</span>
+<span class="source-line-no">361</span><span id="line-361">    IDP_SETTINGS(IDPSettingsRequest.class, IDPSettingsResponse.class),</span>
+<span class="source-line-no">362</span><span id="line-362">    CHANGE_CARTRIDGE(EnterChangeCartridgeModeRequest.class, EnterChangeCartridgeModeResponse.class),</span>
+<span class="source-line-no">363</span><span id="line-363">    ADDITIONAL_BOLUS(AdditionalBolusRequest.class, AdditionalBolusResponse.class),</span>
+<span class="source-line-no">364</span><span id="line-364">    INITIATE_BOLUS(InitiateBolusRequest.class, InitiateBolusResponse.class),</span>
+<span class="source-line-no">365</span><span id="line-365">    BOLUS_PERMISSION(BolusPermissionRequest.class, BolusPermissionResponse.class),</span>
+<span class="source-line-no">366</span><span id="line-366">    COMMON_SOFTWARE_INFO(CommonSoftwareInfoRequest.class, CommonSoftwareInfoResponse.class),</span>
+<span class="source-line-no">367</span><span id="line-367">    SUSPEND_PUMPING(SuspendPumpingRequest.class, SuspendPumpingResponse.class),</span>
+<span class="source-line-no">368</span><span id="line-368">    CANCEL_BOLUS(CancelBolusRequest.class, CancelBolusResponse.class),</span>
+<span class="source-line-no">369</span><span id="line-369">    PUMPING_STATE_STREAM(NonexistentPumpingStateStreamRequest.class, PumpingStateStreamResponse.class),</span>
+<span class="source-line-no">370</span><span id="line-370">    LAST_BOLUS_STATUS(LastBolusStatusRequest.class, LastBolusStatusResponse.class),</span>
+<span class="source-line-no">371</span><span id="line-371">    REMOTE_BG_ENTRY(RemoteBgEntryRequest.class, RemoteBgEntryResponse.class),</span>
+<span class="source-line-no">372</span><span id="line-372">    REMOTE_CARB_ENTRY(RemoteCarbEntryRequest.class, RemoteCarbEntryResponse.class),</span>
+<span class="source-line-no">373</span><span id="line-373">    LOCALIZATION(LocalizationRequest.class, LocalizationResponse.class),</span>
+<span class="source-line-no">374</span><span id="line-374">    BOLUS_PERMISSION_RELEASE(BolusPermissionReleaseRequest.class, BolusPermissionReleaseResponse.class),</span>
+<span class="source-line-no">375</span><span id="line-375">    UNKNOWN_MOBI_OPCODE110(UnknownMobiOpcode110Request.class, UnknownMobiOpcode110Response.class),</span>
+<span class="source-line-no">376</span><span id="line-376">    LOAD_STATUS(LoadStatusRequest.class, LoadStatusResponse.class),</span>
+<span class="source-line-no">377</span><span id="line-377">    TEMP_RATE_STATUS(TempRateStatusRequest.class, TempRateStatusResponse.class),</span>
+<span class="source-line-no">378</span><span id="line-378">    PUMP_VERSION_B(PumpVersionBRequest.class, PumpVersionBResponse.class),</span>
+<span class="source-line-no">379</span><span id="line-379">    ACTIVE_AAM_BITS(ActiveAamBitsRequest.class, ActiveAamBitsResponse.class),</span>
+<span class="source-line-no">380</span><span id="line-380">    LAST_BOLUS_STATUS_V3(LastBolusStatusV3Request.class, LastBolusStatusV3Response.class),</span>
+<span class="source-line-no">381</span><span id="line-381">    CGM_STATUS_V2(CgmStatusV2Request.class, CgmStatusV2Response.class),</span>
+<span class="source-line-no">382</span><span id="line-382">    CGM_STATUS_C(CGMStatusCRequest.class, CGMStatusCResponse.class),</span>
+<span class="source-line-no">383</span><span id="line-383">    BLE_SOFTWARE_INFO(BleSoftwareInfoRequest.class, BleSoftwareInfoResponse.class),</span>
+<span class="source-line-no">384</span><span id="line-384">    CURRENT_ACTIVE_IDP_VALUES(CurrentActiveIdpValuesRequest.class, CurrentActiveIdpValuesResponse.class),</span>
+<span class="source-line-no">385</span><span id="line-385">    EXTENDED_BOLUS_STATUS_V2(ExtendedBolusStatusV2Request.class, ExtendedBolusStatusV2Response.class),</span>
+<span class="source-line-no">386</span><span id="line-386">    SECRET_MENU(SecretMenuRequest.class, SecretMenuResponse.class),</span>
+<span class="source-line-no">387</span><span id="line-387">    CURRENT_EGV_GUI_DATA_V2(CurrentEgvGuiDataV2Request.class, CurrentEgvGuiDataV2Response.class),</span>
+<span class="source-line-no">388</span><span id="line-388">    STREAM_DATA_READINESS(StreamDataReadinessRequest.class, StreamDataReadinessResponse.class),</span>
+<span class="source-line-no">389</span><span id="line-389">    CGM_SUPPORT_PACKAGE_STATUS(CgmSupportPackageStatusRequest.class, CgmSupportPackageStatusResponse.class),</span>
+<span class="source-line-no">390</span><span id="line-390">    SEND_TIPS_CONTROL_GENERIC_TEST(SendTipsControlGenericTestRequest.class, SendTipsControlGenericTestResponse.class),</span>
+<span class="source-line-no">391</span><span id="line-391">    FACTORY_RESET_B(FactoryResetBRequest.class, FactoryResetBResponse.class),</span>
+<span class="source-line-no">392</span><span id="line-392">    STREAM_DATA_PREFLIGHT(StreamDataPreflightRequest.class, StreamDataPreflightResponse.class),</span>
+<span class="source-line-no">393</span><span id="line-393">    USER_INTERACTION(UserInteractionRequest.class, UserInteractionResponse.class),</span>
+<span class="source-line-no">394</span><span id="line-394">    ACTIVATE_SHELF_MODE(ActivateShelfModeRequest.class, ActivateShelfModeResponse.class),</span>
+<span class="source-line-no">395</span><span id="line-395">    SET_SENSOR_TYPE(SetSensorTypeRequest.class, SetSensorTypeResponse.class),</span>
+<span class="source-line-no">396</span><span id="line-396">    CGM_HIGH_LOW_ALERT(CgmHighLowAlertRequest.class, CgmHighLowAlertResponse.class),</span>
+<span class="source-line-no">397</span><span id="line-397">    CGM_RISE_FALL_ALERT(CgmRiseFallAlertRequest.class, CgmRiseFallAlertResponse.class),</span>
+<span class="source-line-no">398</span><span id="line-398">    CGM_OUT_OF_RANGE_ALERT(CgmOutOfRangeAlertRequest.class, CgmOutOfRangeAlertResponse.class),</span>
+<span class="source-line-no">399</span><span id="line-399">    SET_BG_REMINDER(SetBgReminderRequest.class, SetBgReminderResponse.class),</span>
+<span class="source-line-no">400</span><span id="line-400">    SET_MISSED_MEAL_BOLUS_REMINDER(SetMissedMealBolusReminderRequest.class, SetMissedMealBolusReminderResponse.class),</span>
+<span class="source-line-no">401</span><span id="line-401">    SET_SITE_CHANGE_REMINDER(SetSiteChangeReminderRequest.class, SetSiteChangeReminderResponse.class),</span>
+<span class="source-line-no">402</span><span id="line-402">    SET_LOW_INSULIN_ALERT(SetLowInsulinAlertRequest.class, SetLowInsulinAlertResponse.class),</span>
+<span class="source-line-no">403</span><span id="line-403">    SET_AUTO_OFF_ALERT(SetAutoOffAlertRequest.class, SetAutoOffAlertResponse.class),</span>
+<span class="source-line-no">404</span><span id="line-404">    FACTORY_RESET(FactoryResetRequest.class, FactoryResetResponse.class),</span>
+<span class="source-line-no">405</span><span id="line-405">    PRIME_TUBING_SUSPEND(PrimeTubingSuspendRequest.class, PrimeTubingSuspendResponse.class),</span>
+<span class="source-line-no">406</span><span id="line-406">    SET_MODES(SetModesRequest.class, SetModesResponse.class),</span>
+<span class="source-line-no">407</span><span id="line-407">    SET_SLEEP_SCHEDULE(SetSleepScheduleRequest.class, SetSleepScheduleResponse.class),</span>
+<span class="source-line-no">408</span><span id="line-408">    SET_TEMP_RATE(SetTempRateRequest.class, SetTempRateResponse.class),</span>
+<span class="source-line-no">409</span><span id="line-409">    STOP_TEMP_RATE(StopTempRateRequest.class, StopTempRateResponse.class),</span>
+<span class="source-line-no">410</span><span id="line-410">    RESUME_PUMPING(ResumePumpingRequest.class, ResumePumpingResponse.class),</span>
+<span class="source-line-no">411</span><span id="line-411">    CHANGE_CONTROL_IQ_SETTINGS(ChangeControlIQSettingsRequest.class, ChangeControlIQSettingsResponse.class),</span>
+<span class="source-line-no">412</span><span id="line-412">    ENTER_FILL_TUBING_MODE(EnterFillTubingModeRequest.class, EnterFillTubingModeResponse.class),</span>
+<span class="source-line-no">413</span><span id="line-413">    SET_QUICK_BOLUS_SETTINGS(SetQuickBolusSettingsRequest.class, SetQuickBolusSettingsResponse.class),</span>
+<span class="source-line-no">414</span><span id="line-414">    DISMISS_NOTIFICATION(DismissNotificationRequest.class, DismissNotificationResponse.class),</span>
+<span class="source-line-no">415</span><span id="line-415">    SET_G6_TRANSMITTER_ID(SetG6TransmitterIdRequest.class, SetG6TransmitterIdResponse.class),</span>
+<span class="source-line-no">416</span><span id="line-416">    START_DEXCOM_G6_SENSOR_SESSION(StartDexcomG6SensorSessionRequest.class, StartDexcomG6SensorSessionResponse.class),</span>
+<span class="source-line-no">417</span><span id="line-417">    STOP_DEXCOM_CGM_SENSOR_SESSION(StopDexcomCGMSensorSessionRequest.class, StopDexcomCGMSensorSessionResponse.class),</span>
+<span class="source-line-no">418</span><span id="line-418">    PLAY_SOUND(PlaySoundRequest.class, PlaySoundResponse.class),</span>
+<span class="source-line-no">419</span><span id="line-419">    DISCONNECT_PUMP(DisconnectPumpRequest.class, DisconnectPumpResponse.class),</span>
+<span class="source-line-no">420</span><span id="line-420">    FILL_TUBING_STATE_STREAM(NonexistentFillTubingStateStreamRequest.class, FillTubingStateStreamResponse.class),</span>
+<span class="source-line-no">421</span><span id="line-421">    MALFUNCTION_STATUS(MalfunctionStatusRequest.class, MalfunctionBitmaskStatusResponse.class),</span>
+<span class="source-line-no">422</span><span id="line-422">    HIGHEST_AAM(HighestAamRequest.class, HighestAamResponse.class),</span>
+<span class="source-line-no">423</span><span id="line-423">    SET_DEXCOM_G7_PAIRING_CODE(SetDexcomG7PairingCodeRequest.class, SetDexcomG7PairingCodeResponse.class),</span>
+<span class="source-line-no">424</span><span id="line-424">    FILL_CANNULA(FillCannulaRequest.class, FillCannulaResponse.class),</span>
+<span class="source-line-no">425</span><span id="line-425">    GET_SAVED_G7_PAIRING_CODE(GetSavedG7PairingCodeRequest.class, GetSavedG7PairingCodeResponse.class),</span>
+<span class="source-line-no">426</span><span id="line-426">    GET_G6_TRANSMITTER_HARDWARE_INFO(GetG6TransmitterHardwareInfoRequest.class, GetG6TransmitterHardwareInfoResponse.class),</span>
+<span class="source-line-no">427</span><span id="line-427">    CHANGE_TIME_DATE(ChangeTimeDateRequest.class, ChangeTimeDateResponse.class),</span>
+<span class="source-line-no">428</span><span id="line-428">    SET_ACTIVE_IDP(SetActiveIDPRequest.class, SetActiveIDPResponse.class),</span>
+<span class="source-line-no">429</span><span id="line-429">    CREATE_IDP(CreateIDPRequest.class, CreateIDPResponse.class),</span>
+<span class="source-line-no">430</span><span id="line-430">    RENAME_IDP(RenameIDPRequest.class, RenameIDPResponse.class),</span>
+<span class="source-line-no">431</span><span id="line-431">    DELETE_IDP(DeleteIDPRequest.class, DeleteIDPResponse.class),</span>
+<span class="source-line-no">432</span><span id="line-432">    SET_IDP_SETTINGS(SetIDPSettingsRequest.class, SetIDPSettingsResponse.class),</span>
+<span class="source-line-no">433</span><span id="line-433">    SET_IDP_SEGMENT(SetIDPSegmentRequest.class, SetIDPSegmentResponse.class),</span>
+<span class="source-line-no">434</span><span id="line-434">    CHANGE_CARTRIDGE_STATE_STREAM(NonexistentEnterChangeCartridgeModeStateStreamRequest.class, EnterChangeCartridgeModeStateStreamResponse.class),</span>
+<span class="source-line-no">435</span><span id="line-435">    DETECTING_CARTRIDGE_STATE_STREAM(NonexistentDetectingCartridgeStateStreamRequest.class, DetectingCartridgeStateStreamResponse.class),</span>
+<span class="source-line-no">436</span><span id="line-436">    EXIT_CHANGE_CARTRIDGE_MODE(ExitChangeCartridgeModeRequest.class, ExitChangeCartridgeModeResponse.class),</span>
+<span class="source-line-no">437</span><span id="line-437">    EXIT_FILL_TUBING_MODE(ExitFillTubingModeRequest.class, ExitFillTubingModeResponse.class),</span>
+<span class="source-line-no">438</span><span id="line-438">    EXIT_FILL_TUBING_MODE_STATE_STREAM(NonexistentExitFillTubingModeStateStreamRequest.class, ExitFillTubingModeStateStreamResponse.class),</span>
+<span class="source-line-no">439</span><span id="line-439">    FILL_CANNULA_STATE_STREAM(NonexistentFillCannulaStateStreamRequest.class, FillCannulaStateStreamResponse.class),</span>
+<span class="source-line-no">440</span><span id="line-440">    LOAD_CARTRIDGE_STATE_STREAM(NonexistentLoadCartridgeStateStreamRequest.class, LoadCartridgeStateStreamResponse.class),</span>
+<span class="source-line-no">441</span><span id="line-441">    PRIME_NUDGE_STATE_STREAM(NonexistentPrimeNudgeStateStreamRequest.class, PrimeNudgeStateStreamResponse.class),</span>
+<span class="source-line-no">442</span><span id="line-442">    SET_MAX_BOLUS_LIMIT(SetMaxBolusLimitRequest.class, SetMaxBolusLimitResponse.class),</span>
+<span class="source-line-no">443</span><span id="line-443">    SET_MAX_BASAL_LIMIT(SetMaxBasalLimitRequest.class, SetMaxBasalLimitResponse.class),</span>
+<span class="source-line-no">444</span><span id="line-444">    SET_PUMP_SOUNDS(SetPumpSoundsRequest.class, SetPumpSoundsResponse.class),</span>
+<span class="source-line-no">445</span><span id="line-445">    SET_PUMP_ALERT_SNOOZE(SetPumpAlertSnoozeRequest.class, SetPumpAlertSnoozeResponse.class),</span>
+<span class="source-line-no">446</span><span id="line-446">    JOIN_FSL3(JoinFSL3Request.class, JoinFSL3Response.class),</span>
+<span class="source-line-no">447</span><span id="line-447">    SET_CONFIGURABLE_FEATURE(SetConfigurableFeatureRequest.class, SetConfigurableFeatureResponse.class),</span>
+<span class="source-line-no">448</span><span id="line-448">    SET_RUNTIME_CONFIG(SetRuntimeConfigRequest.class, SetRuntimeConfigResponse.class),</span>
+<span class="source-line-no">449</span><span id="line-449">    // Newly identified in the Tandem Mobi / t:slim X2 apps (TDCBleKit).</span>
+<span class="source-line-no">450</span><span id="line-450">    FUEL_GAUGE_DATA(FuelGaugeDataRequest.class, FuelGaugeDataResponse.class),</span>
+<span class="source-line-no">451</span><span id="line-451">    SET_LOCALIZATION(SetLocalizationRequest.class, SetLocalizationResponse.class),</span>
+<span class="source-line-no">452</span><span id="line-452">    HISTORY_LOG_ERASE(HistoryLogEraseRequest.class, HistoryLogEraseResponse.class),</span>
+<span class="source-line-no">453</span><span id="line-453">    EXERCISE_CONTROL(ExerciseControlRequest.class, ExerciseControlResponse.class),</span>
+<span class="source-line-no">454</span><span id="line-454">    CGM_INFO_STRINGS(CGMInfoStringsRequest.class, CGMInfoStringsResponse.class),</span>
+<span class="source-line-no">455</span><span id="line-455">    // MESSAGES_END</span>
+<span class="source-line-no">456</span><span id="line-456">    ;</span>
+<span class="source-line-no">457</span><span id="line-457"></span>
+<span class="source-line-no">458</span><span id="line-458">    private static final String TAG = "Messages";</span>
+<span class="source-line-no">459</span><span id="line-459"></span>
+<span class="source-line-no">460</span><span id="line-460">    public static Map&lt;Pair&lt;Characteristic, Integer&gt;, Class&lt;? extends Message&gt;&gt; OPCODES = new HashMap&lt;&gt;();</span>
+<span class="source-line-no">461</span><span id="line-461">    public static Map&lt;Integer, Messages&gt; REQUESTS = new HashMap&lt;&gt;();</span>
+<span class="source-line-no">462</span><span id="line-462">    public static Map&lt;Integer, Messages&gt; RESPONSES = new HashMap&lt;&gt;();</span>
+<span class="source-line-no">463</span><span id="line-463"></span>
+<span class="source-line-no">464</span><span id="line-464">    static {</span>
+<span class="source-line-no">465</span><span id="line-465">        for (Messages m : Messages.values()) {</span>
+<span class="source-line-no">466</span><span id="line-466">            OPCODES.put(Pair.of(m.requestProps().characteristic(), m.requestOpCode), m.requestClass);</span>
+<span class="source-line-no">467</span><span id="line-467">            REQUESTS.put(m.requestOpCode, m);</span>
+<span class="source-line-no">468</span><span id="line-468"></span>
+<span class="source-line-no">469</span><span id="line-469">            OPCODES.put(Pair.of(m.responseProps().characteristic(), m.responseOpCode), m.responseClass);</span>
+<span class="source-line-no">470</span><span id="line-470">            RESPONSES.put(m.responseOpCode, m);</span>
+<span class="source-line-no">471</span><span id="line-471"></span>
+<span class="source-line-no">472</span><span id="line-472">            Validate.isTrue(m.requestProps().minApi().equals(m.responseProps().minApi()), "the minApi should match for " + m);</span>
+<span class="source-line-no">473</span><span id="line-473">        }</span>
+<span class="source-line-no">474</span><span id="line-474"></span>
+<span class="source-line-no">475</span><span id="line-475">        // Canonical resolution for duplicated CONTROL_STREAM opcodes.</span>
+<span class="source-line-no">476</span><span id="line-476">        // -29 is represented by DetectingCartridgeStateStreamResponse (also supports load-cartridge variant)</span>
+<span class="source-line-no">477</span><span id="line-477">        // -23 is represented by ExitFillTubingModeStateStreamResponse (also supports prime/pumping variants)</span>
+<span class="source-line-no">478</span><span id="line-478">        OPCODES.put(Pair.of(Characteristic.CONTROL_STREAM, (int) new DetectingCartridgeStateStreamResponse().opCode()), DetectingCartridgeStateStreamResponse.class);</span>
+<span class="source-line-no">479</span><span id="line-479">        OPCODES.put(Pair.of(Characteristic.CONTROL_STREAM, (int) new ExitFillTubingModeStateStreamResponse().opCode()), ExitFillTubingModeStateStreamResponse.class);</span>
+<span class="source-line-no">480</span><span id="line-480"></span>
+<span class="source-line-no">481</span><span id="line-481">        for (Characteristic c : Characteristic.values()) {</span>
+<span class="source-line-no">482</span><span id="line-482">            int errorOpcode = new ErrorResponse().opCode();</span>
+<span class="source-line-no">483</span><span id="line-483">            if (!OPCODES.containsKey(Pair.of(c, errorOpcode))) {</span>
+<span class="source-line-no">484</span><span id="line-484">                OPCODES.put(Pair.of(c, errorOpcode), ErrorResponse.class);</span>
+<span class="source-line-no">485</span><span id="line-485">            }</span>
+<span class="source-line-no">486</span><span id="line-486">        }</span>
+<span class="source-line-no">487</span><span id="line-487">    }</span>
+<span class="source-line-no">488</span><span id="line-488"></span>
+<span class="source-line-no">489</span><span id="line-489">    public static Message parse(byte[] data, int opCode, Characteristic characteristic) {</span>
+<span class="source-line-no">490</span><span id="line-490">        try {</span>
+<span class="source-line-no">491</span><span id="line-491">            Class&lt;? extends Message&gt; clazz = OPCODES.get(Pair.of(characteristic, opCode));</span>
+<span class="source-line-no">492</span><span id="line-492">            if (clazz == null) {</span>
+<span class="source-line-no">493</span><span id="line-493">                L.i(TAG, String.format("UNKNOWN-MESSAGE-OPCODE(opCode=%-3d, characteristic=%s): %s", opCode, characteristic.name(), Hex.encodeHexString(data)));</span>
+<span class="source-line-no">494</span><span id="line-494">                return null;</span>
 <span class="source-line-no">495</span><span id="line-495">            }</span>
-<span class="source-line-no">496</span><span id="line-496">        }</span>
-<span class="source-line-no">497</span><span id="line-497"></span>
-<span class="source-line-no">498</span><span id="line-498">        return items;</span>
-<span class="source-line-no">499</span><span id="line-499">    }</span>
-<span class="source-line-no">500</span><span id="line-500"></span>
-<span class="source-line-no">501</span><span id="line-501">    public static Set&lt;Class&lt;? extends Message&gt;&gt; findPossibleMessagesForCharacteristic(Characteristic characteristic) {</span>
-<span class="source-line-no">502</span><span id="line-502">        Set&lt;Class&lt;? extends Message&gt;&gt; items = new HashSet&lt;&gt;();</span>
-<span class="source-line-no">503</span><span id="line-503">        for (Map.Entry&lt;Pair&lt;Characteristic, Integer&gt;, Class&lt;? extends Message&gt;&gt; entry : OPCODES.entrySet()) {</span>
-<span class="source-line-no">504</span><span id="line-504">            if (entry.getKey().getLeft().equals(characteristic)) {</span>
-<span class="source-line-no">505</span><span id="line-505">                items.add(entry.getValue());</span>
-<span class="source-line-no">506</span><span id="line-506">            }</span>
-<span class="source-line-no">507</span><span id="line-507">        }</span>
-<span class="source-line-no">508</span><span id="line-508"></span>
-<span class="source-line-no">509</span><span id="line-509">        return items;</span>
-<span class="source-line-no">510</span><span id="line-510">    }</span>
-<span class="source-line-no">511</span><span id="line-511"></span>
-<span class="source-line-no">512</span><span id="line-512">    public static Class&lt;? extends Message&gt; fromOpcode(int opCode, Characteristic characteristic) {</span>
-<span class="source-line-no">513</span><span id="line-513">        return OPCODES.get(Pair.of(characteristic, opCode));</span>
-<span class="source-line-no">514</span><span id="line-514">    }</span>
-<span class="source-line-no">515</span><span id="line-515"></span>
-<span class="source-line-no">516</span><span id="line-516">    private final int requestOpCode;</span>
-<span class="source-line-no">517</span><span id="line-517">    private final Class&lt;? extends Message&gt; requestClass;</span>
-<span class="source-line-no">518</span><span id="line-518">    private final int responseOpCode;</span>
-<span class="source-line-no">519</span><span id="line-519">    private final Class&lt;? extends Message&gt; responseClass;</span>
-<span class="source-line-no">520</span><span id="line-520">    Messages(Class&lt;? extends Message&gt; requestClass, Class&lt;? extends Message&gt; responseClass) {</span>
-<span class="source-line-no">521</span><span id="line-521">        this.requestClass = requestClass;</span>
-<span class="source-line-no">522</span><span id="line-522">        this.requestOpCode = requestProps().opCode();</span>
-<span class="source-line-no">523</span><span id="line-523">        this.responseClass = responseClass;</span>
-<span class="source-line-no">524</span><span id="line-524">        this.responseOpCode = responseProps().opCode();</span>
-<span class="source-line-no">525</span><span id="line-525">    }</span>
-<span class="source-line-no">526</span><span id="line-526"></span>
-<span class="source-line-no">527</span><span id="line-527">    public int requestOpCode() {</span>
-<span class="source-line-no">528</span><span id="line-528">        return requestOpCode;</span>
-<span class="source-line-no">529</span><span id="line-529">    }</span>
-<span class="source-line-no">530</span><span id="line-530">    public Class&lt;? extends Message&gt; requestClass() {</span>
-<span class="source-line-no">531</span><span id="line-531">        return requestClass;</span>
-<span class="source-line-no">532</span><span id="line-532">    }</span>
-<span class="source-line-no">533</span><span id="line-533">    public MessageProps requestProps() {</span>
-<span class="source-line-no">534</span><span id="line-534">        return requestClass.getAnnotation(MessageProps.class);</span>
-<span class="source-line-no">535</span><span id="line-535">    }</span>
-<span class="source-line-no">536</span><span id="line-536"></span>
-<span class="source-line-no">537</span><span id="line-537">    public int responseOpCode() {</span>
-<span class="source-line-no">538</span><span id="line-538">        return responseOpCode;</span>
-<span class="source-line-no">539</span><span id="line-539">    }</span>
-<span class="source-line-no">540</span><span id="line-540">    public Class&lt;? extends Message&gt; responseClass() {</span>
-<span class="source-line-no">541</span><span id="line-541">        return responseClass;</span>
-<span class="source-line-no">542</span><span id="line-542">    }</span>
-<span class="source-line-no">543</span><span id="line-543">    public MessageProps responseProps() {</span>
-<span class="source-line-no">544</span><span id="line-544">        return responseClass.getAnnotation(MessageProps.class);</span>
+<span class="source-line-no">496</span><span id="line-496">            Message msg = clazz.newInstance();</span>
+<span class="source-line-no">497</span><span id="line-497">            msg.parse(data);</span>
+<span class="source-line-no">498</span><span id="line-498">            return msg;</span>
+<span class="source-line-no">499</span><span id="line-499">        } catch (Exception e) {</span>
+<span class="source-line-no">500</span><span id="line-500">            L.w(TAG, String.format("MESSAGE-PARSE-ERROR(opCode=%-3d, characteristic=%s): %s", opCode, characteristic.name(), Hex.encodeHexString(data)), e);</span>
+<span class="source-line-no">501</span><span id="line-501">            e.printStackTrace();</span>
+<span class="source-line-no">502</span><span id="line-502">            return null;</span>
+<span class="source-line-no">503</span><span id="line-503">        }</span>
+<span class="source-line-no">504</span><span id="line-504">    }</span>
+<span class="source-line-no">505</span><span id="line-505"></span>
+<span class="source-line-no">506</span><span id="line-506">    public static Set&lt;Characteristic&gt; findPossibleCharacteristicsForOpcode(int opCode) {</span>
+<span class="source-line-no">507</span><span id="line-507">        Set&lt;Characteristic&gt; items = new HashSet&lt;&gt;();</span>
+<span class="source-line-no">508</span><span id="line-508">        for (Pair&lt;Characteristic, Integer&gt; entry : OPCODES.keySet()) {</span>
+<span class="source-line-no">509</span><span id="line-509">            if (entry.getRight().equals(opCode)) {</span>
+<span class="source-line-no">510</span><span id="line-510">                items.add(entry.getLeft());</span>
+<span class="source-line-no">511</span><span id="line-511">            }</span>
+<span class="source-line-no">512</span><span id="line-512">        }</span>
+<span class="source-line-no">513</span><span id="line-513"></span>
+<span class="source-line-no">514</span><span id="line-514">        return items;</span>
+<span class="source-line-no">515</span><span id="line-515">    }</span>
+<span class="source-line-no">516</span><span id="line-516"></span>
+<span class="source-line-no">517</span><span id="line-517">    public static Set&lt;Class&lt;? extends Message&gt;&gt; findPossibleMessagesForCharacteristic(Characteristic characteristic) {</span>
+<span class="source-line-no">518</span><span id="line-518">        Set&lt;Class&lt;? extends Message&gt;&gt; items = new HashSet&lt;&gt;();</span>
+<span class="source-line-no">519</span><span id="line-519">        for (Map.Entry&lt;Pair&lt;Characteristic, Integer&gt;, Class&lt;? extends Message&gt;&gt; entry : OPCODES.entrySet()) {</span>
+<span class="source-line-no">520</span><span id="line-520">            if (entry.getKey().getLeft().equals(characteristic)) {</span>
+<span class="source-line-no">521</span><span id="line-521">                items.add(entry.getValue());</span>
+<span class="source-line-no">522</span><span id="line-522">            }</span>
+<span class="source-line-no">523</span><span id="line-523">        }</span>
+<span class="source-line-no">524</span><span id="line-524"></span>
+<span class="source-line-no">525</span><span id="line-525">        return items;</span>
+<span class="source-line-no">526</span><span id="line-526">    }</span>
+<span class="source-line-no">527</span><span id="line-527"></span>
+<span class="source-line-no">528</span><span id="line-528">    public static Class&lt;? extends Message&gt; fromOpcode(int opCode, Characteristic characteristic) {</span>
+<span class="source-line-no">529</span><span id="line-529">        return OPCODES.get(Pair.of(characteristic, opCode));</span>
+<span class="source-line-no">530</span><span id="line-530">    }</span>
+<span class="source-line-no">531</span><span id="line-531"></span>
+<span class="source-line-no">532</span><span id="line-532">    private final int requestOpCode;</span>
+<span class="source-line-no">533</span><span id="line-533">    private final Class&lt;? extends Message&gt; requestClass;</span>
+<span class="source-line-no">534</span><span id="line-534">    private final int responseOpCode;</span>
+<span class="source-line-no">535</span><span id="line-535">    private final Class&lt;? extends Message&gt; responseClass;</span>
+<span class="source-line-no">536</span><span id="line-536">    Messages(Class&lt;? extends Message&gt; requestClass, Class&lt;? extends Message&gt; responseClass) {</span>
+<span class="source-line-no">537</span><span id="line-537">        this.requestClass = requestClass;</span>
+<span class="source-line-no">538</span><span id="line-538">        this.requestOpCode = requestProps().opCode();</span>
+<span class="source-line-no">539</span><span id="line-539">        this.responseClass = responseClass;</span>
+<span class="source-line-no">540</span><span id="line-540">        this.responseOpCode = responseProps().opCode();</span>
+<span class="source-line-no">541</span><span id="line-541">    }</span>
+<span class="source-line-no">542</span><span id="line-542"></span>
+<span class="source-line-no">543</span><span id="line-543">    public int requestOpCode() {</span>
+<span class="source-line-no">544</span><span id="line-544">        return requestOpCode;</span>
 <span class="source-line-no">545</span><span id="line-545">    }</span>
-<span class="source-line-no">546</span><span id="line-546"></span>
-<span class="source-line-no">547</span><span id="line-547">    public Message request() {</span>
-<span class="source-line-no">548</span><span id="line-548">        try {</span>
-<span class="source-line-no">549</span><span id="line-549">            return requestClass.newInstance();</span>
-<span class="source-line-no">550</span><span id="line-550">        } catch (IllegalAccessException | InstantiationException | ClassCastException e) {</span>
-<span class="source-line-no">551</span><span id="line-551">            e.printStackTrace();</span>
-<span class="source-line-no">552</span><span id="line-552">            return null;</span>
-<span class="source-line-no">553</span><span id="line-553">        }</span>
-<span class="source-line-no">554</span><span id="line-554">    }</span>
-<span class="source-line-no">555</span><span id="line-555">    public Message response() {</span>
-<span class="source-line-no">556</span><span id="line-556">        try {</span>
-<span class="source-line-no">557</span><span id="line-557">            return responseClass.newInstance();</span>
-<span class="source-line-no">558</span><span id="line-558">        } catch (IllegalAccessException | InstantiationException | ClassCastException e) {</span>
-<span class="source-line-no">559</span><span id="line-559">            e.printStackTrace();</span>
-<span class="source-line-no">560</span><span id="line-560">            return null;</span>
-<span class="source-line-no">561</span><span id="line-561">        }</span>
-<span class="source-line-no">562</span><span id="line-562">    }</span>
-<span class="source-line-no">563</span><span id="line-563">}</span>
+<span class="source-line-no">546</span><span id="line-546">    public Class&lt;? extends Message&gt; requestClass() {</span>
+<span class="source-line-no">547</span><span id="line-547">        return requestClass;</span>
+<span class="source-line-no">548</span><span id="line-548">    }</span>
+<span class="source-line-no">549</span><span id="line-549">    public MessageProps requestProps() {</span>
+<span class="source-line-no">550</span><span id="line-550">        return requestClass.getAnnotation(MessageProps.class);</span>
+<span class="source-line-no">551</span><span id="line-551">    }</span>
+<span class="source-line-no">552</span><span id="line-552"></span>
+<span class="source-line-no">553</span><span id="line-553">    public int responseOpCode() {</span>
+<span class="source-line-no">554</span><span id="line-554">        return responseOpCode;</span>
+<span class="source-line-no">555</span><span id="line-555">    }</span>
+<span class="source-line-no">556</span><span id="line-556">    public Class&lt;? extends Message&gt; responseClass() {</span>
+<span class="source-line-no">557</span><span id="line-557">        return responseClass;</span>
+<span class="source-line-no">558</span><span id="line-558">    }</span>
+<span class="source-line-no">559</span><span id="line-559">    public MessageProps responseProps() {</span>
+<span class="source-line-no">560</span><span id="line-560">        return responseClass.getAnnotation(MessageProps.class);</span>
+<span class="source-line-no">561</span><span id="line-561">    }</span>
+<span class="source-line-no">562</span><span id="line-562"></span>
+<span class="source-line-no">563</span><span id="line-563">    public Message request() {</span>
+<span class="source-line-no">564</span><span id="line-564">        try {</span>
+<span class="source-line-no">565</span><span id="line-565">            return requestClass.newInstance();</span>
+<span class="source-line-no">566</span><span id="line-566">        } catch (IllegalAccessException | InstantiationException | ClassCastException e) {</span>
+<span class="source-line-no">567</span><span id="line-567">            e.printStackTrace();</span>
+<span class="source-line-no">568</span><span id="line-568">            return null;</span>
+<span class="source-line-no">569</span><span id="line-569">        }</span>
+<span class="source-line-no">570</span><span id="line-570">    }</span>
+<span class="source-line-no">571</span><span id="line-571">    public Message response() {</span>
+<span class="source-line-no">572</span><span id="line-572">        try {</span>
+<span class="source-line-no">573</span><span id="line-573">            return responseClass.newInstance();</span>
+<span class="source-line-no">574</span><span id="line-574">        } catch (IllegalAccessException | InstantiationException | ClassCastException e) {</span>
+<span class="source-line-no">575</span><span id="line-575">            e.printStackTrace();</span>
+<span class="source-line-no">576</span><span id="line-576">            return null;</span>
+<span class="source-line-no">577</span><span id="line-577">        }</span>
+<span class="source-line-no">578</span><span id="line-578">    }</span>
+<span class="source-line-no">579</span><span id="line-579">}</span>
 
 
 

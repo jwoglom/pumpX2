@@ -28,251 +28,256 @@
 <span class="source-line-no">011</span><span id="line-11">import java.math.BigInteger;</span>
 <span class="source-line-no">012</span><span id="line-12"></span>
 <span class="source-line-no">013</span><span id="line-13">/**</span>
-<span class="source-line-no">014</span><span id="line-14"> * Response message for {@link com.jwoglom.pumpx2.pump.messages.request.currentStatus.BolusCalcDataSnapshotRequest}, opCode 115, size 46.</span>
-<span class="source-line-no">015</span><span id="line-15"> *</span>
-<span class="source-line-no">016</span><span id="line-16"> * &lt;br&gt;</span>
-<span class="source-line-no">017</span><span id="line-17"> *</span>
-<span class="source-line-no">018</span><span id="line-18"> * </span>
-<span class="source-line-no">019</span><span id="line-19"> * &lt;table border='1'&gt;</span>
-<span class="source-line-no">020</span><span id="line-20"> * &lt;caption&gt;Message properties:&lt;/caption&gt;</span>
-<span class="source-line-no">021</span><span id="line-21"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;opCode&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;115&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">022</span><span id="line-22"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;size&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;46&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">023</span><span id="line-23"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;type&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;{@link com.jwoglom.pumpx2.pump.messages.MessageType#RESPONSE}&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">024</span><span id="line-24"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;request&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;{@link com.jwoglom.pumpx2.pump.messages.request.currentStatus.BolusCalcDataSnapshotRequest}&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">025</span><span id="line-25"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;minApi&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;{@link com.jwoglom.pumpx2.pump.messages.models.KnownApiVersion#API_V2_5}&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">026</span><span id="line-26"> * &lt;/table&gt;</span>
-<span class="source-line-no">027</span><span id="line-27"> */</span>
-<span class="source-line-no">028</span><span id="line-28">@MessageProps(</span>
-<span class="source-line-no">029</span><span id="line-29">    opCode=115,</span>
-<span class="source-line-no">030</span><span id="line-30">    size=46,</span>
-<span class="source-line-no">031</span><span id="line-31">    type=MessageType.RESPONSE,</span>
-<span class="source-line-no">032</span><span id="line-32">    request=BolusCalcDataSnapshotRequest.class,</span>
-<span class="source-line-no">033</span><span id="line-33">    minApi=KnownApiVersion.API_V2_5</span>
-<span class="source-line-no">034</span><span id="line-34">)</span>
-<span class="source-line-no">035</span><span id="line-35">public class BolusCalcDataSnapshotResponse extends Message {</span>
-<span class="source-line-no">036</span><span id="line-36">    </span>
-<span class="source-line-no">037</span><span id="line-37">    private boolean isUnacked;</span>
-<span class="source-line-no">038</span><span id="line-38">    private int correctionFactor;</span>
-<span class="source-line-no">039</span><span id="line-39">    private long iob;</span>
-<span class="source-line-no">040</span><span id="line-40">    private int cartridgeRemainingInsulin;</span>
-<span class="source-line-no">041</span><span id="line-41">    private int targetBg;</span>
-<span class="source-line-no">042</span><span id="line-42">    private int isf;</span>
-<span class="source-line-no">043</span><span id="line-43">    private boolean carbEntryEnabled;</span>
-<span class="source-line-no">044</span><span id="line-44">    private long carbRatio;</span>
-<span class="source-line-no">045</span><span id="line-45">    private int maxBolusAmount;</span>
-<span class="source-line-no">046</span><span id="line-46">    private long maxBolusHourlyTotal;</span>
-<span class="source-line-no">047</span><span id="line-47">    private boolean maxBolusEventsExceeded;</span>
-<span class="source-line-no">048</span><span id="line-48">    private boolean maxIobEventsExceeded;</span>
-<span class="source-line-no">049</span><span id="line-49">    private boolean isAutopopAllowed;</span>
-<span class="source-line-no">050</span><span id="line-50">    </span>
-<span class="source-line-no">051</span><span id="line-51">    public BolusCalcDataSnapshotResponse() {}</span>
-<span class="source-line-no">052</span><span id="line-52">    </span>
-<span class="source-line-no">053</span><span id="line-53">    public BolusCalcDataSnapshotResponse(boolean isUnacked, int correctionFactor, long iob, int cartridgeRemainingInsulin, int targetBg, int isf, boolean carbEntryEnabled, long carbRatio, int maxBolusAmount, long maxBolusHourlyTotal, boolean maxBolusEventsExceeded, boolean maxIobEventsExceeded, boolean isAutopopAllowed) {</span>
-<span class="source-line-no">054</span><span id="line-54">        this(isUnacked, correctionFactor, iob, cartridgeRemainingInsulin, targetBg, isf, carbEntryEnabled, carbRatio, maxBolusAmount, maxBolusHourlyTotal, maxBolusEventsExceeded, maxIobEventsExceeded, isAutopopAllowed, new byte[11], new byte[8]);</span>
-<span class="source-line-no">055</span><span id="line-55">    }</span>
-<span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">    public BolusCalcDataSnapshotResponse(boolean isUnacked, int correctionFactor, long iob, int cartridgeRemainingInsulin, int targetBg, int isf, boolean carbEntryEnabled, long carbRatio, int maxBolusAmount, long maxBolusHourlyTotal, boolean maxBolusEventsExceeded, boolean maxIobEventsExceeded, boolean isAutopopAllowed, byte[] unknown11bytes, byte[] unknown8bytes) {</span>
-<span class="source-line-no">058</span><span id="line-58">        this.cargo = buildCargo(isUnacked, correctionFactor, iob, cartridgeRemainingInsulin, targetBg, isf, carbEntryEnabled, carbRatio, maxBolusAmount, maxBolusHourlyTotal, maxBolusEventsExceeded, maxIobEventsExceeded, isAutopopAllowed, unknown11bytes, unknown8bytes);</span>
-<span class="source-line-no">059</span><span id="line-59">        this.isUnacked = isUnacked;</span>
-<span class="source-line-no">060</span><span id="line-60">        this.correctionFactor = correctionFactor;</span>
-<span class="source-line-no">061</span><span id="line-61">        this.iob = iob;</span>
-<span class="source-line-no">062</span><span id="line-62">        this.cartridgeRemainingInsulin = cartridgeRemainingInsulin;</span>
-<span class="source-line-no">063</span><span id="line-63">        this.targetBg = targetBg;</span>
-<span class="source-line-no">064</span><span id="line-64">        this.isf = isf;</span>
-<span class="source-line-no">065</span><span id="line-65">        this.carbEntryEnabled = carbEntryEnabled;</span>
-<span class="source-line-no">066</span><span id="line-66">        this.carbRatio = carbRatio;</span>
-<span class="source-line-no">067</span><span id="line-67">        this.maxBolusAmount = maxBolusAmount;</span>
-<span class="source-line-no">068</span><span id="line-68">        this.maxBolusHourlyTotal = maxBolusHourlyTotal;</span>
-<span class="source-line-no">069</span><span id="line-69">        this.maxBolusEventsExceeded = maxBolusEventsExceeded;</span>
-<span class="source-line-no">070</span><span id="line-70">        this.maxIobEventsExceeded = maxIobEventsExceeded;</span>
-<span class="source-line-no">071</span><span id="line-71">        this.isAutopopAllowed = isAutopopAllowed;</span>
-<span class="source-line-no">072</span><span id="line-72">        </span>
-<span class="source-line-no">073</span><span id="line-73">    }</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">    /**</span>
-<span class="source-line-no">076</span><span id="line-76">     * &lt;table border="1"&gt;</span>
-<span class="source-line-no">077</span><span id="line-77">     * &lt;caption&gt;Parsed fields for BolusCalcDataSnapshotResponse:&lt;/caption&gt;</span>
-<span class="source-line-no">078</span><span id="line-78">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;isUnacked&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[0] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">079</span><span id="line-79">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;correctionFactor&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 1)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">080</span><span id="line-80">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;iob&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readUint32(raw, 3)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">081</span><span id="line-81">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;cartridgeRemainingInsulin&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 7)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">082</span><span id="line-82">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;targetBg&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 9)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">083</span><span id="line-83">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;isf&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 11)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">084</span><span id="line-84">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;carbEntryEnabled&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[13] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">085</span><span id="line-85">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;carbRatio&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readUint32(raw, 14)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">086</span><span id="line-86">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;maxBolusAmount&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 18)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">087</span><span id="line-87">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;maxBolusHourlyTotal&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readUint32(raw, 20)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">088</span><span id="line-88">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;maxBolusEventsExceeded&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[24] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">089</span><span id="line-89">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;maxIobEventsExceeded&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[25] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">090</span><span id="line-90">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;isAutopopAllowed&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[37] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">091</span><span id="line-91">     * &lt;/table&gt;</span>
-<span class="source-line-no">092</span><span id="line-92">     */</span>
-<span class="source-line-no">093</span><span id="line-93">    public void parse(byte[] raw) {</span>
-<span class="source-line-no">094</span><span id="line-94">        Validate.isTrue(raw.length == props().size());</span>
-<span class="source-line-no">095</span><span id="line-95">        this.cargo = raw;</span>
-<span class="source-line-no">096</span><span id="line-96">        this.isUnacked = raw[0] != 0;</span>
-<span class="source-line-no">097</span><span id="line-97">        this.correctionFactor = Bytes.readShort(raw, 1);</span>
-<span class="source-line-no">098</span><span id="line-98">        this.iob = Bytes.readUint32(raw, 3);</span>
-<span class="source-line-no">099</span><span id="line-99">        this.cartridgeRemainingInsulin = Bytes.readShort(raw, 7);</span>
-<span class="source-line-no">100</span><span id="line-100">        this.targetBg = Bytes.readShort(raw, 9);</span>
-<span class="source-line-no">101</span><span id="line-101">        this.isf = Bytes.readShort(raw, 11);</span>
-<span class="source-line-no">102</span><span id="line-102">        this.carbEntryEnabled = raw[13] != 0;</span>
-<span class="source-line-no">103</span><span id="line-103">        this.carbRatio = Bytes.readUint32(raw, 14);</span>
-<span class="source-line-no">104</span><span id="line-104">        this.maxBolusAmount = Bytes.readShort(raw, 18);</span>
-<span class="source-line-no">105</span><span id="line-105">        this.maxBolusHourlyTotal = Bytes.readUint32(raw, 20);</span>
-<span class="source-line-no">106</span><span id="line-106">        this.maxBolusEventsExceeded = raw[24] != 0;</span>
-<span class="source-line-no">107</span><span id="line-107">        this.maxIobEventsExceeded = raw[25] != 0;</span>
-<span class="source-line-no">108</span><span id="line-108">        this.isAutopopAllowed = raw[37] != 0;</span>
-<span class="source-line-no">109</span><span id="line-109">        </span>
-<span class="source-line-no">110</span><span id="line-110">    }</span>
-<span class="source-line-no">111</span><span id="line-111"></span>
-<span class="source-line-no">112</span><span id="line-112">    </span>
-<span class="source-line-no">113</span><span id="line-113">    /**</span>
-<span class="source-line-no">114</span><span id="line-114">     * &lt;table border="1"&gt;</span>
-<span class="source-line-no">115</span><span id="line-115">     * &lt;caption&gt;Byte layout for BolusCalcDataSnapshotResponse.buildCargo(...):&lt;/caption&gt;</span>
-<span class="source-line-no">116</span><span id="line-116">     * &lt;tr&gt;&lt;th&gt;Offset&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">117</span><span id="line-117">     * &lt;tr&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (isUnacked ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">118</span><span id="line-118">     * &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(correctionFactor) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">119</span><span id="line-119">     * &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(correctionFactor) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">120</span><span id="line-120">     * &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(iob) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">121</span><span id="line-121">     * &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(iob) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">122</span><span id="line-122">     * &lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(iob) [byte 2]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">123</span><span id="line-123">     * &lt;tr&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(iob) [byte 3]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">124</span><span id="line-124">     * &lt;tr&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(cartridgeRemainingInsulin) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">125</span><span id="line-125">     * &lt;tr&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(cartridgeRemainingInsulin) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">126</span><span id="line-126">     * &lt;tr&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(targetBg) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">127</span><span id="line-127">     * &lt;tr&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(targetBg) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">128</span><span id="line-128">     * &lt;tr&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(isf) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">129</span><span id="line-129">     * &lt;tr&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(isf) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">130</span><span id="line-130">     * &lt;tr&gt;&lt;td&gt;13&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (carbEntryEnabled ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">131</span><span id="line-131">     * &lt;tr&gt;&lt;td&gt;14&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(carbRatio) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">132</span><span id="line-132">     * &lt;tr&gt;&lt;td&gt;15&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(carbRatio) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">133</span><span id="line-133">     * &lt;tr&gt;&lt;td&gt;16&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(carbRatio) [byte 2]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">134</span><span id="line-134">     * &lt;tr&gt;&lt;td&gt;17&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(carbRatio) [byte 3]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">135</span><span id="line-135">     * &lt;tr&gt;&lt;td&gt;18&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(maxBolusAmount) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">136</span><span id="line-136">     * &lt;tr&gt;&lt;td&gt;19&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(maxBolusAmount) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">137</span><span id="line-137">     * &lt;tr&gt;&lt;td&gt;20&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(maxBolusHourlyTotal) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">138</span><span id="line-138">     * &lt;tr&gt;&lt;td&gt;21&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(maxBolusHourlyTotal) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">139</span><span id="line-139">     * &lt;tr&gt;&lt;td&gt;22&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(maxBolusHourlyTotal) [byte 2]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">140</span><span id="line-140">     * &lt;tr&gt;&lt;td&gt;23&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(maxBolusHourlyTotal) [byte 3]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">141</span><span id="line-141">     * &lt;tr&gt;&lt;td&gt;24&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (maxBolusEventsExceeded ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">142</span><span id="line-142">     * &lt;tr&gt;&lt;td&gt;25&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (maxIobEventsExceeded ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">143</span><span id="line-143">     * &lt;tr&gt;&lt;td&gt;26&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (isAutopopAllowed ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">144</span><span id="line-144">     * &lt;/table&gt;</span>
-<span class="source-line-no">145</span><span id="line-145">     */</span>
-<span class="source-line-no">146</span><span id="line-146">    public static byte[] buildCargo(boolean isUnacked, int correctionFactor, long iob, int cartridgeRemainingInsulin, int targetBg, int isf, boolean carbEntryEnabled, long carbRatio, int maxBolusAmount, long maxBolusHourlyTotal, boolean maxBolusEventsExceeded, boolean maxIobEventsExceeded, boolean isAutopopAllowed, byte[] unknown11bytes, byte[] unknown8bytes) {</span>
-<span class="source-line-no">147</span><span id="line-147">        return Bytes.combine(</span>
-<span class="source-line-no">148</span><span id="line-148">            new byte[]{ (byte) (isUnacked ? 1 : 0) }, </span>
-<span class="source-line-no">149</span><span id="line-149">            Bytes.firstTwoBytesLittleEndian(correctionFactor), </span>
-<span class="source-line-no">150</span><span id="line-150">            Bytes.toUint32(iob), </span>
-<span class="source-line-no">151</span><span id="line-151">            Bytes.firstTwoBytesLittleEndian(cartridgeRemainingInsulin), </span>
-<span class="source-line-no">152</span><span id="line-152">            Bytes.firstTwoBytesLittleEndian(targetBg), </span>
-<span class="source-line-no">153</span><span id="line-153">            Bytes.firstTwoBytesLittleEndian(isf), </span>
-<span class="source-line-no">154</span><span id="line-154">            new byte[]{ (byte) (carbEntryEnabled ? 1 : 0) }, </span>
-<span class="source-line-no">155</span><span id="line-155">            Bytes.toUint32(carbRatio), </span>
-<span class="source-line-no">156</span><span id="line-156">            Bytes.firstTwoBytesLittleEndian(maxBolusAmount), </span>
-<span class="source-line-no">157</span><span id="line-157">            Bytes.toUint32(maxBolusHourlyTotal), </span>
-<span class="source-line-no">158</span><span id="line-158">            new byte[]{ (byte) (maxBolusEventsExceeded ? 1 : 0) }, </span>
-<span class="source-line-no">159</span><span id="line-159">            new byte[]{ (byte) (maxIobEventsExceeded ? 1 : 0) },</span>
-<span class="source-line-no">160</span><span id="line-160">            unknown11bytes, // this contains unknown values</span>
-<span class="source-line-no">161</span><span id="line-161">            new byte[]{ (byte) (isAutopopAllowed ? 1 : 0) },</span>
-<span class="source-line-no">162</span><span id="line-162">            unknown8bytes); // this contains unknown values</span>
-<span class="source-line-no">163</span><span id="line-163">    }</span>
-<span class="source-line-no">164</span><span id="line-164"></span>
-<span class="source-line-no">165</span><span id="line-165">    /**</span>
-<span class="source-line-no">166</span><span id="line-166">     * @return true if the data could not be retrieved successfully or is blank</span>
-<span class="source-line-no">167</span><span id="line-167">     */</span>
-<span class="source-line-no">168</span><span id="line-168">    public boolean getIsUnacked() {</span>
-<span class="source-line-no">169</span><span id="line-169">        return isUnacked;</span>
-<span class="source-line-no">170</span><span id="line-170">    }</span>
-<span class="source-line-no">171</span><span id="line-171"></span>
-<span class="source-line-no">172</span><span id="line-172">    /**</span>
-<span class="source-line-no">173</span><span id="line-173">     * @return the current BG from the CGM if present in mg/dL</span>
-<span class="source-line-no">174</span><span id="line-174">     */</span>
-<span class="source-line-no">175</span><span id="line-175">    public int getCorrectionFactor() {</span>
-<span class="source-line-no">176</span><span id="line-176">        return correctionFactor;</span>
-<span class="source-line-no">177</span><span id="line-177">    }</span>
-<span class="source-line-no">178</span><span id="line-178"></span>
-<span class="source-line-no">179</span><span id="line-179">    /**</span>
-<span class="source-line-no">180</span><span id="line-180">     * @return the insulin on board in 1000-units</span>
-<span class="source-line-no">181</span><span id="line-181">     */</span>
-<span class="source-line-no">182</span><span id="line-182">    public long getIob() {</span>
-<span class="source-line-no">183</span><span id="line-183">        return iob;</span>
-<span class="source-line-no">184</span><span id="line-184">    }</span>
-<span class="source-line-no">185</span><span id="line-185"></span>
-<span class="source-line-no">186</span><span id="line-186">    /**</span>
-<span class="source-line-no">187</span><span id="line-187">     * @return the units of insulin remaining in the cartridge</span>
-<span class="source-line-no">188</span><span id="line-188">     */</span>
-<span class="source-line-no">189</span><span id="line-189">    public int getCartridgeRemainingInsulin() {</span>
-<span class="source-line-no">190</span><span id="line-190">        return cartridgeRemainingInsulin;</span>
-<span class="source-line-no">191</span><span id="line-191">    }</span>
-<span class="source-line-no">192</span><span id="line-192"></span>
-<span class="source-line-no">193</span><span id="line-193">    /**</span>
-<span class="source-line-no">194</span><span id="line-194">     * @return the target BG from the pump profile</span>
-<span class="source-line-no">195</span><span id="line-195">     */</span>
-<span class="source-line-no">196</span><span id="line-196">    public int getTargetBg() {</span>
-<span class="source-line-no">197</span><span id="line-197">        return targetBg;</span>
-<span class="source-line-no">198</span><span id="line-198">    }</span>
-<span class="source-line-no">199</span><span id="line-199"></span>
-<span class="source-line-no">200</span><span id="line-200">    /**</span>
-<span class="source-line-no">201</span><span id="line-201">     * @return the insulin sensitivity factor, i.e. 1 unit : __ mg/dL correction factor</span>
-<span class="source-line-no">202</span><span id="line-202">     */</span>
-<span class="source-line-no">203</span><span id="line-203">    public int getIsf() {</span>
-<span class="source-line-no">204</span><span id="line-204">        return isf;</span>
-<span class="source-line-no">205</span><span id="line-205">    }</span>
-<span class="source-line-no">206</span><span id="line-206"></span>
-<span class="source-line-no">207</span><span id="line-207">    /**</span>
-<span class="source-line-no">208</span><span id="line-208">     * @return if carb entry is enabled in the pump profile settings</span>
-<span class="source-line-no">209</span><span id="line-209">     */</span>
-<span class="source-line-no">210</span><span id="line-210">    public boolean getCarbEntryEnabled() {</span>
-<span class="source-line-no">211</span><span id="line-211">        return carbEntryEnabled;</span>
-<span class="source-line-no">212</span><span id="line-212">    }</span>
-<span class="source-line-no">213</span><span id="line-213"></span>
-<span class="source-line-no">214</span><span id="line-214">    /**</span>
-<span class="source-line-no">215</span><span id="line-215">     * @return the ratio from 1 milliunit : __ grams, or 1 unit : (__ * 1000) grams. If the carb</span>
-<span class="source-line-no">216</span><span id="line-216">     * ratio in the pump is 1u : 6 grams, then the long value returned is 6000</span>
-<span class="source-line-no">217</span><span id="line-217">     */</span>
-<span class="source-line-no">218</span><span id="line-218">    public long getCarbRatio() {</span>
-<span class="source-line-no">219</span><span id="line-219">        return carbRatio;</span>
-<span class="source-line-no">220</span><span id="line-220">    }</span>
-<span class="source-line-no">221</span><span id="line-221"></span>
-<span class="source-line-no">222</span><span id="line-222">    /**</span>
-<span class="source-line-no">223</span><span id="line-223">     * @return the maximum amount allowed in one bolus insulin delivery, in milliunits</span>
-<span class="source-line-no">224</span><span id="line-224">     */</span>
-<span class="source-line-no">225</span><span id="line-225">    public int getMaxBolusAmount() {</span>
-<span class="source-line-no">226</span><span id="line-226">        return maxBolusAmount;</span>
-<span class="source-line-no">227</span><span id="line-227">    }</span>
-<span class="source-line-no">228</span><span id="line-228"></span>
-<span class="source-line-no">229</span><span id="line-229">    /**</span>
-<span class="source-line-no">230</span><span id="line-230">     * @return the maximum amount allowed for boluses in a single hour, OR 0 if not configured</span>
-<span class="source-line-no">231</span><span id="line-231">     */</span>
-<span class="source-line-no">232</span><span id="line-232">    public long getMaxBolusHourlyTotal() {</span>
-<span class="source-line-no">233</span><span id="line-233">        return maxBolusHourlyTotal;</span>
-<span class="source-line-no">234</span><span id="line-234">    }</span>
-<span class="source-line-no">235</span><span id="line-235"></span>
-<span class="source-line-no">236</span><span id="line-236">    /**</span>
-<span class="source-line-no">237</span><span id="line-237">     * @return true if the maximum bolus has been exceeded for the interval</span>
-<span class="source-line-no">238</span><span id="line-238">     */</span>
-<span class="source-line-no">239</span><span id="line-239">    public boolean getMaxBolusEventsExceeded() {</span>
-<span class="source-line-no">240</span><span id="line-240">        return maxBolusEventsExceeded;</span>
-<span class="source-line-no">241</span><span id="line-241">    }</span>
-<span class="source-line-no">242</span><span id="line-242"></span>
-<span class="source-line-no">243</span><span id="line-243">    /**</span>
-<span class="source-line-no">244</span><span id="line-244">     * @return true if the maximum iob has been reached for the interval (i.e. max hourly bolus)</span>
-<span class="source-line-no">245</span><span id="line-245">     */</span>
-<span class="source-line-no">246</span><span id="line-246">    public boolean getMaxIobEventsExceeded() {</span>
-<span class="source-line-no">247</span><span id="line-247">        return maxIobEventsExceeded;</span>
-<span class="source-line-no">248</span><span id="line-248">    }</span>
-<span class="source-line-no">249</span><span id="line-249"></span>
-<span class="source-line-no">250</span><span id="line-250">    /**</span>
-<span class="source-line-no">251</span><span id="line-251">     * @return true if the {@link #getCorrectionFactor()} amount can be used to fill in the current</span>
-<span class="source-line-no">252</span><span id="line-252">     * BG from the CGM to automatically add a correction to the insulin amount</span>
-<span class="source-line-no">253</span><span id="line-253">     */</span>
-<span class="source-line-no">254</span><span id="line-254">    public boolean getIsAutopopAllowed() {</span>
-<span class="source-line-no">255</span><span id="line-255">        return isAutopopAllowed;</span>
-<span class="source-line-no">256</span><span id="line-256">    }</span>
-<span class="source-line-no">257</span><span id="line-257">    </span>
-<span class="source-line-no">258</span><span id="line-258">}</span>
+<span class="source-line-no">014</span><span id="line-14"> * &lt;p&gt;Named {@code BolusCalculatorDataSnapshotResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).</span>
+<span class="source-line-no">015</span><span id="line-15"> */</span>
+<span class="source-line-no">016</span><span id="line-16"></span>
+<span class="source-line-no">017</span><span id="line-17">/**</span>
+<span class="source-line-no">018</span><span id="line-18"> * Response message for {@link com.jwoglom.pumpx2.pump.messages.request.currentStatus.BolusCalcDataSnapshotRequest}, opCode 115, size 46.</span>
+<span class="source-line-no">019</span><span id="line-19"> *</span>
+<span class="source-line-no">020</span><span id="line-20"> * &lt;br&gt;</span>
+<span class="source-line-no">021</span><span id="line-21"> *</span>
+<span class="source-line-no">022</span><span id="line-22"> * &lt;p&gt;Named {@code BolusCalculatorDataSnapshotResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).</span>
+<span class="source-line-no">023</span><span id="line-23"> *</span>
+<span class="source-line-no">024</span><span id="line-24"> * </span>
+<span class="source-line-no">025</span><span id="line-25"> * &lt;table border='1'&gt;</span>
+<span class="source-line-no">026</span><span id="line-26"> * &lt;caption&gt;Message properties:&lt;/caption&gt;</span>
+<span class="source-line-no">027</span><span id="line-27"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;opCode&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;115&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">028</span><span id="line-28"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;size&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;46&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">029</span><span id="line-29"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;type&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;{@link com.jwoglom.pumpx2.pump.messages.MessageType#RESPONSE}&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">030</span><span id="line-30"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;request&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;{@link com.jwoglom.pumpx2.pump.messages.request.currentStatus.BolusCalcDataSnapshotRequest}&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">031</span><span id="line-31"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;minApi&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;{@link com.jwoglom.pumpx2.pump.messages.models.KnownApiVersion#API_V2_5}&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">032</span><span id="line-32"> * &lt;/table&gt;</span>
+<span class="source-line-no">033</span><span id="line-33"> */@MessageProps(</span>
+<span class="source-line-no">034</span><span id="line-34">    opCode=115,</span>
+<span class="source-line-no">035</span><span id="line-35">    size=46,</span>
+<span class="source-line-no">036</span><span id="line-36">    type=MessageType.RESPONSE,</span>
+<span class="source-line-no">037</span><span id="line-37">    request=BolusCalcDataSnapshotRequest.class,</span>
+<span class="source-line-no">038</span><span id="line-38">    minApi=KnownApiVersion.API_V2_5</span>
+<span class="source-line-no">039</span><span id="line-39">)</span>
+<span class="source-line-no">040</span><span id="line-40">public class BolusCalcDataSnapshotResponse extends Message {</span>
+<span class="source-line-no">041</span><span id="line-41">    </span>
+<span class="source-line-no">042</span><span id="line-42">    private boolean isUnacked;</span>
+<span class="source-line-no">043</span><span id="line-43">    private int correctionFactor;</span>
+<span class="source-line-no">044</span><span id="line-44">    private long iob;</span>
+<span class="source-line-no">045</span><span id="line-45">    private int cartridgeRemainingInsulin;</span>
+<span class="source-line-no">046</span><span id="line-46">    private int targetBg;</span>
+<span class="source-line-no">047</span><span id="line-47">    private int isf;</span>
+<span class="source-line-no">048</span><span id="line-48">    private boolean carbEntryEnabled;</span>
+<span class="source-line-no">049</span><span id="line-49">    private long carbRatio;</span>
+<span class="source-line-no">050</span><span id="line-50">    private int maxBolusAmount;</span>
+<span class="source-line-no">051</span><span id="line-51">    private long maxBolusHourlyTotal;</span>
+<span class="source-line-no">052</span><span id="line-52">    private boolean maxBolusEventsExceeded;</span>
+<span class="source-line-no">053</span><span id="line-53">    private boolean maxIobEventsExceeded;</span>
+<span class="source-line-no">054</span><span id="line-54">    private boolean isAutopopAllowed;</span>
+<span class="source-line-no">055</span><span id="line-55">    </span>
+<span class="source-line-no">056</span><span id="line-56">    public BolusCalcDataSnapshotResponse() {}</span>
+<span class="source-line-no">057</span><span id="line-57">    </span>
+<span class="source-line-no">058</span><span id="line-58">    public BolusCalcDataSnapshotResponse(boolean isUnacked, int correctionFactor, long iob, int cartridgeRemainingInsulin, int targetBg, int isf, boolean carbEntryEnabled, long carbRatio, int maxBolusAmount, long maxBolusHourlyTotal, boolean maxBolusEventsExceeded, boolean maxIobEventsExceeded, boolean isAutopopAllowed) {</span>
+<span class="source-line-no">059</span><span id="line-59">        this(isUnacked, correctionFactor, iob, cartridgeRemainingInsulin, targetBg, isf, carbEntryEnabled, carbRatio, maxBolusAmount, maxBolusHourlyTotal, maxBolusEventsExceeded, maxIobEventsExceeded, isAutopopAllowed, new byte[11], new byte[8]);</span>
+<span class="source-line-no">060</span><span id="line-60">    }</span>
+<span class="source-line-no">061</span><span id="line-61"></span>
+<span class="source-line-no">062</span><span id="line-62">    public BolusCalcDataSnapshotResponse(boolean isUnacked, int correctionFactor, long iob, int cartridgeRemainingInsulin, int targetBg, int isf, boolean carbEntryEnabled, long carbRatio, int maxBolusAmount, long maxBolusHourlyTotal, boolean maxBolusEventsExceeded, boolean maxIobEventsExceeded, boolean isAutopopAllowed, byte[] unknown11bytes, byte[] unknown8bytes) {</span>
+<span class="source-line-no">063</span><span id="line-63">        this.cargo = buildCargo(isUnacked, correctionFactor, iob, cartridgeRemainingInsulin, targetBg, isf, carbEntryEnabled, carbRatio, maxBolusAmount, maxBolusHourlyTotal, maxBolusEventsExceeded, maxIobEventsExceeded, isAutopopAllowed, unknown11bytes, unknown8bytes);</span>
+<span class="source-line-no">064</span><span id="line-64">        this.isUnacked = isUnacked;</span>
+<span class="source-line-no">065</span><span id="line-65">        this.correctionFactor = correctionFactor;</span>
+<span class="source-line-no">066</span><span id="line-66">        this.iob = iob;</span>
+<span class="source-line-no">067</span><span id="line-67">        this.cartridgeRemainingInsulin = cartridgeRemainingInsulin;</span>
+<span class="source-line-no">068</span><span id="line-68">        this.targetBg = targetBg;</span>
+<span class="source-line-no">069</span><span id="line-69">        this.isf = isf;</span>
+<span class="source-line-no">070</span><span id="line-70">        this.carbEntryEnabled = carbEntryEnabled;</span>
+<span class="source-line-no">071</span><span id="line-71">        this.carbRatio = carbRatio;</span>
+<span class="source-line-no">072</span><span id="line-72">        this.maxBolusAmount = maxBolusAmount;</span>
+<span class="source-line-no">073</span><span id="line-73">        this.maxBolusHourlyTotal = maxBolusHourlyTotal;</span>
+<span class="source-line-no">074</span><span id="line-74">        this.maxBolusEventsExceeded = maxBolusEventsExceeded;</span>
+<span class="source-line-no">075</span><span id="line-75">        this.maxIobEventsExceeded = maxIobEventsExceeded;</span>
+<span class="source-line-no">076</span><span id="line-76">        this.isAutopopAllowed = isAutopopAllowed;</span>
+<span class="source-line-no">077</span><span id="line-77">        </span>
+<span class="source-line-no">078</span><span id="line-78">    }</span>
+<span class="source-line-no">079</span><span id="line-79"></span>
+<span class="source-line-no">080</span><span id="line-80">    /**</span>
+<span class="source-line-no">081</span><span id="line-81">     * &lt;table border="1"&gt;</span>
+<span class="source-line-no">082</span><span id="line-82">     * &lt;caption&gt;Parsed fields for BolusCalcDataSnapshotResponse:&lt;/caption&gt;</span>
+<span class="source-line-no">083</span><span id="line-83">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;isUnacked&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[0] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">084</span><span id="line-84">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;correctionFactor&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 1)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">085</span><span id="line-85">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;iob&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readUint32(raw, 3)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">086</span><span id="line-86">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;cartridgeRemainingInsulin&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 7)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">087</span><span id="line-87">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;targetBg&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 9)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">088</span><span id="line-88">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;isf&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 11)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">089</span><span id="line-89">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;carbEntryEnabled&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[13] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">090</span><span id="line-90">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;carbRatio&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readUint32(raw, 14)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">091</span><span id="line-91">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;maxBolusAmount&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 18)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">092</span><span id="line-92">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;maxBolusHourlyTotal&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readUint32(raw, 20)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">093</span><span id="line-93">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;maxBolusEventsExceeded&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[24] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">094</span><span id="line-94">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;maxIobEventsExceeded&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[25] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">095</span><span id="line-95">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;isAutopopAllowed&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[37] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">096</span><span id="line-96">     * &lt;/table&gt;</span>
+<span class="source-line-no">097</span><span id="line-97">     */</span>
+<span class="source-line-no">098</span><span id="line-98">    public void parse(byte[] raw) {</span>
+<span class="source-line-no">099</span><span id="line-99">        Validate.isTrue(raw.length == props().size());</span>
+<span class="source-line-no">100</span><span id="line-100">        this.cargo = raw;</span>
+<span class="source-line-no">101</span><span id="line-101">        this.isUnacked = raw[0] != 0;</span>
+<span class="source-line-no">102</span><span id="line-102">        this.correctionFactor = Bytes.readShort(raw, 1);</span>
+<span class="source-line-no">103</span><span id="line-103">        this.iob = Bytes.readUint32(raw, 3);</span>
+<span class="source-line-no">104</span><span id="line-104">        this.cartridgeRemainingInsulin = Bytes.readShort(raw, 7);</span>
+<span class="source-line-no">105</span><span id="line-105">        this.targetBg = Bytes.readShort(raw, 9);</span>
+<span class="source-line-no">106</span><span id="line-106">        this.isf = Bytes.readShort(raw, 11);</span>
+<span class="source-line-no">107</span><span id="line-107">        this.carbEntryEnabled = raw[13] != 0;</span>
+<span class="source-line-no">108</span><span id="line-108">        this.carbRatio = Bytes.readUint32(raw, 14);</span>
+<span class="source-line-no">109</span><span id="line-109">        this.maxBolusAmount = Bytes.readShort(raw, 18);</span>
+<span class="source-line-no">110</span><span id="line-110">        this.maxBolusHourlyTotal = Bytes.readUint32(raw, 20);</span>
+<span class="source-line-no">111</span><span id="line-111">        this.maxBolusEventsExceeded = raw[24] != 0;</span>
+<span class="source-line-no">112</span><span id="line-112">        this.maxIobEventsExceeded = raw[25] != 0;</span>
+<span class="source-line-no">113</span><span id="line-113">        this.isAutopopAllowed = raw[37] != 0;</span>
+<span class="source-line-no">114</span><span id="line-114">        </span>
+<span class="source-line-no">115</span><span id="line-115">    }</span>
+<span class="source-line-no">116</span><span id="line-116"></span>
+<span class="source-line-no">117</span><span id="line-117">    </span>
+<span class="source-line-no">118</span><span id="line-118">    /**</span>
+<span class="source-line-no">119</span><span id="line-119">     * &lt;table border="1"&gt;</span>
+<span class="source-line-no">120</span><span id="line-120">     * &lt;caption&gt;Byte layout for BolusCalcDataSnapshotResponse.buildCargo(...):&lt;/caption&gt;</span>
+<span class="source-line-no">121</span><span id="line-121">     * &lt;tr&gt;&lt;th&gt;Offset&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">122</span><span id="line-122">     * &lt;tr&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (isUnacked ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">123</span><span id="line-123">     * &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(correctionFactor) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">124</span><span id="line-124">     * &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(correctionFactor) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">125</span><span id="line-125">     * &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(iob) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">126</span><span id="line-126">     * &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(iob) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">127</span><span id="line-127">     * &lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(iob) [byte 2]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">128</span><span id="line-128">     * &lt;tr&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(iob) [byte 3]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">129</span><span id="line-129">     * &lt;tr&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(cartridgeRemainingInsulin) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">130</span><span id="line-130">     * &lt;tr&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(cartridgeRemainingInsulin) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">131</span><span id="line-131">     * &lt;tr&gt;&lt;td&gt;9&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(targetBg) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">132</span><span id="line-132">     * &lt;tr&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(targetBg) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">133</span><span id="line-133">     * &lt;tr&gt;&lt;td&gt;11&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(isf) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">134</span><span id="line-134">     * &lt;tr&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(isf) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">135</span><span id="line-135">     * &lt;tr&gt;&lt;td&gt;13&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (carbEntryEnabled ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">136</span><span id="line-136">     * &lt;tr&gt;&lt;td&gt;14&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(carbRatio) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">137</span><span id="line-137">     * &lt;tr&gt;&lt;td&gt;15&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(carbRatio) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">138</span><span id="line-138">     * &lt;tr&gt;&lt;td&gt;16&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(carbRatio) [byte 2]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">139</span><span id="line-139">     * &lt;tr&gt;&lt;td&gt;17&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(carbRatio) [byte 3]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">140</span><span id="line-140">     * &lt;tr&gt;&lt;td&gt;18&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(maxBolusAmount) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">141</span><span id="line-141">     * &lt;tr&gt;&lt;td&gt;19&lt;/td&gt;&lt;td&gt;&lt;code&gt;firstTwoBytesLittleEndian(maxBolusAmount) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">142</span><span id="line-142">     * &lt;tr&gt;&lt;td&gt;20&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(maxBolusHourlyTotal) [byte 0]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">143</span><span id="line-143">     * &lt;tr&gt;&lt;td&gt;21&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(maxBolusHourlyTotal) [byte 1]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">144</span><span id="line-144">     * &lt;tr&gt;&lt;td&gt;22&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(maxBolusHourlyTotal) [byte 2]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">145</span><span id="line-145">     * &lt;tr&gt;&lt;td&gt;23&lt;/td&gt;&lt;td&gt;&lt;code&gt;toUint32(maxBolusHourlyTotal) [byte 3]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">146</span><span id="line-146">     * &lt;tr&gt;&lt;td&gt;24&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (maxBolusEventsExceeded ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">147</span><span id="line-147">     * &lt;tr&gt;&lt;td&gt;25&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (maxIobEventsExceeded ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">148</span><span id="line-148">     * &lt;tr&gt;&lt;td&gt;26&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (isAutopopAllowed ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">149</span><span id="line-149">     * &lt;/table&gt;</span>
+<span class="source-line-no">150</span><span id="line-150">     */</span>
+<span class="source-line-no">151</span><span id="line-151">    public static byte[] buildCargo(boolean isUnacked, int correctionFactor, long iob, int cartridgeRemainingInsulin, int targetBg, int isf, boolean carbEntryEnabled, long carbRatio, int maxBolusAmount, long maxBolusHourlyTotal, boolean maxBolusEventsExceeded, boolean maxIobEventsExceeded, boolean isAutopopAllowed, byte[] unknown11bytes, byte[] unknown8bytes) {</span>
+<span class="source-line-no">152</span><span id="line-152">        return Bytes.combine(</span>
+<span class="source-line-no">153</span><span id="line-153">            new byte[]{ (byte) (isUnacked ? 1 : 0) }, </span>
+<span class="source-line-no">154</span><span id="line-154">            Bytes.firstTwoBytesLittleEndian(correctionFactor), </span>
+<span class="source-line-no">155</span><span id="line-155">            Bytes.toUint32(iob), </span>
+<span class="source-line-no">156</span><span id="line-156">            Bytes.firstTwoBytesLittleEndian(cartridgeRemainingInsulin), </span>
+<span class="source-line-no">157</span><span id="line-157">            Bytes.firstTwoBytesLittleEndian(targetBg), </span>
+<span class="source-line-no">158</span><span id="line-158">            Bytes.firstTwoBytesLittleEndian(isf), </span>
+<span class="source-line-no">159</span><span id="line-159">            new byte[]{ (byte) (carbEntryEnabled ? 1 : 0) }, </span>
+<span class="source-line-no">160</span><span id="line-160">            Bytes.toUint32(carbRatio), </span>
+<span class="source-line-no">161</span><span id="line-161">            Bytes.firstTwoBytesLittleEndian(maxBolusAmount), </span>
+<span class="source-line-no">162</span><span id="line-162">            Bytes.toUint32(maxBolusHourlyTotal), </span>
+<span class="source-line-no">163</span><span id="line-163">            new byte[]{ (byte) (maxBolusEventsExceeded ? 1 : 0) }, </span>
+<span class="source-line-no">164</span><span id="line-164">            new byte[]{ (byte) (maxIobEventsExceeded ? 1 : 0) },</span>
+<span class="source-line-no">165</span><span id="line-165">            unknown11bytes, // this contains unknown values</span>
+<span class="source-line-no">166</span><span id="line-166">            new byte[]{ (byte) (isAutopopAllowed ? 1 : 0) },</span>
+<span class="source-line-no">167</span><span id="line-167">            unknown8bytes); // this contains unknown values</span>
+<span class="source-line-no">168</span><span id="line-168">    }</span>
+<span class="source-line-no">169</span><span id="line-169"></span>
+<span class="source-line-no">170</span><span id="line-170">    /**</span>
+<span class="source-line-no">171</span><span id="line-171">     * @return true if the data could not be retrieved successfully or is blank</span>
+<span class="source-line-no">172</span><span id="line-172">     */</span>
+<span class="source-line-no">173</span><span id="line-173">    public boolean getIsUnacked() {</span>
+<span class="source-line-no">174</span><span id="line-174">        return isUnacked;</span>
+<span class="source-line-no">175</span><span id="line-175">    }</span>
+<span class="source-line-no">176</span><span id="line-176"></span>
+<span class="source-line-no">177</span><span id="line-177">    /**</span>
+<span class="source-line-no">178</span><span id="line-178">     * @return the current BG from the CGM if present in mg/dL</span>
+<span class="source-line-no">179</span><span id="line-179">     */</span>
+<span class="source-line-no">180</span><span id="line-180">    public int getCorrectionFactor() {</span>
+<span class="source-line-no">181</span><span id="line-181">        return correctionFactor;</span>
+<span class="source-line-no">182</span><span id="line-182">    }</span>
+<span class="source-line-no">183</span><span id="line-183"></span>
+<span class="source-line-no">184</span><span id="line-184">    /**</span>
+<span class="source-line-no">185</span><span id="line-185">     * @return the insulin on board in 1000-units</span>
+<span class="source-line-no">186</span><span id="line-186">     */</span>
+<span class="source-line-no">187</span><span id="line-187">    public long getIob() {</span>
+<span class="source-line-no">188</span><span id="line-188">        return iob;</span>
+<span class="source-line-no">189</span><span id="line-189">    }</span>
+<span class="source-line-no">190</span><span id="line-190"></span>
+<span class="source-line-no">191</span><span id="line-191">    /**</span>
+<span class="source-line-no">192</span><span id="line-192">     * @return the units of insulin remaining in the cartridge</span>
+<span class="source-line-no">193</span><span id="line-193">     */</span>
+<span class="source-line-no">194</span><span id="line-194">    public int getCartridgeRemainingInsulin() {</span>
+<span class="source-line-no">195</span><span id="line-195">        return cartridgeRemainingInsulin;</span>
+<span class="source-line-no">196</span><span id="line-196">    }</span>
+<span class="source-line-no">197</span><span id="line-197"></span>
+<span class="source-line-no">198</span><span id="line-198">    /**</span>
+<span class="source-line-no">199</span><span id="line-199">     * @return the target BG from the pump profile</span>
+<span class="source-line-no">200</span><span id="line-200">     */</span>
+<span class="source-line-no">201</span><span id="line-201">    public int getTargetBg() {</span>
+<span class="source-line-no">202</span><span id="line-202">        return targetBg;</span>
+<span class="source-line-no">203</span><span id="line-203">    }</span>
+<span class="source-line-no">204</span><span id="line-204"></span>
+<span class="source-line-no">205</span><span id="line-205">    /**</span>
+<span class="source-line-no">206</span><span id="line-206">     * @return the insulin sensitivity factor, i.e. 1 unit : __ mg/dL correction factor</span>
+<span class="source-line-no">207</span><span id="line-207">     */</span>
+<span class="source-line-no">208</span><span id="line-208">    public int getIsf() {</span>
+<span class="source-line-no">209</span><span id="line-209">        return isf;</span>
+<span class="source-line-no">210</span><span id="line-210">    }</span>
+<span class="source-line-no">211</span><span id="line-211"></span>
+<span class="source-line-no">212</span><span id="line-212">    /**</span>
+<span class="source-line-no">213</span><span id="line-213">     * @return if carb entry is enabled in the pump profile settings</span>
+<span class="source-line-no">214</span><span id="line-214">     */</span>
+<span class="source-line-no">215</span><span id="line-215">    public boolean getCarbEntryEnabled() {</span>
+<span class="source-line-no">216</span><span id="line-216">        return carbEntryEnabled;</span>
+<span class="source-line-no">217</span><span id="line-217">    }</span>
+<span class="source-line-no">218</span><span id="line-218"></span>
+<span class="source-line-no">219</span><span id="line-219">    /**</span>
+<span class="source-line-no">220</span><span id="line-220">     * @return the ratio from 1 milliunit : __ grams, or 1 unit : (__ * 1000) grams. If the carb</span>
+<span class="source-line-no">221</span><span id="line-221">     * ratio in the pump is 1u : 6 grams, then the long value returned is 6000</span>
+<span class="source-line-no">222</span><span id="line-222">     */</span>
+<span class="source-line-no">223</span><span id="line-223">    public long getCarbRatio() {</span>
+<span class="source-line-no">224</span><span id="line-224">        return carbRatio;</span>
+<span class="source-line-no">225</span><span id="line-225">    }</span>
+<span class="source-line-no">226</span><span id="line-226"></span>
+<span class="source-line-no">227</span><span id="line-227">    /**</span>
+<span class="source-line-no">228</span><span id="line-228">     * @return the maximum amount allowed in one bolus insulin delivery, in milliunits</span>
+<span class="source-line-no">229</span><span id="line-229">     */</span>
+<span class="source-line-no">230</span><span id="line-230">    public int getMaxBolusAmount() {</span>
+<span class="source-line-no">231</span><span id="line-231">        return maxBolusAmount;</span>
+<span class="source-line-no">232</span><span id="line-232">    }</span>
+<span class="source-line-no">233</span><span id="line-233"></span>
+<span class="source-line-no">234</span><span id="line-234">    /**</span>
+<span class="source-line-no">235</span><span id="line-235">     * @return the maximum amount allowed for boluses in a single hour, OR 0 if not configured</span>
+<span class="source-line-no">236</span><span id="line-236">     */</span>
+<span class="source-line-no">237</span><span id="line-237">    public long getMaxBolusHourlyTotal() {</span>
+<span class="source-line-no">238</span><span id="line-238">        return maxBolusHourlyTotal;</span>
+<span class="source-line-no">239</span><span id="line-239">    }</span>
+<span class="source-line-no">240</span><span id="line-240"></span>
+<span class="source-line-no">241</span><span id="line-241">    /**</span>
+<span class="source-line-no">242</span><span id="line-242">     * @return true if the maximum bolus has been exceeded for the interval</span>
+<span class="source-line-no">243</span><span id="line-243">     */</span>
+<span class="source-line-no">244</span><span id="line-244">    public boolean getMaxBolusEventsExceeded() {</span>
+<span class="source-line-no">245</span><span id="line-245">        return maxBolusEventsExceeded;</span>
+<span class="source-line-no">246</span><span id="line-246">    }</span>
+<span class="source-line-no">247</span><span id="line-247"></span>
+<span class="source-line-no">248</span><span id="line-248">    /**</span>
+<span class="source-line-no">249</span><span id="line-249">     * @return true if the maximum iob has been reached for the interval (i.e. max hourly bolus)</span>
+<span class="source-line-no">250</span><span id="line-250">     */</span>
+<span class="source-line-no">251</span><span id="line-251">    public boolean getMaxIobEventsExceeded() {</span>
+<span class="source-line-no">252</span><span id="line-252">        return maxIobEventsExceeded;</span>
+<span class="source-line-no">253</span><span id="line-253">    }</span>
+<span class="source-line-no">254</span><span id="line-254"></span>
+<span class="source-line-no">255</span><span id="line-255">    /**</span>
+<span class="source-line-no">256</span><span id="line-256">     * @return true if the {@link #getCorrectionFactor()} amount can be used to fill in the current</span>
+<span class="source-line-no">257</span><span id="line-257">     * BG from the CGM to automatically add a correction to the insulin amount</span>
+<span class="source-line-no">258</span><span id="line-258">     */</span>
+<span class="source-line-no">259</span><span id="line-259">    public boolean getIsAutopopAllowed() {</span>
+<span class="source-line-no">260</span><span id="line-260">        return isAutopopAllowed;</span>
+<span class="source-line-no">261</span><span id="line-261">    }</span>
+<span class="source-line-no">262</span><span id="line-262">    </span>
+<span class="source-line-no">263</span><span id="line-263">}</span>
 
 
 

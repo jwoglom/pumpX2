@@ -25,364 +25,369 @@
 <span class="source-line-no">008</span><span id="line-8">import com.jwoglom.pumpx2.pump.messages.request.currentStatus.HomeScreenMirrorRequest;</span>
 <span class="source-line-no">009</span><span id="line-9"></span>
 <span class="source-line-no">010</span><span id="line-10">/**</span>
-<span class="source-line-no">011</span><span id="line-11"> * Response message for {@link com.jwoglom.pumpx2.pump.messages.request.currentStatus.HomeScreenMirrorRequest}, opCode 57, size 9.</span>
-<span class="source-line-no">012</span><span id="line-12"> *</span>
-<span class="source-line-no">013</span><span id="line-13"> * &lt;br&gt;</span>
-<span class="source-line-no">014</span><span id="line-14"> *</span>
-<span class="source-line-no">015</span><span id="line-15"> * </span>
-<span class="source-line-no">016</span><span id="line-16"> * &lt;table border='1'&gt;</span>
-<span class="source-line-no">017</span><span id="line-17"> * &lt;caption&gt;Message properties:&lt;/caption&gt;</span>
-<span class="source-line-no">018</span><span id="line-18"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;opCode&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;57&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">019</span><span id="line-19"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;size&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;9&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">020</span><span id="line-20"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;type&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;{@link com.jwoglom.pumpx2.pump.messages.MessageType#RESPONSE}&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">021</span><span id="line-21"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;request&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;{@link com.jwoglom.pumpx2.pump.messages.request.currentStatus.HomeScreenMirrorRequest}&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">022</span><span id="line-22"> * &lt;/table&gt;</span>
-<span class="source-line-no">023</span><span id="line-23"> */</span>
-<span class="source-line-no">024</span><span id="line-24">@MessageProps(</span>
-<span class="source-line-no">025</span><span id="line-25">    opCode=57,</span>
-<span class="source-line-no">026</span><span id="line-26">    size=9,</span>
-<span class="source-line-no">027</span><span id="line-27">    type=MessageType.RESPONSE,</span>
-<span class="source-line-no">028</span><span id="line-28">    request=HomeScreenMirrorRequest.class</span>
-<span class="source-line-no">029</span><span id="line-29">)</span>
-<span class="source-line-no">030</span><span id="line-30">public class HomeScreenMirrorResponse extends Message {</span>
-<span class="source-line-no">031</span><span id="line-31">    </span>
-<span class="source-line-no">032</span><span id="line-32">    private int cgmTrendIconId;</span>
-<span class="source-line-no">033</span><span id="line-33">    private int cgmAlertIconId;</span>
-<span class="source-line-no">034</span><span id="line-34">    private int statusIcon0Id;</span>
-<span class="source-line-no">035</span><span id="line-35">    private int statusIcon1Id;</span>
-<span class="source-line-no">036</span><span id="line-36">    private int bolusStatusIconId;</span>
-<span class="source-line-no">037</span><span id="line-37">    private int basalStatusIconId;</span>
-<span class="source-line-no">038</span><span id="line-38">    private int apControlStateIconId;</span>
-<span class="source-line-no">039</span><span id="line-39">    private CGMTrendIcon cgmTrendIcon;</span>
-<span class="source-line-no">040</span><span id="line-40">    private CGMAlertIcon cgmAlertIcon;</span>
-<span class="source-line-no">041</span><span id="line-41">    private StatusIcon0 statusIcon0;</span>
-<span class="source-line-no">042</span><span id="line-42">    private StatusIcon1 statusIcon1;</span>
-<span class="source-line-no">043</span><span id="line-43">    private BolusStatusIcon bolusStatusIcon;</span>
-<span class="source-line-no">044</span><span id="line-44">    private BasalStatusIcon basalStatusIcon;</span>
-<span class="source-line-no">045</span><span id="line-45">    private ApControlStateIcon apControlStateIcon;</span>
-<span class="source-line-no">046</span><span id="line-46">    private boolean remainingInsulinPlusIcon;</span>
-<span class="source-line-no">047</span><span id="line-47">    private boolean cgmDisplayData;</span>
-<span class="source-line-no">048</span><span id="line-48">    </span>
-<span class="source-line-no">049</span><span id="line-49">    public HomeScreenMirrorResponse() {}</span>
-<span class="source-line-no">050</span><span id="line-50">    </span>
-<span class="source-line-no">051</span><span id="line-51">    public HomeScreenMirrorResponse(int cgmTrendIconId, int cgmAlertIconId, int statusIcon0Id, int statusIcon1Id, int bolusStatusIconId, int basalStatusIconId, int apControlStateIconId, boolean remainingInsulinPlusIcon, boolean cgmDisplayData) {</span>
-<span class="source-line-no">052</span><span id="line-52">        this.cargo = buildCargo(cgmTrendIconId, cgmAlertIconId, statusIcon0Id, statusIcon1Id, bolusStatusIconId, basalStatusIconId, apControlStateIconId, remainingInsulinPlusIcon, cgmDisplayData);</span>
-<span class="source-line-no">053</span><span id="line-53">        parse(cargo);</span>
-<span class="source-line-no">054</span><span id="line-54">        </span>
-<span class="source-line-no">055</span><span id="line-55">    }</span>
-<span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">    /**</span>
-<span class="source-line-no">058</span><span id="line-58">     * &lt;table border="1"&gt;</span>
-<span class="source-line-no">059</span><span id="line-59">     * &lt;caption&gt;Parsed fields for HomeScreenMirrorResponse:&lt;/caption&gt;</span>
-<span class="source-line-no">060</span><span id="line-60">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;cgmTrendIconId&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[0])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">061</span><span id="line-61">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;cgmAlertIconId&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[1])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">062</span><span id="line-62">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;statusIcon0Id&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[2])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">063</span><span id="line-63">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;statusIcon1Id&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[3])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">064</span><span id="line-64">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;bolusStatusIconId&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[4])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">065</span><span id="line-65">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;basalStatusIconId&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[5])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">066</span><span id="line-66">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;apControlStateIconId&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[6])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">067</span><span id="line-67">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;remainingInsulinPlusIcon&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[7] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">068</span><span id="line-68">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;cgmDisplayData&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[8] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">069</span><span id="line-69">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;cgmTrendIcon&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getCgmTrendIcon()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">070</span><span id="line-70">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;cgmAlertIcon&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getCgmAlertIcon()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">071</span><span id="line-71">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;statusIcon0&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getStatusIcon0()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">072</span><span id="line-72">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;statusIcon1&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getStatusIcon1()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">073</span><span id="line-73">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;bolusStatusIcon&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getBolusStatusIcon()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">074</span><span id="line-74">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;basalStatusIcon&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getBasalStatusIcon()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">075</span><span id="line-75">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;apControlStateIcon&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getApControlStateIcon()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">076</span><span id="line-76">     * &lt;/table&gt;</span>
-<span class="source-line-no">077</span><span id="line-77">     */</span>
-<span class="source-line-no">078</span><span id="line-78">    public void parse(byte[] raw) {</span>
-<span class="source-line-no">079</span><span id="line-79">        Validate.isTrue(raw.length == props().size());</span>
-<span class="source-line-no">080</span><span id="line-80">        this.cargo = raw;</span>
-<span class="source-line-no">081</span><span id="line-81">        this.cgmTrendIconId = Byte.toUnsignedInt(raw[0]);</span>
-<span class="source-line-no">082</span><span id="line-82">        this.cgmAlertIconId = Byte.toUnsignedInt(raw[1]);</span>
-<span class="source-line-no">083</span><span id="line-83">        this.statusIcon0Id = Byte.toUnsignedInt(raw[2]);</span>
-<span class="source-line-no">084</span><span id="line-84">        this.statusIcon1Id = Byte.toUnsignedInt(raw[3]);</span>
-<span class="source-line-no">085</span><span id="line-85">        this.bolusStatusIconId = Byte.toUnsignedInt(raw[4]);</span>
-<span class="source-line-no">086</span><span id="line-86">        this.basalStatusIconId = Byte.toUnsignedInt(raw[5]);</span>
-<span class="source-line-no">087</span><span id="line-87">        this.apControlStateIconId = Byte.toUnsignedInt(raw[6]);</span>
-<span class="source-line-no">088</span><span id="line-88">        this.remainingInsulinPlusIcon = raw[7] != 0;</span>
-<span class="source-line-no">089</span><span id="line-89">        this.cgmDisplayData = raw[8] != 0;</span>
-<span class="source-line-no">090</span><span id="line-90"></span>
-<span class="source-line-no">091</span><span id="line-91"></span>
-<span class="source-line-no">092</span><span id="line-92">        this.cgmTrendIcon = getCgmTrendIcon();</span>
-<span class="source-line-no">093</span><span id="line-93">        this.cgmAlertIcon = getCgmAlertIcon();</span>
-<span class="source-line-no">094</span><span id="line-94">        this.statusIcon0 = getStatusIcon0();</span>
-<span class="source-line-no">095</span><span id="line-95">        this.statusIcon1 = getStatusIcon1();</span>
-<span class="source-line-no">096</span><span id="line-96">        this.bolusStatusIcon = getBolusStatusIcon();</span>
-<span class="source-line-no">097</span><span id="line-97">        this.basalStatusIcon = getBasalStatusIcon();</span>
-<span class="source-line-no">098</span><span id="line-98">        this.apControlStateIcon = getApControlStateIcon();</span>
-<span class="source-line-no">099</span><span id="line-99">        </span>
-<span class="source-line-no">100</span><span id="line-100">    }</span>
-<span class="source-line-no">101</span><span id="line-101"></span>
-<span class="source-line-no">102</span><span id="line-102">    </span>
-<span class="source-line-no">103</span><span id="line-103">    /**</span>
-<span class="source-line-no">104</span><span id="line-104">     * &lt;table border="1"&gt;</span>
-<span class="source-line-no">105</span><span id="line-105">     * &lt;caption&gt;Byte layout for HomeScreenMirrorResponse.buildCargo(...):&lt;/caption&gt;</span>
-<span class="source-line-no">106</span><span id="line-106">     * &lt;tr&gt;&lt;th&gt;Offset&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">107</span><span id="line-107">     * &lt;tr&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) cgmTrendIcon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">108</span><span id="line-108">     * &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) cgmAlertIcon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">109</span><span id="line-109">     * &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) statusIcon0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">110</span><span id="line-110">     * &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) statusIcon1&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">111</span><span id="line-111">     * &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) bolusStatusIcon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">112</span><span id="line-112">     * &lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) basalStatusIcon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">113</span><span id="line-113">     * &lt;tr&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) apControlStateIcon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">114</span><span id="line-114">     * &lt;tr&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (remainingInsulinPlusIcon ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">115</span><span id="line-115">     * &lt;tr&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (cgmDisplayData ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">116</span><span id="line-116">     * &lt;/table&gt;</span>
-<span class="source-line-no">117</span><span id="line-117">     */</span>
-<span class="source-line-no">118</span><span id="line-118">    public static byte[] buildCargo(int cgmTrendIcon, int cgmAlertIcon, int statusIcon0, int statusIcon1, int bolusStatusIcon, int basalStatusIcon, int apControlStateIcon, boolean remainingInsulinPlusIcon, boolean cgmDisplayData) {</span>
-<span class="source-line-no">119</span><span id="line-119">        return Bytes.combine(</span>
-<span class="source-line-no">120</span><span id="line-120">            new byte[]{ (byte) cgmTrendIcon }, </span>
-<span class="source-line-no">121</span><span id="line-121">            new byte[]{ (byte) cgmAlertIcon }, </span>
-<span class="source-line-no">122</span><span id="line-122">            new byte[]{ (byte) statusIcon0 }, </span>
-<span class="source-line-no">123</span><span id="line-123">            new byte[]{ (byte) statusIcon1 }, </span>
-<span class="source-line-no">124</span><span id="line-124">            new byte[]{ (byte) bolusStatusIcon }, </span>
-<span class="source-line-no">125</span><span id="line-125">            new byte[]{ (byte) basalStatusIcon }, </span>
-<span class="source-line-no">126</span><span id="line-126">            new byte[]{ (byte) apControlStateIcon }, </span>
-<span class="source-line-no">127</span><span id="line-127">            new byte[]{ (byte) (remainingInsulinPlusIcon ? 1 : 0) }, </span>
-<span class="source-line-no">128</span><span id="line-128">            new byte[]{ (byte) (cgmDisplayData ? 1 : 0) });</span>
-<span class="source-line-no">129</span><span id="line-129">    }</span>
-<span class="source-line-no">130</span><span id="line-130"></span>
-<span class="source-line-no">131</span><span id="line-131">    public CGMTrendIcon getCgmTrendIcon() {</span>
-<span class="source-line-no">132</span><span id="line-132">        return CGMTrendIcon.fromId(cgmTrendIconId);</span>
-<span class="source-line-no">133</span><span id="line-133">    }</span>
-<span class="source-line-no">134</span><span id="line-134">    public CGMAlertIcon getCgmAlertIcon() {</span>
-<span class="source-line-no">135</span><span id="line-135">        return CGMAlertIcon.fromId(cgmAlertIconId);</span>
-<span class="source-line-no">136</span><span id="line-136">    }</span>
-<span class="source-line-no">137</span><span id="line-137">    public StatusIcon0 getStatusIcon0() {</span>
-<span class="source-line-no">138</span><span id="line-138">        return StatusIcon0.fromId(statusIcon0Id);</span>
-<span class="source-line-no">139</span><span id="line-139">    }</span>
-<span class="source-line-no">140</span><span id="line-140">    public StatusIcon1 getStatusIcon1() {</span>
-<span class="source-line-no">141</span><span id="line-141">        return StatusIcon1.fromId(statusIcon1Id);</span>
-<span class="source-line-no">142</span><span id="line-142">    }</span>
-<span class="source-line-no">143</span><span id="line-143">    public BolusStatusIcon getBolusStatusIcon() {</span>
-<span class="source-line-no">144</span><span id="line-144">        return BolusStatusIcon.fromId(bolusStatusIconId);</span>
-<span class="source-line-no">145</span><span id="line-145">    }</span>
-<span class="source-line-no">146</span><span id="line-146">    public BasalStatusIcon getBasalStatusIcon() {</span>
-<span class="source-line-no">147</span><span id="line-147">        return BasalStatusIcon.fromId(basalStatusIconId);</span>
-<span class="source-line-no">148</span><span id="line-148">    }</span>
-<span class="source-line-no">149</span><span id="line-149">    public ApControlStateIcon getApControlStateIcon() {</span>
-<span class="source-line-no">150</span><span id="line-150">        return ApControlStateIcon.fromId(apControlStateIconId);</span>
-<span class="source-line-no">151</span><span id="line-151">    }</span>
-<span class="source-line-no">152</span><span id="line-152">    public boolean getRemainingInsulinPlusIcon() {</span>
-<span class="source-line-no">153</span><span id="line-153">        return remainingInsulinPlusIcon;</span>
-<span class="source-line-no">154</span><span id="line-154">    }</span>
-<span class="source-line-no">155</span><span id="line-155">    public boolean getCgmDisplayData() {</span>
-<span class="source-line-no">156</span><span id="line-156">        return cgmDisplayData;</span>
-<span class="source-line-no">157</span><span id="line-157">    }</span>
-<span class="source-line-no">158</span><span id="line-158"></span>
-<span class="source-line-no">159</span><span id="line-159">    public enum CGMTrendIcon {</span>
-<span class="source-line-no">160</span><span id="line-160">        NO_ARROW(0, ""),</span>
-<span class="source-line-no">161</span><span id="line-161">        ARROW_DOUBLE_UP(1, "▲▲"),</span>
-<span class="source-line-no">162</span><span id="line-162">        ARROW_UP(2, "▲"),</span>
-<span class="source-line-no">163</span><span id="line-163">        ARROW_UP_RIGHT(3, "⬈"),</span>
-<span class="source-line-no">164</span><span id="line-164">        ARROW_FLAT(4, "▶"),</span>
-<span class="source-line-no">165</span><span id="line-165">        ARROW_DOWN_RIGHT(5, "⬊"),</span>
-<span class="source-line-no">166</span><span id="line-166">        ARROW_DOWN(6, "▼"),</span>
-<span class="source-line-no">167</span><span id="line-167">        ARROW_DOUBLE_DOWN(7, "▼▼")</span>
-<span class="source-line-no">168</span><span id="line-168">        ;</span>
-<span class="source-line-no">169</span><span id="line-169"></span>
-<span class="source-line-no">170</span><span id="line-170">        private final int id;</span>
-<span class="source-line-no">171</span><span id="line-171">        private final String arrow;</span>
-<span class="source-line-no">172</span><span id="line-172">        CGMTrendIcon(int id, String arrow) {</span>
-<span class="source-line-no">173</span><span id="line-173">            this.id = id;</span>
-<span class="source-line-no">174</span><span id="line-174">            this.arrow = arrow;</span>
-<span class="source-line-no">175</span><span id="line-175">        }</span>
-<span class="source-line-no">176</span><span id="line-176"></span>
-<span class="source-line-no">177</span><span id="line-177">        public int id() {</span>
-<span class="source-line-no">178</span><span id="line-178">            return id;</span>
-<span class="source-line-no">179</span><span id="line-179">        }</span>
-<span class="source-line-no">180</span><span id="line-180"></span>
-<span class="source-line-no">181</span><span id="line-181">        public String arrow() { return arrow; }</span>
-<span class="source-line-no">182</span><span id="line-182"></span>
-<span class="source-line-no">183</span><span id="line-183">        public static CGMTrendIcon fromId(int id) {</span>
-<span class="source-line-no">184</span><span id="line-184">            for (CGMTrendIcon i : values()) {</span>
-<span class="source-line-no">185</span><span id="line-185">                if (i.id() == id) {</span>
-<span class="source-line-no">186</span><span id="line-186">                    return i;</span>
-<span class="source-line-no">187</span><span id="line-187">                }</span>
-<span class="source-line-no">188</span><span id="line-188">            }</span>
-<span class="source-line-no">189</span><span id="line-189">            return null;</span>
-<span class="source-line-no">190</span><span id="line-190">        }</span>
-<span class="source-line-no">191</span><span id="line-191">    }</span>
-<span class="source-line-no">192</span><span id="line-192"></span>
-<span class="source-line-no">193</span><span id="line-193">    public enum CGMAlertIcon {</span>
-<span class="source-line-no">194</span><span id="line-194">        STARTUP_1(0),</span>
-<span class="source-line-no">195</span><span id="line-195">        STARTUP_2(1),</span>
-<span class="source-line-no">196</span><span id="line-196">        STARTUP_3(2),</span>
-<span class="source-line-no">197</span><span id="line-197">        STARTUP_4(3),</span>
-<span class="source-line-no">198</span><span id="line-198">        CALIBRATE(4),</span>
-<span class="source-line-no">199</span><span id="line-199">        STARTUP_CALIBRATE(5),</span>
-<span class="source-line-no">200</span><span id="line-200">        CHECKMARK_BLOOD_DROP(6),</span>
-<span class="source-line-no">201</span><span id="line-201">        ERROR_HIGH_WEDGE(7),</span>
-<span class="source-line-no">202</span><span id="line-202">        ERROR_LOW_WEDGE(8),</span>
-<span class="source-line-no">203</span><span id="line-203">        REPLACE_SENSOR(11),</span>
-<span class="source-line-no">204</span><span id="line-204">        REPLACE_TRANSMITTER(12),</span>
-<span class="source-line-no">205</span><span id="line-205">        OUT_OF_RANGE(13),</span>
-<span class="source-line-no">206</span><span id="line-206">        FAILED_SENSOR(14),</span>
-<span class="source-line-no">207</span><span id="line-207">        TRIPLE_DASHES(15),</span>
-<span class="source-line-no">208</span><span id="line-208">        LOW(16),</span>
-<span class="source-line-no">209</span><span id="line-209">        HIGH(17),</span>
-<span class="source-line-no">210</span><span id="line-210">        NO_ERROR(255),</span>
-<span class="source-line-no">211</span><span id="line-211">        ;</span>
-<span class="source-line-no">212</span><span id="line-212"></span>
-<span class="source-line-no">213</span><span id="line-213">        private final int id;</span>
-<span class="source-line-no">214</span><span id="line-214">        CGMAlertIcon(int id) {</span>
-<span class="source-line-no">215</span><span id="line-215">            this.id = id;</span>
-<span class="source-line-no">216</span><span id="line-216">        }</span>
+<span class="source-line-no">011</span><span id="line-11"> * &lt;p&gt;Named {@code HomeScreenGUIResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).</span>
+<span class="source-line-no">012</span><span id="line-12"> */</span>
+<span class="source-line-no">013</span><span id="line-13"></span>
+<span class="source-line-no">014</span><span id="line-14">/**</span>
+<span class="source-line-no">015</span><span id="line-15"> * Response message for {@link com.jwoglom.pumpx2.pump.messages.request.currentStatus.HomeScreenMirrorRequest}, opCode 57, size 9.</span>
+<span class="source-line-no">016</span><span id="line-16"> *</span>
+<span class="source-line-no">017</span><span id="line-17"> * &lt;br&gt;</span>
+<span class="source-line-no">018</span><span id="line-18"> *</span>
+<span class="source-line-no">019</span><span id="line-19"> * &lt;p&gt;Named {@code HomeScreenGUIResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).</span>
+<span class="source-line-no">020</span><span id="line-20"> *</span>
+<span class="source-line-no">021</span><span id="line-21"> * </span>
+<span class="source-line-no">022</span><span id="line-22"> * &lt;table border='1'&gt;</span>
+<span class="source-line-no">023</span><span id="line-23"> * &lt;caption&gt;Message properties:&lt;/caption&gt;</span>
+<span class="source-line-no">024</span><span id="line-24"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;opCode&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;57&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">025</span><span id="line-25"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;size&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;9&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">026</span><span id="line-26"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;type&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;{@link com.jwoglom.pumpx2.pump.messages.MessageType#RESPONSE}&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">027</span><span id="line-27"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;request&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;{@link com.jwoglom.pumpx2.pump.messages.request.currentStatus.HomeScreenMirrorRequest}&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">028</span><span id="line-28"> * &lt;/table&gt;</span>
+<span class="source-line-no">029</span><span id="line-29"> */@MessageProps(</span>
+<span class="source-line-no">030</span><span id="line-30">    opCode=57,</span>
+<span class="source-line-no">031</span><span id="line-31">    size=9,</span>
+<span class="source-line-no">032</span><span id="line-32">    type=MessageType.RESPONSE,</span>
+<span class="source-line-no">033</span><span id="line-33">    request=HomeScreenMirrorRequest.class</span>
+<span class="source-line-no">034</span><span id="line-34">)</span>
+<span class="source-line-no">035</span><span id="line-35">public class HomeScreenMirrorResponse extends Message {</span>
+<span class="source-line-no">036</span><span id="line-36">    </span>
+<span class="source-line-no">037</span><span id="line-37">    private int cgmTrendIconId;</span>
+<span class="source-line-no">038</span><span id="line-38">    private int cgmAlertIconId;</span>
+<span class="source-line-no">039</span><span id="line-39">    private int statusIcon0Id;</span>
+<span class="source-line-no">040</span><span id="line-40">    private int statusIcon1Id;</span>
+<span class="source-line-no">041</span><span id="line-41">    private int bolusStatusIconId;</span>
+<span class="source-line-no">042</span><span id="line-42">    private int basalStatusIconId;</span>
+<span class="source-line-no">043</span><span id="line-43">    private int apControlStateIconId;</span>
+<span class="source-line-no">044</span><span id="line-44">    private CGMTrendIcon cgmTrendIcon;</span>
+<span class="source-line-no">045</span><span id="line-45">    private CGMAlertIcon cgmAlertIcon;</span>
+<span class="source-line-no">046</span><span id="line-46">    private StatusIcon0 statusIcon0;</span>
+<span class="source-line-no">047</span><span id="line-47">    private StatusIcon1 statusIcon1;</span>
+<span class="source-line-no">048</span><span id="line-48">    private BolusStatusIcon bolusStatusIcon;</span>
+<span class="source-line-no">049</span><span id="line-49">    private BasalStatusIcon basalStatusIcon;</span>
+<span class="source-line-no">050</span><span id="line-50">    private ApControlStateIcon apControlStateIcon;</span>
+<span class="source-line-no">051</span><span id="line-51">    private boolean remainingInsulinPlusIcon;</span>
+<span class="source-line-no">052</span><span id="line-52">    private boolean cgmDisplayData;</span>
+<span class="source-line-no">053</span><span id="line-53">    </span>
+<span class="source-line-no">054</span><span id="line-54">    public HomeScreenMirrorResponse() {}</span>
+<span class="source-line-no">055</span><span id="line-55">    </span>
+<span class="source-line-no">056</span><span id="line-56">    public HomeScreenMirrorResponse(int cgmTrendIconId, int cgmAlertIconId, int statusIcon0Id, int statusIcon1Id, int bolusStatusIconId, int basalStatusIconId, int apControlStateIconId, boolean remainingInsulinPlusIcon, boolean cgmDisplayData) {</span>
+<span class="source-line-no">057</span><span id="line-57">        this.cargo = buildCargo(cgmTrendIconId, cgmAlertIconId, statusIcon0Id, statusIcon1Id, bolusStatusIconId, basalStatusIconId, apControlStateIconId, remainingInsulinPlusIcon, cgmDisplayData);</span>
+<span class="source-line-no">058</span><span id="line-58">        parse(cargo);</span>
+<span class="source-line-no">059</span><span id="line-59">        </span>
+<span class="source-line-no">060</span><span id="line-60">    }</span>
+<span class="source-line-no">061</span><span id="line-61"></span>
+<span class="source-line-no">062</span><span id="line-62">    /**</span>
+<span class="source-line-no">063</span><span id="line-63">     * &lt;table border="1"&gt;</span>
+<span class="source-line-no">064</span><span id="line-64">     * &lt;caption&gt;Parsed fields for HomeScreenMirrorResponse:&lt;/caption&gt;</span>
+<span class="source-line-no">065</span><span id="line-65">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;cgmTrendIconId&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[0])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">066</span><span id="line-66">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;cgmAlertIconId&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[1])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">067</span><span id="line-67">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;statusIcon0Id&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[2])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">068</span><span id="line-68">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;statusIcon1Id&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[3])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">069</span><span id="line-69">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;bolusStatusIconId&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[4])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">070</span><span id="line-70">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;basalStatusIconId&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[5])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">071</span><span id="line-71">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;apControlStateIconId&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Byte.toUnsignedInt(raw[6])&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">072</span><span id="line-72">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;remainingInsulinPlusIcon&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[7] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">073</span><span id="line-73">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;cgmDisplayData&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;raw[8] != 0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">074</span><span id="line-74">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;cgmTrendIcon&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getCgmTrendIcon()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">075</span><span id="line-75">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;cgmAlertIcon&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getCgmAlertIcon()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">076</span><span id="line-76">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;statusIcon0&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getStatusIcon0()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">077</span><span id="line-77">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;statusIcon1&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getStatusIcon1()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">078</span><span id="line-78">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;bolusStatusIcon&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getBolusStatusIcon()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">079</span><span id="line-79">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;basalStatusIcon&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getBasalStatusIcon()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">080</span><span id="line-80">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;apControlStateIcon&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;getApControlStateIcon()&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">081</span><span id="line-81">     * &lt;/table&gt;</span>
+<span class="source-line-no">082</span><span id="line-82">     */</span>
+<span class="source-line-no">083</span><span id="line-83">    public void parse(byte[] raw) {</span>
+<span class="source-line-no">084</span><span id="line-84">        Validate.isTrue(raw.length == props().size());</span>
+<span class="source-line-no">085</span><span id="line-85">        this.cargo = raw;</span>
+<span class="source-line-no">086</span><span id="line-86">        this.cgmTrendIconId = Byte.toUnsignedInt(raw[0]);</span>
+<span class="source-line-no">087</span><span id="line-87">        this.cgmAlertIconId = Byte.toUnsignedInt(raw[1]);</span>
+<span class="source-line-no">088</span><span id="line-88">        this.statusIcon0Id = Byte.toUnsignedInt(raw[2]);</span>
+<span class="source-line-no">089</span><span id="line-89">        this.statusIcon1Id = Byte.toUnsignedInt(raw[3]);</span>
+<span class="source-line-no">090</span><span id="line-90">        this.bolusStatusIconId = Byte.toUnsignedInt(raw[4]);</span>
+<span class="source-line-no">091</span><span id="line-91">        this.basalStatusIconId = Byte.toUnsignedInt(raw[5]);</span>
+<span class="source-line-no">092</span><span id="line-92">        this.apControlStateIconId = Byte.toUnsignedInt(raw[6]);</span>
+<span class="source-line-no">093</span><span id="line-93">        this.remainingInsulinPlusIcon = raw[7] != 0;</span>
+<span class="source-line-no">094</span><span id="line-94">        this.cgmDisplayData = raw[8] != 0;</span>
+<span class="source-line-no">095</span><span id="line-95"></span>
+<span class="source-line-no">096</span><span id="line-96"></span>
+<span class="source-line-no">097</span><span id="line-97">        this.cgmTrendIcon = getCgmTrendIcon();</span>
+<span class="source-line-no">098</span><span id="line-98">        this.cgmAlertIcon = getCgmAlertIcon();</span>
+<span class="source-line-no">099</span><span id="line-99">        this.statusIcon0 = getStatusIcon0();</span>
+<span class="source-line-no">100</span><span id="line-100">        this.statusIcon1 = getStatusIcon1();</span>
+<span class="source-line-no">101</span><span id="line-101">        this.bolusStatusIcon = getBolusStatusIcon();</span>
+<span class="source-line-no">102</span><span id="line-102">        this.basalStatusIcon = getBasalStatusIcon();</span>
+<span class="source-line-no">103</span><span id="line-103">        this.apControlStateIcon = getApControlStateIcon();</span>
+<span class="source-line-no">104</span><span id="line-104">        </span>
+<span class="source-line-no">105</span><span id="line-105">    }</span>
+<span class="source-line-no">106</span><span id="line-106"></span>
+<span class="source-line-no">107</span><span id="line-107">    </span>
+<span class="source-line-no">108</span><span id="line-108">    /**</span>
+<span class="source-line-no">109</span><span id="line-109">     * &lt;table border="1"&gt;</span>
+<span class="source-line-no">110</span><span id="line-110">     * &lt;caption&gt;Byte layout for HomeScreenMirrorResponse.buildCargo(...):&lt;/caption&gt;</span>
+<span class="source-line-no">111</span><span id="line-111">     * &lt;tr&gt;&lt;th&gt;Offset&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">112</span><span id="line-112">     * &lt;tr&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) cgmTrendIcon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">113</span><span id="line-113">     * &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) cgmAlertIcon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">114</span><span id="line-114">     * &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) statusIcon0&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">115</span><span id="line-115">     * &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) statusIcon1&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">116</span><span id="line-116">     * &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) bolusStatusIcon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">117</span><span id="line-117">     * &lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) basalStatusIcon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">118</span><span id="line-118">     * &lt;tr&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) apControlStateIcon&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">119</span><span id="line-119">     * &lt;tr&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (remainingInsulinPlusIcon ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">120</span><span id="line-120">     * &lt;tr&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;&lt;code&gt;(byte) (cgmDisplayData ? 1 : 0)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">121</span><span id="line-121">     * &lt;/table&gt;</span>
+<span class="source-line-no">122</span><span id="line-122">     */</span>
+<span class="source-line-no">123</span><span id="line-123">    public static byte[] buildCargo(int cgmTrendIcon, int cgmAlertIcon, int statusIcon0, int statusIcon1, int bolusStatusIcon, int basalStatusIcon, int apControlStateIcon, boolean remainingInsulinPlusIcon, boolean cgmDisplayData) {</span>
+<span class="source-line-no">124</span><span id="line-124">        return Bytes.combine(</span>
+<span class="source-line-no">125</span><span id="line-125">            new byte[]{ (byte) cgmTrendIcon }, </span>
+<span class="source-line-no">126</span><span id="line-126">            new byte[]{ (byte) cgmAlertIcon }, </span>
+<span class="source-line-no">127</span><span id="line-127">            new byte[]{ (byte) statusIcon0 }, </span>
+<span class="source-line-no">128</span><span id="line-128">            new byte[]{ (byte) statusIcon1 }, </span>
+<span class="source-line-no">129</span><span id="line-129">            new byte[]{ (byte) bolusStatusIcon }, </span>
+<span class="source-line-no">130</span><span id="line-130">            new byte[]{ (byte) basalStatusIcon }, </span>
+<span class="source-line-no">131</span><span id="line-131">            new byte[]{ (byte) apControlStateIcon }, </span>
+<span class="source-line-no">132</span><span id="line-132">            new byte[]{ (byte) (remainingInsulinPlusIcon ? 1 : 0) }, </span>
+<span class="source-line-no">133</span><span id="line-133">            new byte[]{ (byte) (cgmDisplayData ? 1 : 0) });</span>
+<span class="source-line-no">134</span><span id="line-134">    }</span>
+<span class="source-line-no">135</span><span id="line-135"></span>
+<span class="source-line-no">136</span><span id="line-136">    public CGMTrendIcon getCgmTrendIcon() {</span>
+<span class="source-line-no">137</span><span id="line-137">        return CGMTrendIcon.fromId(cgmTrendIconId);</span>
+<span class="source-line-no">138</span><span id="line-138">    }</span>
+<span class="source-line-no">139</span><span id="line-139">    public CGMAlertIcon getCgmAlertIcon() {</span>
+<span class="source-line-no">140</span><span id="line-140">        return CGMAlertIcon.fromId(cgmAlertIconId);</span>
+<span class="source-line-no">141</span><span id="line-141">    }</span>
+<span class="source-line-no">142</span><span id="line-142">    public StatusIcon0 getStatusIcon0() {</span>
+<span class="source-line-no">143</span><span id="line-143">        return StatusIcon0.fromId(statusIcon0Id);</span>
+<span class="source-line-no">144</span><span id="line-144">    }</span>
+<span class="source-line-no">145</span><span id="line-145">    public StatusIcon1 getStatusIcon1() {</span>
+<span class="source-line-no">146</span><span id="line-146">        return StatusIcon1.fromId(statusIcon1Id);</span>
+<span class="source-line-no">147</span><span id="line-147">    }</span>
+<span class="source-line-no">148</span><span id="line-148">    public BolusStatusIcon getBolusStatusIcon() {</span>
+<span class="source-line-no">149</span><span id="line-149">        return BolusStatusIcon.fromId(bolusStatusIconId);</span>
+<span class="source-line-no">150</span><span id="line-150">    }</span>
+<span class="source-line-no">151</span><span id="line-151">    public BasalStatusIcon getBasalStatusIcon() {</span>
+<span class="source-line-no">152</span><span id="line-152">        return BasalStatusIcon.fromId(basalStatusIconId);</span>
+<span class="source-line-no">153</span><span id="line-153">    }</span>
+<span class="source-line-no">154</span><span id="line-154">    public ApControlStateIcon getApControlStateIcon() {</span>
+<span class="source-line-no">155</span><span id="line-155">        return ApControlStateIcon.fromId(apControlStateIconId);</span>
+<span class="source-line-no">156</span><span id="line-156">    }</span>
+<span class="source-line-no">157</span><span id="line-157">    public boolean getRemainingInsulinPlusIcon() {</span>
+<span class="source-line-no">158</span><span id="line-158">        return remainingInsulinPlusIcon;</span>
+<span class="source-line-no">159</span><span id="line-159">    }</span>
+<span class="source-line-no">160</span><span id="line-160">    public boolean getCgmDisplayData() {</span>
+<span class="source-line-no">161</span><span id="line-161">        return cgmDisplayData;</span>
+<span class="source-line-no">162</span><span id="line-162">    }</span>
+<span class="source-line-no">163</span><span id="line-163"></span>
+<span class="source-line-no">164</span><span id="line-164">    public enum CGMTrendIcon {</span>
+<span class="source-line-no">165</span><span id="line-165">        NO_ARROW(0, ""),</span>
+<span class="source-line-no">166</span><span id="line-166">        ARROW_DOUBLE_UP(1, "▲▲"),</span>
+<span class="source-line-no">167</span><span id="line-167">        ARROW_UP(2, "▲"),</span>
+<span class="source-line-no">168</span><span id="line-168">        ARROW_UP_RIGHT(3, "⬈"),</span>
+<span class="source-line-no">169</span><span id="line-169">        ARROW_FLAT(4, "▶"),</span>
+<span class="source-line-no">170</span><span id="line-170">        ARROW_DOWN_RIGHT(5, "⬊"),</span>
+<span class="source-line-no">171</span><span id="line-171">        ARROW_DOWN(6, "▼"),</span>
+<span class="source-line-no">172</span><span id="line-172">        ARROW_DOUBLE_DOWN(7, "▼▼")</span>
+<span class="source-line-no">173</span><span id="line-173">        ;</span>
+<span class="source-line-no">174</span><span id="line-174"></span>
+<span class="source-line-no">175</span><span id="line-175">        private final int id;</span>
+<span class="source-line-no">176</span><span id="line-176">        private final String arrow;</span>
+<span class="source-line-no">177</span><span id="line-177">        CGMTrendIcon(int id, String arrow) {</span>
+<span class="source-line-no">178</span><span id="line-178">            this.id = id;</span>
+<span class="source-line-no">179</span><span id="line-179">            this.arrow = arrow;</span>
+<span class="source-line-no">180</span><span id="line-180">        }</span>
+<span class="source-line-no">181</span><span id="line-181"></span>
+<span class="source-line-no">182</span><span id="line-182">        public int id() {</span>
+<span class="source-line-no">183</span><span id="line-183">            return id;</span>
+<span class="source-line-no">184</span><span id="line-184">        }</span>
+<span class="source-line-no">185</span><span id="line-185"></span>
+<span class="source-line-no">186</span><span id="line-186">        public String arrow() { return arrow; }</span>
+<span class="source-line-no">187</span><span id="line-187"></span>
+<span class="source-line-no">188</span><span id="line-188">        public static CGMTrendIcon fromId(int id) {</span>
+<span class="source-line-no">189</span><span id="line-189">            for (CGMTrendIcon i : values()) {</span>
+<span class="source-line-no">190</span><span id="line-190">                if (i.id() == id) {</span>
+<span class="source-line-no">191</span><span id="line-191">                    return i;</span>
+<span class="source-line-no">192</span><span id="line-192">                }</span>
+<span class="source-line-no">193</span><span id="line-193">            }</span>
+<span class="source-line-no">194</span><span id="line-194">            return null;</span>
+<span class="source-line-no">195</span><span id="line-195">        }</span>
+<span class="source-line-no">196</span><span id="line-196">    }</span>
+<span class="source-line-no">197</span><span id="line-197"></span>
+<span class="source-line-no">198</span><span id="line-198">    public enum CGMAlertIcon {</span>
+<span class="source-line-no">199</span><span id="line-199">        STARTUP_1(0),</span>
+<span class="source-line-no">200</span><span id="line-200">        STARTUP_2(1),</span>
+<span class="source-line-no">201</span><span id="line-201">        STARTUP_3(2),</span>
+<span class="source-line-no">202</span><span id="line-202">        STARTUP_4(3),</span>
+<span class="source-line-no">203</span><span id="line-203">        CALIBRATE(4),</span>
+<span class="source-line-no">204</span><span id="line-204">        STARTUP_CALIBRATE(5),</span>
+<span class="source-line-no">205</span><span id="line-205">        CHECKMARK_BLOOD_DROP(6),</span>
+<span class="source-line-no">206</span><span id="line-206">        ERROR_HIGH_WEDGE(7),</span>
+<span class="source-line-no">207</span><span id="line-207">        ERROR_LOW_WEDGE(8),</span>
+<span class="source-line-no">208</span><span id="line-208">        REPLACE_SENSOR(11),</span>
+<span class="source-line-no">209</span><span id="line-209">        REPLACE_TRANSMITTER(12),</span>
+<span class="source-line-no">210</span><span id="line-210">        OUT_OF_RANGE(13),</span>
+<span class="source-line-no">211</span><span id="line-211">        FAILED_SENSOR(14),</span>
+<span class="source-line-no">212</span><span id="line-212">        TRIPLE_DASHES(15),</span>
+<span class="source-line-no">213</span><span id="line-213">        LOW(16),</span>
+<span class="source-line-no">214</span><span id="line-214">        HIGH(17),</span>
+<span class="source-line-no">215</span><span id="line-215">        NO_ERROR(255),</span>
+<span class="source-line-no">216</span><span id="line-216">        ;</span>
 <span class="source-line-no">217</span><span id="line-217"></span>
-<span class="source-line-no">218</span><span id="line-218">        public int id() {</span>
-<span class="source-line-no">219</span><span id="line-219">            return id;</span>
-<span class="source-line-no">220</span><span id="line-220">        }</span>
-<span class="source-line-no">221</span><span id="line-221"></span>
-<span class="source-line-no">222</span><span id="line-222">        public static CGMAlertIcon fromId(int id) {</span>
-<span class="source-line-no">223</span><span id="line-223">            for (CGMAlertIcon i : values()) {</span>
-<span class="source-line-no">224</span><span id="line-224">                if (i.id() == id) {</span>
-<span class="source-line-no">225</span><span id="line-225">                    return i;</span>
-<span class="source-line-no">226</span><span id="line-226">                }</span>
-<span class="source-line-no">227</span><span id="line-227">            }</span>
-<span class="source-line-no">228</span><span id="line-228">            return null;</span>
-<span class="source-line-no">229</span><span id="line-229">        }</span>
-<span class="source-line-no">230</span><span id="line-230">    }</span>
-<span class="source-line-no">231</span><span id="line-231"></span>
-<span class="source-line-no">232</span><span id="line-232">    public enum StatusIcon0 {</span>
-<span class="source-line-no">233</span><span id="line-233">        AAM(0),</span>
-<span class="source-line-no">234</span><span id="line-234">        CGM_TRANSMITTER(1),</span>
-<span class="source-line-no">235</span><span id="line-235">        CGM_TRANSMITTER_OOR(4),</span>
-<span class="source-line-no">236</span><span id="line-236">        HIDE_ICON(200);</span>
-<span class="source-line-no">237</span><span id="line-237">        ;</span>
-<span class="source-line-no">238</span><span id="line-238"></span>
-<span class="source-line-no">239</span><span id="line-239">        private final int id;</span>
-<span class="source-line-no">240</span><span id="line-240">        StatusIcon0(int id) {</span>
-<span class="source-line-no">241</span><span id="line-241">            this.id = id;</span>
-<span class="source-line-no">242</span><span id="line-242">        }</span>
+<span class="source-line-no">218</span><span id="line-218">        private final int id;</span>
+<span class="source-line-no">219</span><span id="line-219">        CGMAlertIcon(int id) {</span>
+<span class="source-line-no">220</span><span id="line-220">            this.id = id;</span>
+<span class="source-line-no">221</span><span id="line-221">        }</span>
+<span class="source-line-no">222</span><span id="line-222"></span>
+<span class="source-line-no">223</span><span id="line-223">        public int id() {</span>
+<span class="source-line-no">224</span><span id="line-224">            return id;</span>
+<span class="source-line-no">225</span><span id="line-225">        }</span>
+<span class="source-line-no">226</span><span id="line-226"></span>
+<span class="source-line-no">227</span><span id="line-227">        public static CGMAlertIcon fromId(int id) {</span>
+<span class="source-line-no">228</span><span id="line-228">            for (CGMAlertIcon i : values()) {</span>
+<span class="source-line-no">229</span><span id="line-229">                if (i.id() == id) {</span>
+<span class="source-line-no">230</span><span id="line-230">                    return i;</span>
+<span class="source-line-no">231</span><span id="line-231">                }</span>
+<span class="source-line-no">232</span><span id="line-232">            }</span>
+<span class="source-line-no">233</span><span id="line-233">            return null;</span>
+<span class="source-line-no">234</span><span id="line-234">        }</span>
+<span class="source-line-no">235</span><span id="line-235">    }</span>
+<span class="source-line-no">236</span><span id="line-236"></span>
+<span class="source-line-no">237</span><span id="line-237">    public enum StatusIcon0 {</span>
+<span class="source-line-no">238</span><span id="line-238">        AAM(0),</span>
+<span class="source-line-no">239</span><span id="line-239">        CGM_TRANSMITTER(1),</span>
+<span class="source-line-no">240</span><span id="line-240">        CGM_TRANSMITTER_OOR(4),</span>
+<span class="source-line-no">241</span><span id="line-241">        HIDE_ICON(200);</span>
+<span class="source-line-no">242</span><span id="line-242">        ;</span>
 <span class="source-line-no">243</span><span id="line-243"></span>
-<span class="source-line-no">244</span><span id="line-244">        public int id() {</span>
-<span class="source-line-no">245</span><span id="line-245">            return id;</span>
-<span class="source-line-no">246</span><span id="line-246">        }</span>
-<span class="source-line-no">247</span><span id="line-247"></span>
-<span class="source-line-no">248</span><span id="line-248">        public static StatusIcon0 fromId(int id) {</span>
-<span class="source-line-no">249</span><span id="line-249">            for (StatusIcon0 i : values()) {</span>
-<span class="source-line-no">250</span><span id="line-250">                if (i.id() == id) {</span>
-<span class="source-line-no">251</span><span id="line-251">                    return i;</span>
-<span class="source-line-no">252</span><span id="line-252">                }</span>
-<span class="source-line-no">253</span><span id="line-253">            }</span>
-<span class="source-line-no">254</span><span id="line-254">            return null;</span>
-<span class="source-line-no">255</span><span id="line-255">        }</span>
-<span class="source-line-no">256</span><span id="line-256">    }</span>
-<span class="source-line-no">257</span><span id="line-257"></span>
-<span class="source-line-no">258</span><span id="line-258">    public enum StatusIcon1 {</span>
-<span class="source-line-no">259</span><span id="line-259">        AAM(0),</span>
-<span class="source-line-no">260</span><span id="line-260">        BLOOD_DROP(1),</span>
-<span class="source-line-no">261</span><span id="line-261">        HIDE_ICON(200);</span>
-<span class="source-line-no">262</span><span id="line-262">        ;</span>
-<span class="source-line-no">263</span><span id="line-263"></span>
-<span class="source-line-no">264</span><span id="line-264">        private final int id;</span>
-<span class="source-line-no">265</span><span id="line-265">        StatusIcon1(int id) {</span>
-<span class="source-line-no">266</span><span id="line-266">            this.id = id;</span>
-<span class="source-line-no">267</span><span id="line-267">        }</span>
+<span class="source-line-no">244</span><span id="line-244">        private final int id;</span>
+<span class="source-line-no">245</span><span id="line-245">        StatusIcon0(int id) {</span>
+<span class="source-line-no">246</span><span id="line-246">            this.id = id;</span>
+<span class="source-line-no">247</span><span id="line-247">        }</span>
+<span class="source-line-no">248</span><span id="line-248"></span>
+<span class="source-line-no">249</span><span id="line-249">        public int id() {</span>
+<span class="source-line-no">250</span><span id="line-250">            return id;</span>
+<span class="source-line-no">251</span><span id="line-251">        }</span>
+<span class="source-line-no">252</span><span id="line-252"></span>
+<span class="source-line-no">253</span><span id="line-253">        public static StatusIcon0 fromId(int id) {</span>
+<span class="source-line-no">254</span><span id="line-254">            for (StatusIcon0 i : values()) {</span>
+<span class="source-line-no">255</span><span id="line-255">                if (i.id() == id) {</span>
+<span class="source-line-no">256</span><span id="line-256">                    return i;</span>
+<span class="source-line-no">257</span><span id="line-257">                }</span>
+<span class="source-line-no">258</span><span id="line-258">            }</span>
+<span class="source-line-no">259</span><span id="line-259">            return null;</span>
+<span class="source-line-no">260</span><span id="line-260">        }</span>
+<span class="source-line-no">261</span><span id="line-261">    }</span>
+<span class="source-line-no">262</span><span id="line-262"></span>
+<span class="source-line-no">263</span><span id="line-263">    public enum StatusIcon1 {</span>
+<span class="source-line-no">264</span><span id="line-264">        AAM(0),</span>
+<span class="source-line-no">265</span><span id="line-265">        BLOOD_DROP(1),</span>
+<span class="source-line-no">266</span><span id="line-266">        HIDE_ICON(200);</span>
+<span class="source-line-no">267</span><span id="line-267">        ;</span>
 <span class="source-line-no">268</span><span id="line-268"></span>
-<span class="source-line-no">269</span><span id="line-269">        public int id() {</span>
-<span class="source-line-no">270</span><span id="line-270">            return id;</span>
-<span class="source-line-no">271</span><span id="line-271">        }</span>
-<span class="source-line-no">272</span><span id="line-272"></span>
-<span class="source-line-no">273</span><span id="line-273">        public static StatusIcon1 fromId(int id) {</span>
-<span class="source-line-no">274</span><span id="line-274">            for (StatusIcon1 i : values()) {</span>
-<span class="source-line-no">275</span><span id="line-275">                if (i.id() == id) {</span>
-<span class="source-line-no">276</span><span id="line-276">                    return i;</span>
-<span class="source-line-no">277</span><span id="line-277">                }</span>
-<span class="source-line-no">278</span><span id="line-278">            }</span>
-<span class="source-line-no">279</span><span id="line-279">            return null;</span>
-<span class="source-line-no">280</span><span id="line-280">        }</span>
-<span class="source-line-no">281</span><span id="line-281">    }</span>
-<span class="source-line-no">282</span><span id="line-282"></span>
-<span class="source-line-no">283</span><span id="line-283">    public enum BolusStatusIcon {</span>
-<span class="source-line-no">284</span><span id="line-284">        BOLUS(0),</span>
-<span class="source-line-no">285</span><span id="line-285">        AUTO_BOLUS(1),</span>
-<span class="source-line-no">286</span><span id="line-286">        BLACK_LOCK_SECURITY_PIN(2),</span>
-<span class="source-line-no">287</span><span id="line-287">        GREY_LOCK_SECURITY_PIN_CGM_GRAPH_ACTIVE(3),</span>
-<span class="source-line-no">288</span><span id="line-288">        HIDE_ICON(200)</span>
-<span class="source-line-no">289</span><span id="line-289">        ;</span>
-<span class="source-line-no">290</span><span id="line-290"></span>
-<span class="source-line-no">291</span><span id="line-291">        private final int id;</span>
-<span class="source-line-no">292</span><span id="line-292">        BolusStatusIcon(int id) {</span>
-<span class="source-line-no">293</span><span id="line-293">            this.id = id;</span>
-<span class="source-line-no">294</span><span id="line-294">        }</span>
+<span class="source-line-no">269</span><span id="line-269">        private final int id;</span>
+<span class="source-line-no">270</span><span id="line-270">        StatusIcon1(int id) {</span>
+<span class="source-line-no">271</span><span id="line-271">            this.id = id;</span>
+<span class="source-line-no">272</span><span id="line-272">        }</span>
+<span class="source-line-no">273</span><span id="line-273"></span>
+<span class="source-line-no">274</span><span id="line-274">        public int id() {</span>
+<span class="source-line-no">275</span><span id="line-275">            return id;</span>
+<span class="source-line-no">276</span><span id="line-276">        }</span>
+<span class="source-line-no">277</span><span id="line-277"></span>
+<span class="source-line-no">278</span><span id="line-278">        public static StatusIcon1 fromId(int id) {</span>
+<span class="source-line-no">279</span><span id="line-279">            for (StatusIcon1 i : values()) {</span>
+<span class="source-line-no">280</span><span id="line-280">                if (i.id() == id) {</span>
+<span class="source-line-no">281</span><span id="line-281">                    return i;</span>
+<span class="source-line-no">282</span><span id="line-282">                }</span>
+<span class="source-line-no">283</span><span id="line-283">            }</span>
+<span class="source-line-no">284</span><span id="line-284">            return null;</span>
+<span class="source-line-no">285</span><span id="line-285">        }</span>
+<span class="source-line-no">286</span><span id="line-286">    }</span>
+<span class="source-line-no">287</span><span id="line-287"></span>
+<span class="source-line-no">288</span><span id="line-288">    public enum BolusStatusIcon {</span>
+<span class="source-line-no">289</span><span id="line-289">        BOLUS(0),</span>
+<span class="source-line-no">290</span><span id="line-290">        AUTO_BOLUS(1),</span>
+<span class="source-line-no">291</span><span id="line-291">        BLACK_LOCK_SECURITY_PIN(2),</span>
+<span class="source-line-no">292</span><span id="line-292">        GREY_LOCK_SECURITY_PIN_CGM_GRAPH_ACTIVE(3),</span>
+<span class="source-line-no">293</span><span id="line-293">        HIDE_ICON(200)</span>
+<span class="source-line-no">294</span><span id="line-294">        ;</span>
 <span class="source-line-no">295</span><span id="line-295"></span>
-<span class="source-line-no">296</span><span id="line-296">        public int id() {</span>
-<span class="source-line-no">297</span><span id="line-297">            return id;</span>
-<span class="source-line-no">298</span><span id="line-298">        }</span>
-<span class="source-line-no">299</span><span id="line-299"></span>
-<span class="source-line-no">300</span><span id="line-300">        public static BolusStatusIcon fromId(int id) {</span>
-<span class="source-line-no">301</span><span id="line-301">            for (BolusStatusIcon i : values()) {</span>
-<span class="source-line-no">302</span><span id="line-302">                if (i.id() == id) {</span>
-<span class="source-line-no">303</span><span id="line-303">                    return i;</span>
-<span class="source-line-no">304</span><span id="line-304">                }</span>
-<span class="source-line-no">305</span><span id="line-305">            }</span>
-<span class="source-line-no">306</span><span id="line-306">            return null;</span>
-<span class="source-line-no">307</span><span id="line-307">        }</span>
-<span class="source-line-no">308</span><span id="line-308">    }</span>
-<span class="source-line-no">309</span><span id="line-309"></span>
-<span class="source-line-no">310</span><span id="line-310">    public enum BasalStatusIcon {</span>
-<span class="source-line-no">311</span><span id="line-311">        BASAL(0),</span>
-<span class="source-line-no">312</span><span id="line-312">        ZERO_BASAL(1),</span>
-<span class="source-line-no">313</span><span id="line-313">        TEMP_RATE(2),</span>
-<span class="source-line-no">314</span><span id="line-314">        ZERO_TEMP_RATE(3),</span>
-<span class="source-line-no">315</span><span id="line-315">        SUSPEND(4),</span>
-<span class="source-line-no">316</span><span id="line-316">        HYPO_SUSPEND_BASAL_IQ(5),</span>
-<span class="source-line-no">317</span><span id="line-317">        INCREASE_BASAL(6),</span>
-<span class="source-line-no">318</span><span id="line-318">        ATTENUATED_BASAL(7),</span>
-<span class="source-line-no">319</span><span id="line-319">        HIDE(200)</span>
-<span class="source-line-no">320</span><span id="line-320">        ;</span>
-<span class="source-line-no">321</span><span id="line-321"></span>
-<span class="source-line-no">322</span><span id="line-322">        private final int id;</span>
-<span class="source-line-no">323</span><span id="line-323">        BasalStatusIcon(int id) {</span>
-<span class="source-line-no">324</span><span id="line-324">            this.id = id;</span>
-<span class="source-line-no">325</span><span id="line-325">        }</span>
+<span class="source-line-no">296</span><span id="line-296">        private final int id;</span>
+<span class="source-line-no">297</span><span id="line-297">        BolusStatusIcon(int id) {</span>
+<span class="source-line-no">298</span><span id="line-298">            this.id = id;</span>
+<span class="source-line-no">299</span><span id="line-299">        }</span>
+<span class="source-line-no">300</span><span id="line-300"></span>
+<span class="source-line-no">301</span><span id="line-301">        public int id() {</span>
+<span class="source-line-no">302</span><span id="line-302">            return id;</span>
+<span class="source-line-no">303</span><span id="line-303">        }</span>
+<span class="source-line-no">304</span><span id="line-304"></span>
+<span class="source-line-no">305</span><span id="line-305">        public static BolusStatusIcon fromId(int id) {</span>
+<span class="source-line-no">306</span><span id="line-306">            for (BolusStatusIcon i : values()) {</span>
+<span class="source-line-no">307</span><span id="line-307">                if (i.id() == id) {</span>
+<span class="source-line-no">308</span><span id="line-308">                    return i;</span>
+<span class="source-line-no">309</span><span id="line-309">                }</span>
+<span class="source-line-no">310</span><span id="line-310">            }</span>
+<span class="source-line-no">311</span><span id="line-311">            return null;</span>
+<span class="source-line-no">312</span><span id="line-312">        }</span>
+<span class="source-line-no">313</span><span id="line-313">    }</span>
+<span class="source-line-no">314</span><span id="line-314"></span>
+<span class="source-line-no">315</span><span id="line-315">    public enum BasalStatusIcon {</span>
+<span class="source-line-no">316</span><span id="line-316">        BASAL(0),</span>
+<span class="source-line-no">317</span><span id="line-317">        ZERO_BASAL(1),</span>
+<span class="source-line-no">318</span><span id="line-318">        TEMP_RATE(2),</span>
+<span class="source-line-no">319</span><span id="line-319">        ZERO_TEMP_RATE(3),</span>
+<span class="source-line-no">320</span><span id="line-320">        SUSPEND(4),</span>
+<span class="source-line-no">321</span><span id="line-321">        HYPO_SUSPEND_BASAL_IQ(5),</span>
+<span class="source-line-no">322</span><span id="line-322">        INCREASE_BASAL(6),</span>
+<span class="source-line-no">323</span><span id="line-323">        ATTENUATED_BASAL(7),</span>
+<span class="source-line-no">324</span><span id="line-324">        HIDE(200)</span>
+<span class="source-line-no">325</span><span id="line-325">        ;</span>
 <span class="source-line-no">326</span><span id="line-326"></span>
-<span class="source-line-no">327</span><span id="line-327">        public int id() {</span>
-<span class="source-line-no">328</span><span id="line-328">            return id;</span>
-<span class="source-line-no">329</span><span id="line-329">        }</span>
-<span class="source-line-no">330</span><span id="line-330"></span>
-<span class="source-line-no">331</span><span id="line-331">        public static BasalStatusIcon fromId(int id) {</span>
-<span class="source-line-no">332</span><span id="line-332">            for (BasalStatusIcon i : values()) {</span>
-<span class="source-line-no">333</span><span id="line-333">                if (i.id() == id) {</span>
-<span class="source-line-no">334</span><span id="line-334">                    return i;</span>
-<span class="source-line-no">335</span><span id="line-335">                }</span>
-<span class="source-line-no">336</span><span id="line-336">            }</span>
-<span class="source-line-no">337</span><span id="line-337">            return null;</span>
-<span class="source-line-no">338</span><span id="line-338">        }</span>
-<span class="source-line-no">339</span><span id="line-339">    }</span>
-<span class="source-line-no">340</span><span id="line-340"></span>
-<span class="source-line-no">341</span><span id="line-341">    public enum ApControlStateIcon {</span>
-<span class="source-line-no">342</span><span id="line-342">        STATE_GRAY(0),</span>
-<span class="source-line-no">343</span><span id="line-343">        STATE_GRAY_RED_BIQ_CIQ_BASAL_SUSPENDED(1),</span>
-<span class="source-line-no">344</span><span id="line-344">        STATE_GRAY_BLUE_CIQ_INCREASE_BASAL(2),</span>
-<span class="source-line-no">345</span><span id="line-345">        STATE_GRAY_ORANGE_CIQ_ATTENUATION_BASAL(3),</span>
-<span class="source-line-no">346</span><span id="line-346">        HIDE_ICON(200)</span>
-<span class="source-line-no">347</span><span id="line-347">        ;</span>
-<span class="source-line-no">348</span><span id="line-348"></span>
-<span class="source-line-no">349</span><span id="line-349">        private final int id;</span>
-<span class="source-line-no">350</span><span id="line-350">        ApControlStateIcon(int id) {</span>
-<span class="source-line-no">351</span><span id="line-351">            this.id = id;</span>
-<span class="source-line-no">352</span><span id="line-352">        }</span>
+<span class="source-line-no">327</span><span id="line-327">        private final int id;</span>
+<span class="source-line-no">328</span><span id="line-328">        BasalStatusIcon(int id) {</span>
+<span class="source-line-no">329</span><span id="line-329">            this.id = id;</span>
+<span class="source-line-no">330</span><span id="line-330">        }</span>
+<span class="source-line-no">331</span><span id="line-331"></span>
+<span class="source-line-no">332</span><span id="line-332">        public int id() {</span>
+<span class="source-line-no">333</span><span id="line-333">            return id;</span>
+<span class="source-line-no">334</span><span id="line-334">        }</span>
+<span class="source-line-no">335</span><span id="line-335"></span>
+<span class="source-line-no">336</span><span id="line-336">        public static BasalStatusIcon fromId(int id) {</span>
+<span class="source-line-no">337</span><span id="line-337">            for (BasalStatusIcon i : values()) {</span>
+<span class="source-line-no">338</span><span id="line-338">                if (i.id() == id) {</span>
+<span class="source-line-no">339</span><span id="line-339">                    return i;</span>
+<span class="source-line-no">340</span><span id="line-340">                }</span>
+<span class="source-line-no">341</span><span id="line-341">            }</span>
+<span class="source-line-no">342</span><span id="line-342">            return null;</span>
+<span class="source-line-no">343</span><span id="line-343">        }</span>
+<span class="source-line-no">344</span><span id="line-344">    }</span>
+<span class="source-line-no">345</span><span id="line-345"></span>
+<span class="source-line-no">346</span><span id="line-346">    public enum ApControlStateIcon {</span>
+<span class="source-line-no">347</span><span id="line-347">        STATE_GRAY(0),</span>
+<span class="source-line-no">348</span><span id="line-348">        STATE_GRAY_RED_BIQ_CIQ_BASAL_SUSPENDED(1),</span>
+<span class="source-line-no">349</span><span id="line-349">        STATE_GRAY_BLUE_CIQ_INCREASE_BASAL(2),</span>
+<span class="source-line-no">350</span><span id="line-350">        STATE_GRAY_ORANGE_CIQ_ATTENUATION_BASAL(3),</span>
+<span class="source-line-no">351</span><span id="line-351">        HIDE_ICON(200)</span>
+<span class="source-line-no">352</span><span id="line-352">        ;</span>
 <span class="source-line-no">353</span><span id="line-353"></span>
-<span class="source-line-no">354</span><span id="line-354">        public int id() {</span>
-<span class="source-line-no">355</span><span id="line-355">            return id;</span>
-<span class="source-line-no">356</span><span id="line-356">        }</span>
-<span class="source-line-no">357</span><span id="line-357"></span>
-<span class="source-line-no">358</span><span id="line-358">        public static ApControlStateIcon fromId(int id) {</span>
-<span class="source-line-no">359</span><span id="line-359">            for (ApControlStateIcon i : values()) {</span>
-<span class="source-line-no">360</span><span id="line-360">                if (i.id() == id) {</span>
-<span class="source-line-no">361</span><span id="line-361">                    return i;</span>
-<span class="source-line-no">362</span><span id="line-362">                }</span>
-<span class="source-line-no">363</span><span id="line-363">            }</span>
-<span class="source-line-no">364</span><span id="line-364">            return null;</span>
-<span class="source-line-no">365</span><span id="line-365">        }</span>
-<span class="source-line-no">366</span><span id="line-366">    }</span>
-<span class="source-line-no">367</span><span id="line-367">    </span>
-<span class="source-line-no">368</span><span id="line-368">}</span>
+<span class="source-line-no">354</span><span id="line-354">        private final int id;</span>
+<span class="source-line-no">355</span><span id="line-355">        ApControlStateIcon(int id) {</span>
+<span class="source-line-no">356</span><span id="line-356">            this.id = id;</span>
+<span class="source-line-no">357</span><span id="line-357">        }</span>
+<span class="source-line-no">358</span><span id="line-358"></span>
+<span class="source-line-no">359</span><span id="line-359">        public int id() {</span>
+<span class="source-line-no">360</span><span id="line-360">            return id;</span>
+<span class="source-line-no">361</span><span id="line-361">        }</span>
+<span class="source-line-no">362</span><span id="line-362"></span>
+<span class="source-line-no">363</span><span id="line-363">        public static ApControlStateIcon fromId(int id) {</span>
+<span class="source-line-no">364</span><span id="line-364">            for (ApControlStateIcon i : values()) {</span>
+<span class="source-line-no">365</span><span id="line-365">                if (i.id() == id) {</span>
+<span class="source-line-no">366</span><span id="line-366">                    return i;</span>
+<span class="source-line-no">367</span><span id="line-367">                }</span>
+<span class="source-line-no">368</span><span id="line-368">            }</span>
+<span class="source-line-no">369</span><span id="line-369">            return null;</span>
+<span class="source-line-no">370</span><span id="line-370">        }</span>
+<span class="source-line-no">371</span><span id="line-371">    }</span>
+<span class="source-line-no">372</span><span id="line-372">    </span>
+<span class="source-line-no">373</span><span id="line-373">}</span>
 
 
 

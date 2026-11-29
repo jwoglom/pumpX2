@@ -82,11 +82,13 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-30">ChangeTimeDateRequest</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-35">ChangeTimeDateRequest</a></span>
 <span class="extends-implements">extends <a href="../../Message.html" title="class in com.jwoglom.pumpx2.pump.messages">Message</a></span></div>
 <div class="block">Request message for <a href="../../response/control/ChangeTimeDateResponse.html" title="class in com.jwoglom.pumpx2.pump.messages.response.control"><code>ChangeTimeDateResponse</code></a>, opCode -42, size 4.
 
  <br>
+
+ <p>Named <code>SetPumpTimeRequest</code> in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
 
  
  <table border='1'>
@@ -190,25 +192,25 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>ChangeTimeDateRequest</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-43">ChangeTimeDateRequest</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-48">ChangeTimeDateRequest</a></span>()</div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(long)">
 <h3>ChangeTimeDateRequest</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-47">ChangeTimeDateRequest</a></span><wbr><span class="parameters">(long&nbsp;tandemEpochTime)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-52">ChangeTimeDateRequest</a></span><wbr><span class="parameters">(long&nbsp;tandemEpochTime)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(java.time.Instant)">
 <h3>ChangeTimeDateRequest</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-52">ChangeTimeDateRequest</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a>&nbsp;timestamp)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-57">ChangeTimeDateRequest</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a>&nbsp;timestamp)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(byte[])">
 <h3>ChangeTimeDateRequest</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-56">ChangeTimeDateRequest</a></span><wbr><span class="parameters">(byte[]&nbsp;raw)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-61">ChangeTimeDateRequest</a></span><wbr><span class="parameters">(byte[]&nbsp;raw)</span></div>
 </section>
 </li>
 </ul>
@@ -222,7 +224,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="parse(byte[])">
 <h3>parse</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-67">parse</a></span><wbr><span class="parameters">(byte[]&nbsp;raw)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-72">parse</a></span><wbr><span class="parameters">(byte[]&nbsp;raw)</span></div>
 <div class="block"><table border="1">
  <caption>Parsed fields for ChangeTimeDateRequest:</caption>
  <tr><td><code>tandemEpochTime</code></td><td><code>Bytes.readUint32(raw, 0)</code></td></tr>
@@ -237,7 +239,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="buildCargo(long)">
 <h3>buildCargo</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">byte[]</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-87">buildCargo</a></span><wbr><span class="parameters">(long&nbsp;tandemEpochTime)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">byte[]</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-92">buildCargo</a></span><wbr><span class="parameters">(long&nbsp;tandemEpochTime)</span></div>
 <div class="block"><table border="1">
  <caption>Byte layout for ChangeTimeDateRequest.buildCargo(...):</caption>
  <tr><th>Offset</th><th>Description</th></tr>
@@ -251,13 +253,13 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getTandemEpochTime()">
 <h3>getTandemEpochTime</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-94">getTandemEpochTime</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-99">getTandemEpochTime</a></span>()</div>
 </section>
 </li>
 <li>
 <section class="detail" id="getInstant()">
 <h3>getInstant</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-99">getInstant</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a></span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/request/control/ChangeTimeDateRequest.html#line-104">getInstant</a></span>()</div>
 </section>
 </li>
 </ul>
