@@ -16,6 +16,7 @@ import org.apache.commons.lang3.Validate;
  * Cargo layout (1 byte):
  *   [0] cgmSensorType  uint8  - CGMSensorType ordinal
  */
+// Tandem app (TDCBleKit): SetCGMSensorTypeRequest (opcode 192, CONTROL)
 @MessageProps(
     opCode=-64,
     size=1,

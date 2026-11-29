@@ -16,6 +16,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetConfigurableFeatureRe
  *   raw[0]: status (uint8, 0 = success)
  *   raw[1]: reason (uint8, reason code when the change is rejected)
  */
+// Tandem app (TDCBleKit): SetConfigureableFeatureResponse (opcode 117, CONTROL)
 @MessageProps(
     opCode=117,
     size=2,

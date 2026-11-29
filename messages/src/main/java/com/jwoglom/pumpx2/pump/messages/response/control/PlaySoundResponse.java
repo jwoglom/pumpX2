@@ -11,6 +11,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.PlaySoundRequest;
 
 import java.math.BigInteger;
 
+// Tandem app (TDCBleKit): FindMyPumpResponse (opcode 245, CONTROL)
 @MessageProps(
     opCode=-11,
     size=1,

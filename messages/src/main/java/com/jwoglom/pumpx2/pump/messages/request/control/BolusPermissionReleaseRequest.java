@@ -14,6 +14,7 @@ import com.jwoglom.pumpx2.pump.messages.response.control.BolusPermissionReleaseR
  * by BolusPermissionRequest. It returns a status of 0 if the bolus permission was successfully
  * released (i.e. relinquished), otherwise 1 if the bolus isn't an ID which was requested.
  */
+// Tandem app (TDCBleKit): ReleaseBolusPermissionRequest (opcode 240, CONTROL)
 @MessageProps(
     opCode=-16,
     size=4, // plus 24 byte padding

@@ -11,6 +11,7 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.IDPSegmentRespons
 
 import java.util.Set;
 
+// Tandem app (TDCBleKit): SetIdpTimeDependentSegmentRequest (opcode 170, CONTROL)
 @MessageProps(
     opCode=-86,
     size=17,

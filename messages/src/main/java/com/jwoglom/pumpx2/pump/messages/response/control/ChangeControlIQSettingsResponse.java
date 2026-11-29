@@ -11,6 +11,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.ChangeControlIQSettingsR
 
 import java.math.BigInteger;
 
+// Tandem app (TDCBleKit): ControlIQSettingsResponse (opcode 203, CONTROL)
 @MessageProps(
     opCode=-53,
     size=3,

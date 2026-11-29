@@ -10,6 +10,7 @@ import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.models.SupportedDevices;
 import com.jwoglom.pumpx2.pump.messages.request.control.CreateIDPRequest;
 
+// Tandem app (TDCBleKit): AddNewIdpResponse (opcode 231, CONTROL)
 @MessageProps(
     opCode=-25,
     size=2,

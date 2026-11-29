@@ -10,6 +10,7 @@ import com.jwoglom.pumpx2.pump.messages.models.KnownApiVersion;
 import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.request.control.RemoteCarbEntryRequest;
 
+// Tandem app (TDCBleKit): CarbEntryResponse (opcode 243, CONTROL)
 @MessageProps(
     opCode=-13,
     size=1,

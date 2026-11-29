@@ -12,6 +12,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.CancelBolusRequest;
 /**
  * also known as BolusTerminationResponse
  */
+// Tandem app (TDCBleKit): TerminateBolusResponse (opcode 161, CONTROL)
 @MessageProps(
     opCode=-95,
     size=5, // 29 with 24 byte padding

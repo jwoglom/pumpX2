@@ -11,6 +11,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.EnterFillTubingModeReque
 
 import java.math.BigInteger;
 
+// Tandem app (TDCBleKit): PrimeTubingResponse (opcode 149, CONTROL)
 @MessageProps(
     opCode=-107,
     size=1,

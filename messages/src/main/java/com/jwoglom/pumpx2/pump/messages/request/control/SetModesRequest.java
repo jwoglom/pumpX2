@@ -15,6 +15,7 @@ import com.jwoglom.pumpx2.pump.messages.response.control.SetModesResponse;
  *
  * Precondition: ControlIQ must be enabled.
  */
+// Tandem app (TDCBleKit): ControlIQUserModeRequest (opcode 204, CONTROL)
 @MessageProps(
     opCode=-52,
     size=1,

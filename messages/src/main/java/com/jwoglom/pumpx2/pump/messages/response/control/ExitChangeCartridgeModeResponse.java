@@ -11,6 +11,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.ExitChangeCartridgeModeR
 
 import java.math.BigInteger;
 
+// Tandem app (TDCBleKit): LoadCartridgeResponse (opcode 147, CONTROL)
 @MessageProps(
     opCode=-109,
     size=1,

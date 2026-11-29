@@ -12,6 +12,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.DisconnectPumpRequest;
 
 import java.math.BigInteger;
 
+// Tandem app (TDCBleKit): UnpairResponse (opcode 191, CONTROL)
 @MessageProps(
     opCode=-65,
     size=1,

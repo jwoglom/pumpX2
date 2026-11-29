@@ -14,6 +14,7 @@ import com.jwoglom.pumpx2.pump.messages.response.control.ExitChangeCartridgeMode
  *
  * Precondition: Pumping must be suspended and must currently be in EnterChangeCartridgeMode
  */
+// Tandem app (TDCBleKit): LoadCartridgeRequest (opcode 146, CONTROL)
 @MessageProps(
     opCode=-110,
     size=0,

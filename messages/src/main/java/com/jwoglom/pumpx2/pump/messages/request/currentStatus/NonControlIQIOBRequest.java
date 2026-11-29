@@ -8,6 +8,7 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.NonControlIQIOBRe
 /**
  * ControlIQIOBRequest should be used instead if control IQ is supported
  */
+// Tandem app (TDCBleKit): IobRequest (opcode 38, CURRENT_STATUS)
 @MessageProps(
         opCode=38,
         size=0,

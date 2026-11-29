@@ -20,6 +20,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.StreamDataPreflightReque
  * Derived from the decompiled Tandem Mobi Android app:
  *   StreamDataPreflightResponse$StreamDataPreflightCargo (C2884c cases 25 and 26)
  */
+// Tandem app (TDCBleKit): PreflightResponse (opcode 131, CONTROL)
 @MessageProps(
     opCode=-125,
     size=3,

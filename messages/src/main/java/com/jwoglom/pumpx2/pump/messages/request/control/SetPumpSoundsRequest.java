@@ -13,6 +13,7 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.PumpGlobalsRespon
 import java.util.Set;
 import java.util.TreeSet;
 
+// Tandem app (TDCBleKit): SetAnnunciationSettingsRequest (opcode 228, CONTROL)
 @MessageProps(
     opCode=-28,
     size=9,

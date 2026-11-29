@@ -30,6 +30,7 @@ import com.jwoglom.pumpx2.pump.messages.request.currentStatus.CommonSoftwareInfo
  * The 51-byte layout has no dash numbers: {@link #getAppSoftwarePartDashNumber()} is 0 and
  * {@link #getBootloaderPartDashNumber()} is null for it.
  */
+// Tandem app (TDCBleKit): PumpSoftwareInfoResponse (opcode 143, CURRENT_STATUS)
 @MessageProps(
     opCode=-113,
     size=60, // OR 51

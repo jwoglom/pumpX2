@@ -12,6 +12,7 @@ import com.jwoglom.pumpx2.pump.messages.response.control.EnterChangeCartridgeMod
  *
  * Precondition: insulin must be suspended.
  */
+// Tandem app (TDCBleKit): ChangeCartridgeRequest (opcode 144, CONTROL)
 @MessageProps(
     opCode=-112,
     size=0,

@@ -11,6 +11,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.DismissNotificationReque
 
 import java.math.BigInteger;
 
+// Tandem app (TDCBleKit): AAMAcknowledgeResponse (opcode 185, CONTROL)
 @MessageProps(
     opCode=-71,
     size=1,

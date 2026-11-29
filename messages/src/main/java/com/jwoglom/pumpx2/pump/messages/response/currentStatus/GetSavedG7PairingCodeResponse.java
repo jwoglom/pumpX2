@@ -8,6 +8,8 @@ import com.jwoglom.pumpx2.pump.messages.MessageType;
 import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.request.currentStatus.GetSavedG7PairingCodeRequest;
 
+// DISCREPANCY: the Tandem Mobi/t:slim apps (TDCBleKit) assign currentStatus opcode 117 to
+// "SnoozeSettings", not GetSavedG7PairingCode. pumpx2's opcode here may be mislabeled; verify.
 @MessageProps(
     opCode=117,
     size=2,

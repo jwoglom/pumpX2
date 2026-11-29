@@ -17,6 +17,7 @@ import org.apache.commons.lang3.Validate;
  *   [1]  alertDelay  uint8  - delay before alert (minutes)
  *   [2]  bitmask     uint8  - change bitmask (bits: 0=enabled, 1=delayBeforeAlert)
  */
+// Tandem app (TDCBleKit): SetCGMOutOfRangeAlertRequest (opcode 198, CONTROL)
 @MessageProps(
     opCode=-58,
     size=3,

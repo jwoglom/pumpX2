@@ -8,6 +8,7 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.KnownApiVersion;
 import com.jwoglom.pumpx2.pump.messages.request.currentStatus.BolusPermissionChangeReasonRequest;
 
+// Tandem app (TDCBleKit): BolusPermissionChangeInfoResponse (opcode 169, CURRENT_STATUS)
 @MessageProps(
     opCode=-87, // 169
     size=5,

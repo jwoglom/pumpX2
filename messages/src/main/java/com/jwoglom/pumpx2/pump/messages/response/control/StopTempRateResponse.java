@@ -10,6 +10,7 @@ import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.models.SupportedDevices;
 import com.jwoglom.pumpx2.pump.messages.request.control.StopTempRateRequest;
 
+// Tandem app (TDCBleKit): CancelTemporaryBasalRateResponse (opcode 167, CONTROL)
 @MessageProps(
     opCode=-89,
     size=3,

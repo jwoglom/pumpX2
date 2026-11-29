@@ -8,6 +8,7 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.request.control.CgmRiseFallAlertRequest;
 
+// Tandem app (TDCBleKit): SetCGMRiseFallAlertResponse (opcode 197, CONTROL)
 @MessageProps(
     opCode=-59,
     size=1,

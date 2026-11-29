@@ -9,6 +9,7 @@ import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.models.SupportedDevices;
 import com.jwoglom.pumpx2.pump.messages.request.control.RenameIDPRequest;
 
+// Tandem app (TDCBleKit): SetIdpNameResponse (opcode 169, CONTROL)
 @MessageProps(
     opCode=-87,
     size=2,

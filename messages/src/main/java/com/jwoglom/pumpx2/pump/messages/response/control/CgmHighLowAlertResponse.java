@@ -8,6 +8,7 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.request.control.CgmHighLowAlertRequest;
 
+// Tandem app (TDCBleKit): SetCGMHighLowAlertResponse (opcode 195, CONTROL)
 @MessageProps(
     opCode=-61,
     size=1,

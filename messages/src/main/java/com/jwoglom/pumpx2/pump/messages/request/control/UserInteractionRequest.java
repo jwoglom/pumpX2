@@ -6,6 +6,7 @@ import com.jwoglom.pumpx2.pump.messages.MessageType;
 import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.response.control.UserInteractionResponse;
 
+// Tandem app (TDCBleKit): SetUserInteractionRequest (opcode 132, CONTROL)
 @MessageProps(
     opCode=-124,
     size=0,

@@ -8,6 +8,7 @@ import com.jwoglom.pumpx2.pump.messages.MessageType;
 import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.response.control.SetMaxBasalLimitResponse;
 
+// Tandem app (TDCBleKit): SetBasalLimitRequest (opcode 136, CONTROL)
 @MessageProps(
     opCode=-120,
     size=4,

@@ -8,6 +8,7 @@ import com.jwoglom.pumpx2.pump.messages.MessageType;
 import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.response.control.SetMaxBolusLimitResponse;
 
+// Tandem app (TDCBleKit): SetGlobalMaxBolusRequest (opcode 134, CONTROL)
 @MessageProps(
     opCode=-122,
     size=2,

@@ -11,6 +11,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetIDPSegmentRequest;
 
 import java.math.BigInteger;
 
+// Tandem app (TDCBleKit): SetIdpTimeDependentSegmentResponse (opcode 171, CONTROL)
 @MessageProps(
     opCode=-85,
     size=2,

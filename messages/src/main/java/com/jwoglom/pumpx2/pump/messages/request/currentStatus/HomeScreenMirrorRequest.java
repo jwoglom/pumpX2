@@ -10,6 +10,7 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.HomeScreenMirrorR
  * Provides basic information which is provided on the pump home screen, such as current CGM status,
  * bolus and basal status icons, and remaining insulin amount.
  */
+// Tandem app (TDCBleKit): HomeScreenGUIRequest (opcode 56, CURRENT_STATUS)
 @MessageProps(
     opCode=56,
     size=0,

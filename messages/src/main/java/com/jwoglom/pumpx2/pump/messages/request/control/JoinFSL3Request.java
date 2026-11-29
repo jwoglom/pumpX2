@@ -28,6 +28,7 @@ import java.util.Arrays;
  *
  * Derived from the decompiled t:connect Android app (JoinFSL3Request, opcode 120).
  */
+// Tandem app (TDCBleKit): StartLibre3SensorRequest (opcode 120, CONTROL)
 @MessageProps(
     opCode=120,
     size=36,

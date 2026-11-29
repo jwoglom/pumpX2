@@ -13,6 +13,7 @@ import com.jwoglom.pumpx2.pump.messages.request.currentStatus.UnknownMobiOpcode1
 
 import java.math.BigInteger;
 
+// Tandem app (TDCBleKit): PumpStatusResponse (opcode 111, CURRENT_STATUS)
 @MessageProps(
     opCode=111,
     size=4,

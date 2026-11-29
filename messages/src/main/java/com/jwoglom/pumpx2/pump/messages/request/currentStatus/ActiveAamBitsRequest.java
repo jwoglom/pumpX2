@@ -9,6 +9,7 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.KnownApiVersion;
 import com.jwoglom.pumpx2.pump.messages.response.currentStatus.ActiveAamBitsResponse;
 
+// Tandem app (TDCBleKit): ActiveAAMStatusRequest (opcode 146, CURRENT_STATUS)
 @MessageProps(
     opCode=-110,
     size=1,

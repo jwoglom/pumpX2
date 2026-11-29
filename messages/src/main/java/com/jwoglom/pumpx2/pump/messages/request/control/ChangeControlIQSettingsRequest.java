@@ -11,6 +11,7 @@ import com.jwoglom.pumpx2.pump.messages.response.control.ChangeControlIQSettings
 import java.util.Set;
 import java.util.TreeSet;
 
+// Tandem app (TDCBleKit): ControlIQSettingsRequest (opcode 202, CONTROL)
 @MessageProps(
     opCode=-54,
     size=6,

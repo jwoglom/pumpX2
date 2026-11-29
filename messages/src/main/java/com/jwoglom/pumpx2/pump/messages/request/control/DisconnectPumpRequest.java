@@ -15,6 +15,7 @@ import com.jwoglom.pumpx2.pump.messages.response.control.DisconnectPumpResponse;
  * a pair in order to connect again anyway (either via menu on tslim X2 or entering "pairing mode"
  * on the Mobi)
  */
+// Tandem app (TDCBleKit): UnpairRequest (opcode 190, CONTROL)
 @MessageProps(
     opCode=-66,
     size=0,

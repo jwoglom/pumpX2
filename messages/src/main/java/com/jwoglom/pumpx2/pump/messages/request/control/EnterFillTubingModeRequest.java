@@ -8,6 +8,7 @@ import com.jwoglom.pumpx2.pump.messages.MessageType;
 import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.response.control.EnterFillTubingModeResponse;
 
+// Tandem app (TDCBleKit): PrimeTubingRequest (opcode 148, CONTROL)
 @MessageProps(
     opCode=-108,
     size=0,

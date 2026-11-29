@@ -13,6 +13,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.FillCannulaRequest;
 
 import java.math.BigInteger;
 
+// Tandem app (TDCBleKit): PrimeCannulaResponse (opcode 153, CONTROL)
 @MessageProps(
     opCode=-103,
     size=1, // +24

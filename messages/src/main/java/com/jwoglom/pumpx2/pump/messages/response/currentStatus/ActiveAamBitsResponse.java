@@ -13,6 +13,7 @@ import java.math.BigInteger;
 import java.util.Set;
 import java.util.TreeSet;
 
+// Tandem app (TDCBleKit): ActiveAAMStatusResponse (opcode 147, CURRENT_STATUS)
 @MessageProps(
     opCode=-109,
     size=17,

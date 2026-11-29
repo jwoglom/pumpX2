@@ -11,6 +11,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetIDPSettingsRequest;
 
 import java.math.BigInteger;
 
+// Tandem app (TDCBleKit): SetIdpBolusSettingsResponse (opcode 173, CONTROL)
 @MessageProps(
     opCode=-83,
     size=2,

@@ -19,6 +19,7 @@ import org.apache.commons.lang3.Validate;
  *   [5]   enableAlert       uint8   - 0=disabled, 1=enabled
  *   [6]   bitmask           uint8   - change bitmask (bits: 0=enabled, 1=threshold, 2=repeatDuration)
  */
+// Tandem app (TDCBleKit): SetCGMHighLowAlertRequest (opcode 194, CONTROL)
 @MessageProps(
     opCode=-62,
     size=7,

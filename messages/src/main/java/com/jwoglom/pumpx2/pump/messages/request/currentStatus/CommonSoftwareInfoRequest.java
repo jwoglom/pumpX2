@@ -12,6 +12,7 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.CommonSoftwareInf
 /**
  * Requests software info for a specific MCU type.
  */
+// Tandem app (TDCBleKit): PumpSoftwareInfoRequest (opcode 142, CURRENT_STATUS)
 @MessageProps(
     opCode=-114,
     size=1,

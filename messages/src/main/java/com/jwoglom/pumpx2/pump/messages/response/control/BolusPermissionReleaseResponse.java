@@ -15,6 +15,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.BolusPermissionReleaseRe
  * be successfully released. Doesn't appear to do anything user-facing, but probably closes out the
  * potential bolus in the history logs.
  */
+// Tandem app (TDCBleKit): ReleaseBolusPermissionResponse (opcode 241, CONTROL)
 @MessageProps(
     opCode=-15,
     size=1,

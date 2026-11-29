@@ -10,6 +10,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetMaxBasalLimitRequest;
 
 import java.math.BigInteger;
 
+// Tandem app (TDCBleKit): SetBasalLimitResponse (opcode 137, CONTROL)
 @MessageProps(
     opCode=-119,
     size=1,

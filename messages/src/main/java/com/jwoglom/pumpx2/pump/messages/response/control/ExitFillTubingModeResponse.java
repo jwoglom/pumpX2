@@ -15,6 +15,7 @@ import java.math.BigInteger;
  * IMPORTANT: You need to wait for stream messages from ExitFillTubingModeStateStreamResponse
  * to know when the pump has safely exited fill tubing mode.
  */
+// Tandem app (TDCBleKit): PrimeTubingCompleteResponse (opcode 151, CONTROL)
 @MessageProps(
     opCode=-105,
     size=1,

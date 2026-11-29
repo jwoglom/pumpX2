@@ -9,6 +9,7 @@ import com.jwoglom.pumpx2.pump.messages.helpers.Bytes;
 import com.jwoglom.pumpx2.pump.messages.models.KnownApiVersion;
 import com.jwoglom.pumpx2.pump.messages.response.currentStatus.PumpFeaturesV2Response;
 
+// Tandem app (TDCBleKit): PumpSupportedFeaturesRequest (opcode 160, CURRENT_STATUS)
 @MessageProps(
     opCode=-96,
     size=1,

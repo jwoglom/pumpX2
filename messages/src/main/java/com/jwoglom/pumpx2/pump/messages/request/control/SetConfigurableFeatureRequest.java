@@ -26,6 +26,7 @@ import org.apache.commons.lang3.Validate;
  * Note: this is a different message from {@link SetRuntimeConfigRequest}, even though the two
  * names look similar.
  */
+// Tandem app (TDCBleKit): SetConfigureableFeatureRequest (opcode 116, CONTROL)
 @MessageProps(
     opCode=116,
     size=3,

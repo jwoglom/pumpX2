@@ -8,6 +8,7 @@ import com.jwoglom.pumpx2.pump.messages.MessageType;
 import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.response.control.SetIDPSettingsResponse;
 
+// Tandem app (TDCBleKit): SetIdpBolusSettingsRequest (opcode 172, CONTROL)
 @MessageProps(
     opCode=-84,
     size=6,

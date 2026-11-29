@@ -8,6 +8,7 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.request.control.EnterChangeCartridgeModeRequest;
 
+// Tandem app (TDCBleKit): ChangeCartridgeResponse (opcode 145, CONTROL)
 @MessageProps(
     opCode=-111,
     size=1,

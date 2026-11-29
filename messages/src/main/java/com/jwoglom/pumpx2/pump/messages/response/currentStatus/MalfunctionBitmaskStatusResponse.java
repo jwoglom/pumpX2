@@ -13,6 +13,7 @@ import java.math.BigInteger;
 import java.util.Set;
 import java.util.TreeSet;
 
+// Tandem app (TDCBleKit): MalfunctionStatusResponse (opcode 119, CURRENT_STATUS)
 @MessageProps(
     opCode=119,
     size=8,

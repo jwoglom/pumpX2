@@ -14,6 +14,7 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.ControlIQSleepSch
 import java.util.Set;
 import java.util.TreeSet;
 
+// Tandem app (TDCBleKit): ControlIQSleepScheduleRequest (opcode 206, CONTROL)
 @MessageProps(
     opCode=-50,
     size=8,

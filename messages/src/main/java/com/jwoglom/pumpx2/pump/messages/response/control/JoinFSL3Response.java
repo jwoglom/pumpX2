@@ -17,6 +17,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.JoinFSL3Request;
  *
  * Derived from the decompiled t:connect Android app (JoinFSL3Response, opcode 121).
  */
+// Tandem app (TDCBleKit): StartLibre3SensorResponse (opcode 121, CONTROL)
 @MessageProps(
     opCode=121,
     size=2,

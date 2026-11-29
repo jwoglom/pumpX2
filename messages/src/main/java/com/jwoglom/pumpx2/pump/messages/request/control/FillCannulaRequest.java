@@ -15,6 +15,7 @@ import com.jwoglom.pumpx2.pump.messages.response.control.FillCannulaResponse;
  *
  * primeSize is in milliunits.
  */
+// Tandem app (TDCBleKit): PrimeCannulaRequest (opcode 152, CONTROL)
 @MessageProps(
     opCode=-104,
     size=2, // +24

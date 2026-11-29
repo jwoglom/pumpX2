@@ -21,6 +21,7 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.TimeSinceResetRes
  *
  * This should be called before {@link InitiateBolusRequest}
  */
+// Tandem app (TDCBleKit): CarbEntryRequest (opcode 242, CONTROL)
 @MessageProps(
     opCode=-14,
     size=9, // 33 with 24 byte padding

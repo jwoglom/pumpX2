@@ -12,6 +12,7 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetG6TransmitterIdReques
 
 import java.math.BigInteger;
 
+// Tandem app (TDCBleKit): SetCGMTransmitterIDResponse (opcode 177, CONTROL)
 @MessageProps(
     opCode=-79,
     size=1,

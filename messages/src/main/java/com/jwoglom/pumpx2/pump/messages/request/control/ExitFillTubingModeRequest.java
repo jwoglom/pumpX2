@@ -11,6 +11,7 @@ import com.jwoglom.pumpx2.pump.messages.response.control.ExitFillTubingModeRespo
 /**
  * Exits fill tubing mode.
  */
+// Tandem app (TDCBleKit): PrimeTubingCompleteRequest (opcode 150, CONTROL)
 @MessageProps(
     opCode=-106,
     size=0,

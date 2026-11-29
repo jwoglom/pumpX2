@@ -8,6 +8,7 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.request.control.StartDexcomG6SensorSessionRequest;
 
+// Tandem app (TDCBleKit): StartCGMSessionResponse (opcode 179, CONTROL)
 @MessageProps(
     opCode=-77,
     size=1,
