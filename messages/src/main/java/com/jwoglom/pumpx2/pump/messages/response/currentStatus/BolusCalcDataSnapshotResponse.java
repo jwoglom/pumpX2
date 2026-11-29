@@ -10,6 +10,9 @@ import com.jwoglom.pumpx2.pump.messages.request.currentStatus.BolusCalcDataSnaps
 
 import java.math.BigInteger;
 
+/**
+ * <p>Named {@code BolusCalculatorDataSnapshotResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=115,
     size=46,

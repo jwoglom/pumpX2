@@ -27,6 +27,8 @@ import java.util.Arrays;
  *   offset 28 (8 bytes): nfcUid                 - sensor NFC UID
  *
  * Derived from the decompiled t:connect Android app (JoinFSL3Request, opcode 120).
+ *
+ * <p>Named {@code StartLibre3SensorRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=120,

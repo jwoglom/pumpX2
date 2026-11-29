@@ -12,6 +12,8 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.BolusCalcDataSnap
  * As part of the Bolus Wizard, returns a snapshot of data obtained from various other locations
  * in the pump for determining how to render the initiate bolus screen and potentially pre-fill
  * the BG and correction dose information.
+ *
+ * <p>Named {@code BolusCalculatorDataSnapshotRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=114,

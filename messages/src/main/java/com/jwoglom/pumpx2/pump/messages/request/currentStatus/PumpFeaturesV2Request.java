@@ -9,6 +9,9 @@ import com.jwoglom.pumpx2.pump.messages.helpers.Bytes;
 import com.jwoglom.pumpx2.pump.messages.models.KnownApiVersion;
 import com.jwoglom.pumpx2.pump.messages.response.currentStatus.PumpFeaturesV2Response;
 
+/**
+ * <p>Named {@code PumpSupportedFeaturesRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-96,
     size=1,

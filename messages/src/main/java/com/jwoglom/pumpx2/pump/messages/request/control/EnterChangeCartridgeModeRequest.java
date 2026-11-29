@@ -11,6 +11,8 @@ import com.jwoglom.pumpx2.pump.messages.response.control.EnterChangeCartridgeMod
  * Enters change cartridge mode.
  *
  * Precondition: insulin must be suspended.
+ *
+ * <p>Named {@code ChangeCartridgeRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=-112,

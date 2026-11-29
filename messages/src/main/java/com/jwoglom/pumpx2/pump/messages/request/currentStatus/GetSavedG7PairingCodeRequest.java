@@ -8,6 +8,11 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.GetSavedG7Pairing
 
 import org.apache.commons.lang3.Validate;
 
+/**
+ * <b>Opcode discrepancy:</b> the Tandem Mobi and t:slim X2 apps (TDCBleKit) assign current-status
+ * opcode 116 to a {@code SnoozeSettings} read, not to this saved-G7-pairing-code read. pumpx2's
+ * opcode here may be mislabeled; verify against a packet capture.
+ */
 @MessageProps(
     opCode=116,
     size=0,

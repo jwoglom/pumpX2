@@ -13,6 +13,9 @@ import com.jwoglom.pumpx2.pump.messages.request.control.FillCannulaRequest;
 
 import java.math.BigInteger;
 
+/**
+ * <p>Named {@code PrimeCannulaResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-103,
     size=1, // +24

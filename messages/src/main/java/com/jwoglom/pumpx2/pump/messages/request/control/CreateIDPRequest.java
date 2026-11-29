@@ -9,6 +9,9 @@ import com.jwoglom.pumpx2.pump.messages.annotations.MessageProps;
 import com.jwoglom.pumpx2.pump.messages.models.SupportedDevices;
 import com.jwoglom.pumpx2.pump.messages.response.control.CreateIDPResponse;
 
+/**
+ * <p>Named {@code AddNewIdpRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-26,
     size=35,

@@ -12,6 +12,9 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetG6TransmitterIdReques
 
 import java.math.BigInteger;
 
+/**
+ * <p>Named {@code SetCGMTransmitterIDResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-79,
     size=1,

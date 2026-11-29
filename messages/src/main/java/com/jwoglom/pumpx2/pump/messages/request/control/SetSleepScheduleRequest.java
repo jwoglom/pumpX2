@@ -14,6 +14,9 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.ControlIQSleepSch
 import java.util.Set;
 import java.util.TreeSet;
 
+/**
+ * <p>Named {@code ControlIQSleepScheduleRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-50,
     size=8,

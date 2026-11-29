@@ -13,6 +13,9 @@ import java.math.BigInteger;
 import java.util.Set;
 import java.util.TreeSet;
 
+/**
+ * <p>Named {@code ActiveAAMStatusResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-109,
     size=17,

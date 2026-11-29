@@ -19,6 +19,8 @@ import org.apache.commons.lang3.Validate;
  *   [4-5] endTime          uint16  - end time in minutes since midnight
  *   [6]   selectedDays     uint8   - days-of-week bitmask (bit 0=Mon, 1=Tue, 2=Wed, 3=Thu, 4=Fri, 5=Sat, 6=Sun)
  *   [7]   bitmask          uint8   - change bitmask (bits: 0=enabled, 1=startTime, 2=endTime, 3=selectedDays)
+ *
+ * <p>Named {@code SetPumpMissedMealBolusReminderRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=-38,

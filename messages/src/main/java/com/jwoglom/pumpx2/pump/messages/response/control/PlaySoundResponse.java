@@ -11,6 +11,9 @@ import com.jwoglom.pumpx2.pump.messages.request.control.PlaySoundRequest;
 
 import java.math.BigInteger;
 
+/**
+ * <p>Named {@code FindMyPumpResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-11,
     size=1,

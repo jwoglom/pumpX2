@@ -13,6 +13,8 @@ import com.jwoglom.pumpx2.pump.messages.response.control.ExitChangeCartridgeMode
  * once the new cartridge has been inserted into the pump.
  *
  * Precondition: Pumping must be suspended and must currently be in EnterChangeCartridgeMode
+ *
+ * <p>Named {@code LoadCartridgeRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=-110,

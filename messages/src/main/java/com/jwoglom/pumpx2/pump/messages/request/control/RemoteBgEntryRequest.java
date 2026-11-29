@@ -18,6 +18,8 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.TimeSinceResetRes
  *
  * pumpTime is the ACTUAL pump time seconds since boot, and can be returned from a TimeSinceResetResponse
  * via {@link TimeSinceResetResponse#getPumpTimeSecondsSinceReset()}
+ *
+ * <p>Named {@code BGEntryRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=-74,

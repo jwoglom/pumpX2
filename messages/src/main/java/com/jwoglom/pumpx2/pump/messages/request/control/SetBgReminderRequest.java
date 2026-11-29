@@ -18,6 +18,8 @@ import org.apache.commons.lang3.Validate;
  *   [2-3] reminderThreshold   uint16  - BG threshold in mg/dL
  *   [4-7] reminderMinutes     uint32  - reminder time in minutes
  *   [8]   bitmask             uint8   - change bitmask (bits: 0=enabled, 1=threshold, 2=minutes)
+ *
+ * <p>Named {@code SetPumpBGReminderRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=-40,

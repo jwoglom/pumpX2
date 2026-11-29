@@ -20,6 +20,8 @@ import java.util.Arrays;
  *
  * Derived from the decompiled Tandem Mobi Android app:
  *   StreamDataPreflightRequest$StreamDataPreflightRequestCargo
+ *
+ * <p>Named {@code PreflightRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=-126,

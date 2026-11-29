@@ -12,6 +12,9 @@ import com.jwoglom.pumpx2.pump.messages.request.control.RemoteBgEntryRequest;
 
 import java.math.BigInteger;
 
+/**
+ * <p>Named {@code BGEntryResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-73,
     size=1,

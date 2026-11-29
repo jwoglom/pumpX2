@@ -284,6 +284,16 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetPumpSoundsRequest;
 import com.jwoglom.pumpx2.pump.messages.response.control.SetPumpSoundsResponse;
 import com.jwoglom.pumpx2.pump.messages.request.control.SetPumpAlertSnoozeRequest;
 import com.jwoglom.pumpx2.pump.messages.response.control.SetPumpAlertSnoozeResponse;
+import com.jwoglom.pumpx2.pump.messages.request.control.FuelGaugeDataRequest;
+import com.jwoglom.pumpx2.pump.messages.response.control.FuelGaugeDataResponse;
+import com.jwoglom.pumpx2.pump.messages.request.control.SetLocalizationRequest;
+import com.jwoglom.pumpx2.pump.messages.response.control.SetLocalizationResponse;
+import com.jwoglom.pumpx2.pump.messages.request.control.HistoryLogEraseRequest;
+import com.jwoglom.pumpx2.pump.messages.response.control.HistoryLogEraseResponse;
+import com.jwoglom.pumpx2.pump.messages.request.control.ExerciseControlRequest;
+import com.jwoglom.pumpx2.pump.messages.response.control.ExerciseControlResponse;
+import com.jwoglom.pumpx2.pump.messages.request.currentStatus.CGMInfoStringsRequest;
+import com.jwoglom.pumpx2.pump.messages.response.currentStatus.CGMInfoStringsResponse;
 // IMPORT_END
 import com.jwoglom.pumpx2.shared.L;
 
@@ -436,6 +446,12 @@ public enum Messages {
     JOIN_FSL3(JoinFSL3Request.class, JoinFSL3Response.class),
     SET_CONFIGURABLE_FEATURE(SetConfigurableFeatureRequest.class, SetConfigurableFeatureResponse.class),
     SET_RUNTIME_CONFIG(SetRuntimeConfigRequest.class, SetRuntimeConfigResponse.class),
+    // Newly identified in the Tandem Mobi / t:slim X2 apps (TDCBleKit).
+    FUEL_GAUGE_DATA(FuelGaugeDataRequest.class, FuelGaugeDataResponse.class),
+    SET_LOCALIZATION(SetLocalizationRequest.class, SetLocalizationResponse.class),
+    HISTORY_LOG_ERASE(HistoryLogEraseRequest.class, HistoryLogEraseResponse.class),
+    EXERCISE_CONTROL(ExerciseControlRequest.class, ExerciseControlResponse.class),
+    CGM_INFO_STRINGS(CGMInfoStringsRequest.class, CGMInfoStringsResponse.class),
     // MESSAGES_END
     ;
 

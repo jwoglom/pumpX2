@@ -15,6 +15,8 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetConfigurableFeatureRe
  * Cargo layout (2 bytes):
  *   raw[0]: status (uint8, 0 = success)
  *   raw[1]: reason (uint8, reason code when the change is rejected)
+ *
+ * <p>Named {@code SetConfigureableFeatureResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=117,

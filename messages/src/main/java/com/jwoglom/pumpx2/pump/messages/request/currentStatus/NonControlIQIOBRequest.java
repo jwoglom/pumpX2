@@ -7,6 +7,8 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.NonControlIQIOBRe
 
 /**
  * ControlIQIOBRequest should be used instead if control IQ is supported
+ *
+ * <p>Named {@code IobRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
         opCode=38,

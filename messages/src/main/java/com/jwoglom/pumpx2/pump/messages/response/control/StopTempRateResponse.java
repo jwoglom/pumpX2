@@ -10,6 +10,9 @@ import com.jwoglom.pumpx2.pump.messages.models.StatusMessage;
 import com.jwoglom.pumpx2.pump.messages.models.SupportedDevices;
 import com.jwoglom.pumpx2.pump.messages.request.control.StopTempRateRequest;
 
+/**
+ * <p>Named {@code CancelTemporaryBasalRateResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-89,
     size=3,

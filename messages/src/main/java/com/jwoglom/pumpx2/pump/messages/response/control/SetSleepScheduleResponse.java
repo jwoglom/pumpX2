@@ -13,6 +13,9 @@ import com.jwoglom.pumpx2.pump.messages.request.control.SetSleepScheduleRequest;
 
 import java.math.BigInteger;
 
+/**
+ * <p>Named {@code ControlIQSleepScheduleResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-49,
     size=1,

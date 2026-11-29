@@ -14,6 +14,8 @@ import com.jwoglom.pumpx2.pump.messages.response.control.SetModesResponse;
  * Enable or disable sleep mode or exercise mode.
  *
  * Precondition: ControlIQ must be enabled.
+ *
+ * <p>Named {@code ControlIQUserModeRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=-52,

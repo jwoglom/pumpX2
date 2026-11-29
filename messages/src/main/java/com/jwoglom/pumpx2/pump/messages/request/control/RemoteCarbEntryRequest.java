@@ -20,6 +20,8 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.TimeSinceResetRes
  * via {@link TimeSinceResetResponse#getPumpTimeSecondsSinceReset()}
  *
  * This should be called before {@link InitiateBolusRequest}
+ *
+ * <p>Named {@code CarbEntryRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=-14,

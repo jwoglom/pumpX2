@@ -16,6 +16,8 @@ import org.apache.commons.lang3.Validate;
  *   [0]  enable      uint8  - 0=disabled, 1=enabled
  *   [1]  alertDelay  uint8  - delay before alert (minutes)
  *   [2]  bitmask     uint8  - change bitmask (bits: 0=enabled, 1=delayBeforeAlert)
+ *
+ * <p>Named {@code SetCGMOutOfRangeAlertRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=-58,

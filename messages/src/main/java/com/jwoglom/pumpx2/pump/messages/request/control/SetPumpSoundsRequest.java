@@ -13,6 +13,9 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.PumpGlobalsRespon
 import java.util.Set;
 import java.util.TreeSet;
 
+/**
+ * <p>Named {@code SetAnnunciationSettingsRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-28,
     size=9,

@@ -11,6 +11,9 @@ import com.jwoglom.pumpx2.pump.messages.response.currentStatus.IDPSegmentRespons
 
 import java.util.Set;
 
+/**
+ * <p>Named {@code SetIdpTimeDependentSegmentRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=-86,
     size=17,

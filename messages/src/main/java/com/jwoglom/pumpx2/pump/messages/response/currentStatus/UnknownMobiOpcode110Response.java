@@ -13,6 +13,9 @@ import com.jwoglom.pumpx2.pump.messages.request.currentStatus.UnknownMobiOpcode1
 
 import java.math.BigInteger;
 
+/**
+ * <p>Named {@code PumpStatusResponse} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
+ */
 @MessageProps(
     opCode=111,
     size=4,

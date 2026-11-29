@@ -14,6 +14,8 @@ import com.jwoglom.pumpx2.pump.messages.response.control.DisconnectPumpResponse;
  * from the device over Bluetooth and forget the pairing key, and the user needs to re-trigger
  * a pair in order to connect again anyway (either via menu on tslim X2 or entering "pairing mode"
  * on the Mobi)
+ *
+ * <p>Named {@code UnpairRequest} in the Tandem Mobi and t:slim X2 apps (TDCBleKit).
  */
 @MessageProps(
     opCode=-66,
