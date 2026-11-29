@@ -9,6 +9,7 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.ParcelUuid;
+import android.os.SystemClock;
 import android.util.SparseArray;
 
 import androidx.annotation.Nullable;
@@ -45,6 +46,11 @@ import timber.log.Timber;
 public abstract class TandemPumpFinder {
     // Keep dedupe disabled by default while we debug ready-state transitions.
     private static final boolean ENABLE_DEDUPED_READY_STATE_UPDATES = false;
+
+    // BLE scanning reports the same pump several times per second, so the PUMP-FINDER-DISCOVERED
+    // log line is emitted at most once per this interval per peripheral address. The first
+    // sighting of an address is always logged.
+    static final long DISCOVERED_PERIPHERAL_LOG_INTERVAL_MS = 10_000;
 
     private final Context context;
     private final Handler handler;
@@ -93,13 +99,17 @@ public abstract class TandemPumpFinder {
     private BluetoothCentralManager central;
     private final TandemPumpFinder instance = this;
     private final Map<String, PumpReadyState> pumpReadyStateByAddress = new HashMap<>();
+    // Last SystemClock.elapsedRealtime() at which PUMP-FINDER-DISCOVERED was logged, per address.
+    private final Map<String, Long> discoveredPeripheralLogTimeByAddress = new HashMap<>();
 
     // Callback for generic BT events
     private final BluetoothCentralManagerCallback bluetoothCentralManagerCallback = new BluetoothCentralManagerCallback() {
 
         @Override
         public void onDiscoveredPeripheral(@NotNull BluetoothPeripheral peripheral, @NotNull ScanResult scanResult) {
-            Timber.i("PUMP-FINDER-DISCOVERED(%s): addr=%s connState=%s bondState=%s", peripheral.getName(), peripheral.getAddress(), peripheral.getState(), peripheral.getBondState());
+            if (shouldLogDiscoveredPeripheral(peripheral.getAddress())) {
+                Timber.i("PUMP-FINDER-DISCOVERED(%s): addr=%s connState=%s bondState=%s", peripheral.getName(), peripheral.getAddress(), peripheral.getState(), peripheral.getBondState());
+            }
             PumpReadyState readyState = parsePumpReadyState(scanResult);
             if (ENABLE_DEDUPED_READY_STATE_UPDATES && !shouldEmitPumpReadyStateUpdate(peripheral.getAddress(), readyState)) {
                 return;
@@ -174,6 +184,9 @@ public abstract class TandemPumpFinder {
         synchronized (pumpReadyStateByAddress) {
             pumpReadyStateByAddress.clear();
         }
+        synchronized (discoveredPeripheralLogTimeByAddress) {
+            discoveredPeripheralLogTimeByAddress.clear();
+        }
         // Scan for peripherals with a certain service UUIDs
         central.startPairingPopupHack();
 
@@ -199,6 +212,32 @@ public abstract class TandemPumpFinder {
             pumpReadyStateByAddress.put(peripheralAddress, readyState);
             return true;
         }
+    }
+
+    private boolean shouldLogDiscoveredPeripheral(String peripheralAddress) {
+        synchronized (discoveredPeripheralLogTimeByAddress) {
+            return shouldLogDiscoveredPeripheral(discoveredPeripheralLogTimeByAddress, peripheralAddress, SystemClock.elapsedRealtime());
+        }
+    }
+
+    /**
+     * Decides whether the PUMP-FINDER-DISCOVERED line should be logged for this address now, and
+     * records nowMs as the address's last-logged time when it should. Not thread-safe: callers
+     * must synchronize on lastLoggedMsByAddress.
+     *
+     * @param lastLoggedMsByAddress last-logged time per address, from a monotonic clock
+     * @param peripheralAddress the discovered peripheral's address
+     * @param nowMs current time in milliseconds, from the same monotonic clock
+     * @return true for the first sighting of an address, or once at least
+     *         {@link #DISCOVERED_PERIPHERAL_LOG_INTERVAL_MS} has passed since it was last logged
+     */
+    static boolean shouldLogDiscoveredPeripheral(Map<String, Long> lastLoggedMsByAddress, String peripheralAddress, long nowMs) {
+        Long lastLoggedMs = lastLoggedMsByAddress.get(peripheralAddress);
+        if (lastLoggedMs != null && nowMs - lastLoggedMs < DISCOVERED_PERIPHERAL_LOG_INTERVAL_MS) {
+            return false;
+        }
+        lastLoggedMsByAddress.put(peripheralAddress, nowMs);
+        return true;
     }
 
     private static <C> List<C> sparseArrayToList(SparseArray<C> sparseArray) {
