@@ -97,8 +97,13 @@ publishing {
     }
 }
 
+// The JaCoCo agent must be able to parse every class the unit-test JVM loads: the
+// :messages classes (Java 14 bytecode) and the JDK's own runtime-generated classes,
+// which carry the class file version of whatever JDK Gradle runs on. Unsupported
+// classes are silently left uninstrumented. 0.8.16 officially supports up to Java 27.
+// AGP's coverage report task (androidJacocoAnt) also follows this version.
 jacoco {
-    toolVersion = "0.8.4"
+    toolVersion = "0.8.16"
 }
 
 tasks.withType(Test) {
