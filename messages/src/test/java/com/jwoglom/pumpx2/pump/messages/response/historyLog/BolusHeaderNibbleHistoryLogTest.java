@@ -115,8 +115,8 @@ public class BolusHeaderNibbleHistoryLogTest {
     public void testHighNibbleRecordsDispatchToTheCorrectClass() throws DecoderException {
         assertEquals(HIGH_NIBBLE, HistoryLogParser.parse(Hex.decodeHex(B1_MSG1)).getHeaderHighNibble());
 
-        // The typeId the dispatcher looks up must already be the real opCode, so that these
-        // records resolve on the first attempt rather than by falling through the retry ladder.
+        // The typeId the dispatcher looks up must already be the real opCode: parse has no
+        // fallback, so a wrong typeId here would come back as UnknownHistoryLog.
         assertEquals(64, HistoryLogParser.typeIdOf(Hex.decodeHex(B1_MSG1)));
         assertEquals(65, HistoryLogParser.typeIdOf(Hex.decodeHex(B1_MSG2)));
         assertEquals(66, HistoryLogParser.typeIdOf(Hex.decodeHex(B1_MSG3)));
