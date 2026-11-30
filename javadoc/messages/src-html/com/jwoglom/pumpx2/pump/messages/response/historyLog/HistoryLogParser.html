@@ -242,60 +242,56 @@
 <span class="source-line-no">225</span><span id="line-225">     * reads these two bytes little endian and masks with 4095 before resolving the log type.</span>
 <span class="source-line-no">226</span><span id="line-226">     *</span>
 <span class="source-line-no">227</span><span id="line-227">     * &lt;p&gt;Without the mask, a record carrying a nonzero high nibble produces an inflated typeId</span>
-<span class="source-line-no">228</span><span id="line-228">     * (opCode 55 with a nibble of 1 reads as 4151), misses {@link #LOG_MESSAGE_IDS}, and is only</span>
-<span class="source-line-no">229</span><span id="line-229">     * recovered by the retry ladder in {@link #parse}, which logs a warning for every such record.</span>
-<span class="source-line-no">230</span><span id="line-230">     * The masking also corrects dispatch for typeIds of 128-255, which the previous signed-byte</span>
-<span class="source-line-no">231</span><span id="line-231">     * arithmetic resolved to typeId+256.</span>
-<span class="source-line-no">232</span><span id="line-232">     */</span>
-<span class="source-line-no">233</span><span id="line-233">    public static int typeIdOf(byte[] rawStream) {</span>
-<span class="source-line-no">234</span><span id="line-234">        return Bytes.readShort(rawStream, 0) &amp; 4095;</span>
-<span class="source-line-no">235</span><span id="line-235">    }</span>
-<span class="source-line-no">236</span><span id="line-236"></span>
-<span class="source-line-no">237</span><span id="line-237">    public static HistoryLog parse(byte[] rawStream) {</span>
-<span class="source-line-no">238</span><span id="line-238">        int typeId = typeIdOf(rawStream);</span>
-<span class="source-line-no">239</span><span id="line-239">        HistoryLog ret = parseWithTypeId(rawStream, typeId);</span>
-<span class="source-line-no">240</span><span id="line-240">        if (ret instanceof UnknownHistoryLog) {</span>
-<span class="source-line-no">241</span><span id="line-241">            L.w(TAG, "retry1 HistoryLog parse on typeId " + typeId + " =&gt; " + ((byte) typeId));</span>
-<span class="source-line-no">242</span><span id="line-242">            HistoryLog two = parseWithTypeId(rawStream, (byte) typeId);</span>
-<span class="source-line-no">243</span><span id="line-243">            if (!(two instanceof UnknownHistoryLog)) {</span>
-<span class="source-line-no">244</span><span id="line-244">                return two;</span>
-<span class="source-line-no">245</span><span id="line-245">            }</span>
-<span class="source-line-no">246</span><span id="line-246">            if ((byte) typeId &lt; 0) {</span>
-<span class="source-line-no">247</span><span id="line-247">                L.w(TAG, "retry2 HistoryLog parse on typeId " + ((byte) typeId) + " =&gt; " + (((byte) typeId) + 512));</span>
-<span class="source-line-no">248</span><span id="line-248">                HistoryLog three = parseWithTypeId(rawStream, (((byte) typeId) + 512));</span>
-<span class="source-line-no">249</span><span id="line-249">                if (!(three instanceof UnknownHistoryLog)) {</span>
-<span class="source-line-no">250</span><span id="line-250">                    return three;</span>
-<span class="source-line-no">251</span><span id="line-251">                }</span>
-<span class="source-line-no">252</span><span id="line-252">            }</span>
-<span class="source-line-no">253</span><span id="line-253">        }</span>
-<span class="source-line-no">254</span><span id="line-254">        return ret;</span>
-<span class="source-line-no">255</span><span id="line-255">    }</span>
-<span class="source-line-no">256</span><span id="line-256"></span>
-<span class="source-line-no">257</span><span id="line-257">    private static HistoryLog parseWithTypeId(byte[] rawStream, int typeId) {</span>
-<span class="source-line-no">258</span><span id="line-258">        HistoryLog historyLog = null;</span>
-<span class="source-line-no">259</span><span id="line-259">        if (!LOG_MESSAGE_IDS.containsKey(typeId)) {</span>
-<span class="source-line-no">260</span><span id="line-260">            L.t(TAG, "unknown HistoryLog typeId "+typeId+": "+ Hex.encodeHexString(rawStream));</span>
-<span class="source-line-no">261</span><span id="line-261">            historyLog = new UnknownHistoryLog();</span>
-<span class="source-line-no">262</span><span id="line-262">            historyLog.parse(rawStream);</span>
-<span class="source-line-no">263</span><span id="line-263">            L.i(TAG, String.format("PARSED-EMBEDDED-HISTORY-LOG(typeId=%-3d, UNKNOWN): %s", typeId, Hex.encodeHexString(rawStream)));</span>
-<span class="source-line-no">264</span><span id="line-264">            return historyLog;</span>
-<span class="source-line-no">265</span><span id="line-265">        }</span>
-<span class="source-line-no">266</span><span id="line-266"></span>
-<span class="source-line-no">267</span><span id="line-267">        try {</span>
-<span class="source-line-no">268</span><span id="line-268">            historyLog = LOG_MESSAGE_IDS.get(typeId).newInstance();</span>
-<span class="source-line-no">269</span><span id="line-269">        } catch (IllegalAccessException|InstantiationException e) {</span>
-<span class="source-line-no">270</span><span id="line-270">            L.e(TAG, "could not instantiate "+typeId, e);</span>
-<span class="source-line-no">271</span><span id="line-271">            e.printStackTrace();</span>
-<span class="source-line-no">272</span><span id="line-272">            return null;</span>
-<span class="source-line-no">273</span><span id="line-273">        }</span>
-<span class="source-line-no">274</span><span id="line-274"></span>
-<span class="source-line-no">275</span><span id="line-275">        String name = MessageHelpers.lastTwoParts(historyLog.getClass().getName());</span>
-<span class="source-line-no">276</span><span id="line-276">        L.t(TAG, "found matching "+name+" HistoryLog typeId "+typeId+": "+ Hex.encodeHexString(rawStream));</span>
-<span class="source-line-no">277</span><span id="line-277">        historyLog.parse(rawStream);</span>
-<span class="source-line-no">278</span><span id="line-278">        L.i(TAG, String.format("PARSED-EMBEDDED-HISTORY-LOG(typeId=%-3d, %s): %s", typeId, name, historyLog.toString()));</span>
-<span class="source-line-no">279</span><span id="line-279">        return historyLog;</span>
-<span class="source-line-no">280</span><span id="line-280">    }</span>
-<span class="source-line-no">281</span><span id="line-281">}</span>
+<span class="source-line-no">228</span><span id="line-228">     * (opCode 55 with a nibble of 1 reads as 4151) and misses {@link #LOG_MESSAGE_IDS}. The</span>
+<span class="source-line-no">229</span><span id="line-229">     * masking also corrects dispatch for typeIds of 128-255, which the previous signed-byte</span>
+<span class="source-line-no">230</span><span id="line-230">     * arithmetic resolved to typeId+256.</span>
+<span class="source-line-no">231</span><span id="line-231">     */</span>
+<span class="source-line-no">232</span><span id="line-232">    public static int typeIdOf(byte[] rawStream) {</span>
+<span class="source-line-no">233</span><span id="line-233">        return Bytes.readShort(rawStream, 0) &amp; 4095;</span>
+<span class="source-line-no">234</span><span id="line-234">    }</span>
+<span class="source-line-no">235</span><span id="line-235"></span>
+<span class="source-line-no">236</span><span id="line-236">    /**</span>
+<span class="source-line-no">237</span><span id="line-237">     * Parses a raw 26-byte history log into the class registered for its typeId</span>
+<span class="source-line-no">238</span><span id="line-238">     * ({@link #typeIdOf}), or into an {@link UnknownHistoryLog} when no class is registered for it.</span>
+<span class="source-line-no">239</span><span id="line-239">     *</span>
+<span class="source-line-no">240</span><span id="line-240">     * &lt;p&gt;An unregistered typeId is never retried under a different id. This method used to retry</span>
+<span class="source-line-no">241</span><span id="line-241">     * with {@code (byte) typeId} and then {@code (byte) typeId + 512}, a workaround from before</span>
+<span class="source-line-no">242</span><span id="line-242">     * {@link #typeIdOf} masked the header correctly. Once the mask was in place no registered log</span>
+<span class="source-line-no">243</span><span id="line-243">     * needed the retry, and it made real but unparsed typeIds decode as unrelated logs: typeId 264</span>
+<span class="source-line-no">244</span><span id="line-244">     * came back as {@link AlarmAckHistoryLog} (opCode 8), 311 as {@link BolusActivatedHistoryLog}</span>
+<span class="source-line-no">245</span><span id="line-245">     * (55), 304 as {@link CarbEnteredHistoryLog} (48), 262 as {@link MalfunctionHistoryLog} (6),</span>
+<span class="source-line-no">246</span><span id="line-246">     * and so on for 19 typeIds seen in captures, each with fields read from a layout that is not</span>
+<span class="source-line-no">247</span><span id="line-247">     * its own.</span>
+<span class="source-line-no">248</span><span id="line-248">     */</span>
+<span class="source-line-no">249</span><span id="line-249">    public static HistoryLog parse(byte[] rawStream) {</span>
+<span class="source-line-no">250</span><span id="line-250">        return parseWithTypeId(rawStream, typeIdOf(rawStream));</span>
+<span class="source-line-no">251</span><span id="line-251">    }</span>
+<span class="source-line-no">252</span><span id="line-252"></span>
+<span class="source-line-no">253</span><span id="line-253">    private static HistoryLog parseWithTypeId(byte[] rawStream, int typeId) {</span>
+<span class="source-line-no">254</span><span id="line-254">        HistoryLog historyLog = null;</span>
+<span class="source-line-no">255</span><span id="line-255">        if (!LOG_MESSAGE_IDS.containsKey(typeId)) {</span>
+<span class="source-line-no">256</span><span id="line-256">            L.t(TAG, "unknown HistoryLog typeId "+typeId+": "+ Hex.encodeHexString(rawStream));</span>
+<span class="source-line-no">257</span><span id="line-257">            historyLog = new UnknownHistoryLog();</span>
+<span class="source-line-no">258</span><span id="line-258">            historyLog.parse(rawStream);</span>
+<span class="source-line-no">259</span><span id="line-259">            L.i(TAG, String.format("PARSED-EMBEDDED-HISTORY-LOG(typeId=%-3d, UNKNOWN): %s", typeId, Hex.encodeHexString(rawStream)));</span>
+<span class="source-line-no">260</span><span id="line-260">            return historyLog;</span>
+<span class="source-line-no">261</span><span id="line-261">        }</span>
+<span class="source-line-no">262</span><span id="line-262"></span>
+<span class="source-line-no">263</span><span id="line-263">        try {</span>
+<span class="source-line-no">264</span><span id="line-264">            historyLog = LOG_MESSAGE_IDS.get(typeId).newInstance();</span>
+<span class="source-line-no">265</span><span id="line-265">        } catch (IllegalAccessException|InstantiationException e) {</span>
+<span class="source-line-no">266</span><span id="line-266">            L.e(TAG, "could not instantiate "+typeId, e);</span>
+<span class="source-line-no">267</span><span id="line-267">            e.printStackTrace();</span>
+<span class="source-line-no">268</span><span id="line-268">            return null;</span>
+<span class="source-line-no">269</span><span id="line-269">        }</span>
+<span class="source-line-no">270</span><span id="line-270"></span>
+<span class="source-line-no">271</span><span id="line-271">        String name = MessageHelpers.lastTwoParts(historyLog.getClass().getName());</span>
+<span class="source-line-no">272</span><span id="line-272">        L.t(TAG, "found matching "+name+" HistoryLog typeId "+typeId+": "+ Hex.encodeHexString(rawStream));</span>
+<span class="source-line-no">273</span><span id="line-273">        historyLog.parse(rawStream);</span>
+<span class="source-line-no">274</span><span id="line-274">        L.i(TAG, String.format("PARSED-EMBEDDED-HISTORY-LOG(typeId=%-3d, %s): %s", typeId, name, historyLog.toString()));</span>
+<span class="source-line-no">275</span><span id="line-275">        return historyLog;</span>
+<span class="source-line-no">276</span><span id="line-276">    }</span>
+<span class="source-line-no">277</span><span id="line-277">}</span>
 
 
 
