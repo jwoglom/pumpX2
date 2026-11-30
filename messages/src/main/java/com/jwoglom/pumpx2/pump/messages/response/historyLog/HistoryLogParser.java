@@ -225,33 +225,29 @@ public class HistoryLogParser {
      * reads these two bytes little endian and masks with 4095 before resolving the log type.
      *
      * <p>Without the mask, a record carrying a nonzero high nibble produces an inflated typeId
-     * (opCode 55 with a nibble of 1 reads as 4151), misses {@link #LOG_MESSAGE_IDS}, and is only
-     * recovered by the retry ladder in {@link #parse}, which logs a warning for every such record.
-     * The masking also corrects dispatch for typeIds of 128-255, which the previous signed-byte
+     * (opCode 55 with a nibble of 1 reads as 4151) and misses {@link #LOG_MESSAGE_IDS}. The
+     * masking also corrects dispatch for typeIds of 128-255, which the previous signed-byte
      * arithmetic resolved to typeId+256.
      */
     public static int typeIdOf(byte[] rawStream) {
         return Bytes.readShort(rawStream, 0) & 4095;
     }
 
+    /**
+     * Parses a raw 26-byte history log into the class registered for its typeId
+     * ({@link #typeIdOf}), or into an {@link UnknownHistoryLog} when no class is registered for it.
+     *
+     * <p>An unregistered typeId is never retried under a different id. This method used to retry
+     * with {@code (byte) typeId} and then {@code (byte) typeId + 512}, a workaround from before
+     * {@link #typeIdOf} masked the header correctly. Once the mask was in place no registered log
+     * needed the retry, and it made real but unparsed typeIds decode as unrelated logs: typeId 264
+     * came back as {@link AlarmAckHistoryLog} (opCode 8), 311 as {@link BolusActivatedHistoryLog}
+     * (55), 304 as {@link CarbEnteredHistoryLog} (48), 262 as {@link MalfunctionHistoryLog} (6),
+     * and so on for 19 typeIds seen in captures, each with fields read from a layout that is not
+     * its own.
+     */
     public static HistoryLog parse(byte[] rawStream) {
-        int typeId = typeIdOf(rawStream);
-        HistoryLog ret = parseWithTypeId(rawStream, typeId);
-        if (ret instanceof UnknownHistoryLog) {
-            L.w(TAG, "retry1 HistoryLog parse on typeId " + typeId + " => " + ((byte) typeId));
-            HistoryLog two = parseWithTypeId(rawStream, (byte) typeId);
-            if (!(two instanceof UnknownHistoryLog)) {
-                return two;
-            }
-            if ((byte) typeId < 0) {
-                L.w(TAG, "retry2 HistoryLog parse on typeId " + ((byte) typeId) + " => " + (((byte) typeId) + 512));
-                HistoryLog three = parseWithTypeId(rawStream, (((byte) typeId) + 512));
-                if (!(three instanceof UnknownHistoryLog)) {
-                    return three;
-                }
-            }
-        }
-        return ret;
+        return parseWithTypeId(rawStream, typeIdOf(rawStream));
     }
 
     private static HistoryLog parseWithTypeId(byte[] rawStream, int typeId) {
