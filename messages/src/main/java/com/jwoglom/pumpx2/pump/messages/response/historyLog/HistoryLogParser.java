@@ -196,7 +196,20 @@ public class HistoryLogParser {
         AntDailyStatus2HistoryLog.class,
         TempAdjustmentCompletedHistoryLog.class,
         TempAdjustmentActivatedHistoryLog.class,
-        AntSleepEatSchedSettingChangeHistoryLog.class
+        AntSleepEatSchedSettingChangeHistoryLog.class,
+        SoftwareUpdateCancelTransferHistoryLog.class,
+        SoftwareUpdateInitializedHistoryLog.class,
+        SoftwareUpdateBinaryStartedHistoryLog.class,
+        SoftwareUpdateStartSliceHistoryLog.class,
+        SoftwareUpdateSliceCrcErrorHistoryLog.class,
+        SoftwareUpdateBinaryVerifiedHistoryLog.class,
+        SoftwareUpdateBinaryVerifiedPart2HistoryLog.class,
+        SoftwareUpdateBinaryDigestHistoryLog.class,
+        SoftwareUpdateBinaryDigestPart2HistoryLog.class,
+        SoftwareUpdateConfirmedHistoryLog.class,
+        SoftwareUpdateBeginHistoryLog.class,
+        SoftwareUpdateBootCheckHistoryLog.class,
+        SoftwareUpdateAcknowledgedHistoryLog.class
         // MESSAGES_END
     );
 
