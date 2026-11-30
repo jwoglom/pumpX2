@@ -29,6 +29,9 @@ import com.jwoglom.pumpx2.pump.messages.helpers.Bytes;
 import com.jwoglom.pumpx2.pump.messages.response.currentStatus.TimeSinceResetResponse;
 import com.jwoglom.pumpx2.pump.messages.response.historyLog.HistoryLog;
 import com.jwoglom.pumpx2.pump.messages.response.historyLog.HistoryLogParser;
+import com.jwoglom.pumpx2.pump.messages.tdu.LastSoftwareUpdateStatus;
+import com.jwoglom.pumpx2.pump.messages.tdu.TduCommand;
+import com.jwoglom.pumpx2.pump.messages.tdu.TduControlPointMessage;
 import com.jwoglom.pumpx2.shared.L;
 
 import org.apache.commons.codec.DecoderException;
@@ -79,7 +82,7 @@ public class Main {
     // serve runs these in-process; the rest read stdin or files, or would nest a server.
     private static final Set<String> SERVABLE_COMMANDS = new HashSet<>(Arrays.asList(
             "opcode", "listallcommands", "listcontrolstream", "listhistorylogs", "parse", "guesscargo", "read", "write", "historylog",
-            "encode", "hkdf", "hmac-sha256"));
+            "tdu", "encode", "hkdf", "hmac-sha256"));
 
     public static void main(String[] args) throws DecoderException, IOException {
         if (args.length == 0) {
@@ -192,6 +195,9 @@ public class Main {
                 for (String line : lines) {
                     System.out.println(parseHistoryLog(line));
                 }
+                break;
+            case "tdu":
+                System.out.println(parseTduControlPoint(args[1]));
                 break;
             case "json":
                 System.err.println("Waiting for stdin...");
@@ -996,6 +1002,18 @@ public class Main {
         String type = message.getClass().getName().replace("com.jwoglom.pumpx2.pump.messages.", "");
         int typeId = message.typeId();
         return typeId+"\t"+type+"\t"+rawHex+"\t"+message;
+    }
+
+    /**
+     * Decodes one message from the TDU (software update) control point, which has no packet
+     * header: {@code [opCode][txId][len][payload][signature][CRC16]}. Decode only.
+     */
+    public static String parseTduControlPoint(String rawHex) throws DecoderException {
+        TduControlPointMessage message = TduControlPointMessage.parse(Hex.decodeHex(rawHex));
+        if (message.getCommand() == TduCommand.GET_LAST_SOFTWARE_UPDATE_STATUS && message.isResponse()) {
+            return message + "\t" + LastSoftwareUpdateStatus.parse(message);
+        }
+        return message.toString();
     }
 
     /**
