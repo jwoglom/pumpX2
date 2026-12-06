@@ -87,24 +87,25 @@
 <span class="source-line-no">070</span><span id="line-70">    }</span>
 <span class="source-line-no">071</span><span id="line-71"></span>
 <span class="source-line-no">072</span><span id="line-72">    public void parse(byte[] raw) {</span>
-<span class="source-line-no">073</span><span id="line-73">        this.cargo = raw;</span>
-<span class="source-line-no">074</span><span id="line-74">        if (raw.length &gt;= 1) this.glucoseUOM = raw[0];</span>
-<span class="source-line-no">075</span><span id="line-75">        if (raw.length &gt;= 2) this.languageSelected = raw[1];</span>
-<span class="source-line-no">076</span><span id="line-76">        if (raw.length &gt;= 3) this.regionSetting = raw[2];</span>
-<span class="source-line-no">077</span><span id="line-77">    }</span>
-<span class="source-line-no">078</span><span id="line-78"></span>
-<span class="source-line-no">079</span><span id="line-79">    public int getGlucoseUOM() {</span>
-<span class="source-line-no">080</span><span id="line-80">        return glucoseUOM;</span>
-<span class="source-line-no">081</span><span id="line-81">    }</span>
-<span class="source-line-no">082</span><span id="line-82"></span>
-<span class="source-line-no">083</span><span id="line-83">    public int getLanguageSelected() {</span>
-<span class="source-line-no">084</span><span id="line-84">        return languageSelected;</span>
-<span class="source-line-no">085</span><span id="line-85">    }</span>
-<span class="source-line-no">086</span><span id="line-86"></span>
-<span class="source-line-no">087</span><span id="line-87">    public int getRegionSetting() {</span>
-<span class="source-line-no">088</span><span id="line-88">        return regionSetting;</span>
-<span class="source-line-no">089</span><span id="line-89">    }</span>
-<span class="source-line-no">090</span><span id="line-90">}</span>
+<span class="source-line-no">073</span><span id="line-73">        raw = removeSignedRequestHmacBytes(raw);</span>
+<span class="source-line-no">074</span><span id="line-74">        this.cargo = raw;</span>
+<span class="source-line-no">075</span><span id="line-75">        if (raw.length &gt;= 1) this.glucoseUOM = raw[0];</span>
+<span class="source-line-no">076</span><span id="line-76">        if (raw.length &gt;= 2) this.languageSelected = raw[1];</span>
+<span class="source-line-no">077</span><span id="line-77">        if (raw.length &gt;= 3) this.regionSetting = raw[2];</span>
+<span class="source-line-no">078</span><span id="line-78">    }</span>
+<span class="source-line-no">079</span><span id="line-79"></span>
+<span class="source-line-no">080</span><span id="line-80">    public int getGlucoseUOM() {</span>
+<span class="source-line-no">081</span><span id="line-81">        return glucoseUOM;</span>
+<span class="source-line-no">082</span><span id="line-82">    }</span>
+<span class="source-line-no">083</span><span id="line-83"></span>
+<span class="source-line-no">084</span><span id="line-84">    public int getLanguageSelected() {</span>
+<span class="source-line-no">085</span><span id="line-85">        return languageSelected;</span>
+<span class="source-line-no">086</span><span id="line-86">    }</span>
+<span class="source-line-no">087</span><span id="line-87"></span>
+<span class="source-line-no">088</span><span id="line-88">    public int getRegionSetting() {</span>
+<span class="source-line-no">089</span><span id="line-89">        return regionSetting;</span>
+<span class="source-line-no">090</span><span id="line-90">    }</span>
+<span class="source-line-no">091</span><span id="line-91">}</span>
 
 
 

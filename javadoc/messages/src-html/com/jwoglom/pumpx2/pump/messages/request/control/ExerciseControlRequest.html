@@ -86,19 +86,20 @@
 <span class="source-line-no">069</span><span id="line-69">    }</span>
 <span class="source-line-no">070</span><span id="line-70"></span>
 <span class="source-line-no">071</span><span id="line-71">    public void parse(byte[] raw) {</span>
-<span class="source-line-no">072</span><span id="line-72">        this.cargo = raw;</span>
-<span class="source-line-no">073</span><span id="line-73">        if (raw.length &gt;= 1) this.requestType = raw[0];</span>
-<span class="source-line-no">074</span><span id="line-74">        if (raw.length &gt;= 2) this.choiceType = raw[1];</span>
-<span class="source-line-no">075</span><span id="line-75">    }</span>
-<span class="source-line-no">076</span><span id="line-76"></span>
-<span class="source-line-no">077</span><span id="line-77">    public int getRequestType() {</span>
-<span class="source-line-no">078</span><span id="line-78">        return requestType;</span>
-<span class="source-line-no">079</span><span id="line-79">    }</span>
-<span class="source-line-no">080</span><span id="line-80"></span>
-<span class="source-line-no">081</span><span id="line-81">    public int getChoiceType() {</span>
-<span class="source-line-no">082</span><span id="line-82">        return choiceType;</span>
-<span class="source-line-no">083</span><span id="line-83">    }</span>
-<span class="source-line-no">084</span><span id="line-84">}</span>
+<span class="source-line-no">072</span><span id="line-72">        raw = removeSignedRequestHmacBytes(raw);</span>
+<span class="source-line-no">073</span><span id="line-73">        this.cargo = raw;</span>
+<span class="source-line-no">074</span><span id="line-74">        if (raw.length &gt;= 1) this.requestType = raw[0];</span>
+<span class="source-line-no">075</span><span id="line-75">        if (raw.length &gt;= 2) this.choiceType = raw[1];</span>
+<span class="source-line-no">076</span><span id="line-76">    }</span>
+<span class="source-line-no">077</span><span id="line-77"></span>
+<span class="source-line-no">078</span><span id="line-78">    public int getRequestType() {</span>
+<span class="source-line-no">079</span><span id="line-79">        return requestType;</span>
+<span class="source-line-no">080</span><span id="line-80">    }</span>
+<span class="source-line-no">081</span><span id="line-81"></span>
+<span class="source-line-no">082</span><span id="line-82">    public int getChoiceType() {</span>
+<span class="source-line-no">083</span><span id="line-83">        return choiceType;</span>
+<span class="source-line-no">084</span><span id="line-84">    }</span>
+<span class="source-line-no">085</span><span id="line-85">}</span>
 
 
 
