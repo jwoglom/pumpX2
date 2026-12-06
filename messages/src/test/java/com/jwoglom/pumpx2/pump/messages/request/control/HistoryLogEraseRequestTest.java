@@ -1,0 +1,35 @@
+package com.jwoglom.pumpx2.pump.messages.request.control;
+
+import static com.jwoglom.pumpx2.pump.messages.MessageTester.assertHexEquals;
+import static com.jwoglom.pumpx2.pump.messages.MessageTester.initPumpState;
+import static org.junit.Assert.assertEquals;
+
+import com.jwoglom.pumpx2.pump.messages.MessageTester;
+import com.jwoglom.pumpx2.pump.messages.PacketArrayList;
+import com.jwoglom.pumpx2.pump.messages.bluetooth.CharacteristicUUID;
+import com.jwoglom.pumpx2.pump.messages.bluetooth.TronMessageWrapper;
+import com.jwoglom.pumpx2.shared.Hex;
+
+import org.junit.Test;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class HistoryLogEraseRequestTest {
+    // No capture yet: this round-trips a signed request through the packetizer and parser.
+    @Test
+    public void testHistoryLogEraseRequest_signedRoundTrip() {
+        initPumpState(PacketArrayList.IGNORE_INVALID_HMAC, 0L);
+
+        HistoryLogEraseRequest expected = new HistoryLogEraseRequest();
+        TronMessageWrapper tron = new TronMessageWrapper(expected, (byte) 10);
+        List<String> packets = tron.packets().stream()
+                .map(p -> Hex.encodeHexString(p.build()))
+                .collect(Collectors.toList());
+
+        HistoryLogEraseRequest parsed = (HistoryLogEraseRequest) MessageTester.testMultiplePackets(
+                packets, 10, CharacteristicUUID.CONTROL_CHARACTERISTICS, expected);
+
+        assertHexEquals(expected.getCargo(), parsed.getCargo());
+    }
+}
