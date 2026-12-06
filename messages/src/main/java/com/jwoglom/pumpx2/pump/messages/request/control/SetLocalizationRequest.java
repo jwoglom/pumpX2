@@ -44,6 +44,7 @@ public class SetLocalizationRequest extends Message {
     }
 
     public void parse(byte[] raw) {
+        raw = removeSignedRequestHmacBytes(raw);
         this.cargo = raw;
         if (raw.length >= 1) this.glucoseUOM = raw[0];
         if (raw.length >= 2) this.languageSelected = raw[1];

@@ -29,6 +29,7 @@ public class HistoryLogEraseRequest extends Message {
     }
 
     public void parse(byte[] raw) {
+        raw = removeSignedRequestHmacBytes(raw);
         this.cargo = raw;
     }
 }

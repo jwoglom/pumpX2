@@ -44,6 +44,7 @@ public class ExerciseControlRequest extends Message {
     }
 
     public void parse(byte[] raw) {
+        raw = removeSignedRequestHmacBytes(raw);
         this.cargo = raw;
         if (raw.length >= 1) this.requestType = raw[0];
         if (raw.length >= 2) this.choiceType = raw[1];
