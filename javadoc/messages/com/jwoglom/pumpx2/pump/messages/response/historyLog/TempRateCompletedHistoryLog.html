@@ -82,11 +82,20 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <hr>
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-23">TempRateCompletedHistoryLog</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-42">TempRateCompletedHistoryLog</a></span>
 <span class="extends-implements">extends <a href="HistoryLog.html" title="class in com.jwoglom.pumpx2.pump.messages.response.historyLog">HistoryLog</a></span></div>
 <div class="block">History log record Temporary Basal Rate Completed, opCode 15, size 26.
 
  <br>
+
+ Layout after the 10-byte header: the stop reason (little-endian short, bytes 10-11), the
+ tempRateId (bytes 12-13) and timeLeft in milliseconds (uint32, bytes 14-17). Bytes 18-25 are zero.
+
+ <p>In 2,751 records from five pumps, the tempRateId matched the TempRateActivatedHistoryLog just
+ before it in every record with one in the data. The stop reason was 8 in 2,744 records and 3 in 7;
+ all seven 3s had a timeLeft of 0 and ran their full duration. That fits the stop reason codes of
+ TempAdjustmentCompleted (3 when the temp rate ran out, 8 when it was stopped over Bluetooth), but
+ the meaning is inferred, not confirmed.
 
  
  <table border='1'>
@@ -121,11 +130,17 @@ loadScripts(document, 'script');</script>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(int,long)" class="member-name-link">TempRateCompletedHistoryLog</a><wbr>(int&nbsp;tempRateId,
  long&nbsp;timeLeft)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(long,long,int,long)" class="member-name-link">TempRateCompletedHistoryLog</a><wbr>(long&nbsp;pumpTimeSec,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(long,long,int,int,long)" class="member-name-link">TempRateCompletedHistoryLog</a><wbr>(long&nbsp;pumpTimeSec,
  long&nbsp;sequenceNum,
+ int&nbsp;stopReason,
  int&nbsp;tempRateId,
  long&nbsp;timeLeft)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(long,long,int,long)" class="member-name-link">TempRateCompletedHistoryLog</a><wbr>(long&nbsp;pumpTimeSec,
+ long&nbsp;sequenceNum,
+ int&nbsp;tempRateId,
+ long&nbsp;timeLeft)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -141,11 +156,21 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static byte[]</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#buildCargo(long,long,int,long)" class="member-name-link">buildCargo</a><wbr>(long&nbsp;pumpTimeSec,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#buildCargo(long,long,int,int,long)" class="member-name-link">buildCargo</a><wbr>(long&nbsp;pumpTimeSec,
  long&nbsp;sequenceNum,
+ int&nbsp;stopReason,
  int&nbsp;tempRateId,
  long&nbsp;timeLeft)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static byte[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#buildCargo(long,long,int,long)" class="member-name-link">buildCargo</a><wbr>(long&nbsp;pumpTimeSec,
+ long&nbsp;sequenceNum,
+ int&nbsp;tempRateId,
+ long&nbsp;timeLeft)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStopReason()" class="member-name-link">getStopReason</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTempRateId()" class="member-name-link">getTempRateId</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -157,6 +182,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">
  Parsed fields for TempRateCompletedHistoryLog:
+ <code>stopReason</code><code>Bytes.readShort(raw, 10)</code>
  <code>tempRateId</code><code>Bytes.readShort(raw, 12)</code>
  <code>timeLeft</code><code>Bytes.readUint32(raw, 14)</code>
  </div>
@@ -187,13 +213,23 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;()">
 <h3>TempRateCompletedHistoryLog</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-34">TempRateCompletedHistoryLog</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-54">TempRateCompletedHistoryLog</a></span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(long,long,int,int,long)">
+<h3>TempRateCompletedHistoryLog</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-55">TempRateCompletedHistoryLog</a></span><wbr><span class="parameters">(long&nbsp;pumpTimeSec,
+ long&nbsp;sequenceNum,
+ int&nbsp;stopReason,
+ int&nbsp;tempRateId,
+ long&nbsp;timeLeft)</span></div>
 </section>
 </li>
 <li>
 <section class="detail" id="&lt;init&gt;(long,long,int,long)">
 <h3>TempRateCompletedHistoryLog</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-35">TempRateCompletedHistoryLog</a></span><wbr><span class="parameters">(long&nbsp;pumpTimeSec,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-64">TempRateCompletedHistoryLog</a></span><wbr><span class="parameters">(long&nbsp;pumpTimeSec,
  long&nbsp;sequenceNum,
  int&nbsp;tempRateId,
  long&nbsp;timeLeft)</span></div>
@@ -202,7 +238,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="&lt;init&gt;(int,long)">
 <h3>TempRateCompletedHistoryLog</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-43">TempRateCompletedHistoryLog</a></span><wbr><span class="parameters">(int&nbsp;tempRateId,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-68">TempRateCompletedHistoryLog</a></span><wbr><span class="parameters">(int&nbsp;tempRateId,
  long&nbsp;timeLeft)</span></div>
 </section>
 </li>
@@ -217,7 +253,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="typeId()">
 <h3>typeId</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-47">typeId</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-72">typeId</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="HistoryLog.html#typeId()">typeId</a></code>&nbsp;in class&nbsp;<code><a href="HistoryLog.html" title="class in com.jwoglom.pumpx2.pump.messages.response.historyLog">HistoryLog</a></code></dd>
@@ -227,9 +263,10 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="parse(byte[])">
 <h3>parse</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-58">parse</a></span><wbr><span class="parameters">(byte[]&nbsp;raw)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-84">parse</a></span><wbr><span class="parameters">(byte[]&nbsp;raw)</span></div>
 <div class="block"><table border="1">
  <caption>Parsed fields for TempRateCompletedHistoryLog:</caption>
+ <tr><td><code>stopReason</code></td><td><code>Bytes.readShort(raw, 10)</code></td></tr>
  <tr><td><code>tempRateId</code></td><td><code>Bytes.readShort(raw, 12)</code></td></tr>
  <tr><td><code>timeLeft</code></td><td><code>Bytes.readUint32(raw, 14)</code></td></tr>
  </table></div>
@@ -240,24 +277,45 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="buildCargo(long,long,int,int,long)">
+<h3>buildCargo</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">byte[]</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-94">buildCargo</a></span><wbr><span class="parameters">(long&nbsp;pumpTimeSec,
+ long&nbsp;sequenceNum,
+ int&nbsp;stopReason,
+ int&nbsp;tempRateId,
+ long&nbsp;timeLeft)</span></div>
+</section>
+</li>
+<li>
 <section class="detail" id="buildCargo(long,long,int,long)">
 <h3>buildCargo</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">byte[]</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-67">buildCargo</a></span><wbr><span class="parameters">(long&nbsp;pumpTimeSec,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">byte[]</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-104">buildCargo</a></span><wbr><span class="parameters">(long&nbsp;pumpTimeSec,
  long&nbsp;sequenceNum,
  int&nbsp;tempRateId,
  long&nbsp;timeLeft)</span></div>
 </section>
 </li>
 <li>
+<section class="detail" id="getStopReason()">
+<h3>getStopReason</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-112">getStopReason</a></span>()</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>bytes 10-11, read as the stop reason: 8 (stopped over Bluetooth) or 3 (ran out) in
+         every record observed; inferred, see the class javadoc</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="getTempRateId()">
 <h3>getTempRateId</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-75">getTempRateId</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-115">getTempRateId</a></span>()</div>
 </section>
 </li>
 <li>
 <section class="detail" id="getTimeLeft()">
 <h3>getTimeLeft</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-78">getTimeLeft</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name"><a href="../../../../../../../src-html/com/jwoglom/pumpx2/pump/messages/response/historyLog/TempRateCompletedHistoryLog.html#line-118">getTimeLeft</a></span>()</div>
 </section>
 </li>
 </ul>

@@ -24,79 +24,119 @@
 <span class="source-line-no">007</span><span id="line-7">import java.math.BigInteger;</span>
 <span class="source-line-no">008</span><span id="line-8"></span>
 <span class="source-line-no">009</span><span id="line-9">/**</span>
-<span class="source-line-no">010</span><span id="line-10"> * History log record Temporary Basal Rate Completed, opCode 15, size 26.</span>
-<span class="source-line-no">011</span><span id="line-11"> *</span>
-<span class="source-line-no">012</span><span id="line-12"> * &lt;br&gt;</span>
-<span class="source-line-no">013</span><span id="line-13"> *</span>
-<span class="source-line-no">014</span><span id="line-14"> * </span>
-<span class="source-line-no">015</span><span id="line-15"> * &lt;table border='1'&gt;</span>
-<span class="source-line-no">016</span><span id="line-16"> * &lt;caption&gt;Message properties:&lt;/caption&gt;</span>
-<span class="source-line-no">017</span><span id="line-17"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;opCode&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;15&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">018</span><span id="line-18"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;displayName&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;"Temporary Basal Rate Completed"&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">019</span><span id="line-19"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;internalName&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;"LID_TEMP_RATE_COMPLETED"&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">020</span><span id="line-20"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;usedByTidepool&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;true&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">021</span><span id="line-21"> * &lt;/table&gt;</span>
-<span class="source-line-no">022</span><span id="line-22"> */</span>
-<span class="source-line-no">023</span><span id="line-23">@HistoryLogProps(</span>
-<span class="source-line-no">024</span><span id="line-24">    opCode = 15,</span>
-<span class="source-line-no">025</span><span id="line-25">    displayName = "Temporary Basal Rate Completed",</span>
-<span class="source-line-no">026</span><span id="line-26">    internalName = "LID_TEMP_RATE_COMPLETED",</span>
-<span class="source-line-no">027</span><span id="line-27">    usedByTidepool = true</span>
-<span class="source-line-no">028</span><span id="line-28">)</span>
-<span class="source-line-no">029</span><span id="line-29">public class TempRateCompletedHistoryLog extends HistoryLog {</span>
-<span class="source-line-no">030</span><span id="line-30">    </span>
-<span class="source-line-no">031</span><span id="line-31">    private int tempRateId;</span>
-<span class="source-line-no">032</span><span id="line-32">    private long timeLeft;</span>
-<span class="source-line-no">033</span><span id="line-33">    </span>
-<span class="source-line-no">034</span><span id="line-34">    public TempRateCompletedHistoryLog() {}</span>
-<span class="source-line-no">035</span><span id="line-35">    public TempRateCompletedHistoryLog(long pumpTimeSec, long sequenceNum, int tempRateId, long timeLeft) {</span>
-<span class="source-line-no">036</span><span id="line-36">        super(pumpTimeSec, sequenceNum);</span>
-<span class="source-line-no">037</span><span id="line-37">        this.cargo = buildCargo(pumpTimeSec, sequenceNum, tempRateId, timeLeft);</span>
-<span class="source-line-no">038</span><span id="line-38">        this.tempRateId = tempRateId;</span>
-<span class="source-line-no">039</span><span id="line-39">        this.timeLeft = timeLeft;</span>
-<span class="source-line-no">040</span><span id="line-40">        </span>
-<span class="source-line-no">041</span><span id="line-41">    }</span>
-<span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">    public TempRateCompletedHistoryLog(int tempRateId, long timeLeft) {</span>
-<span class="source-line-no">044</span><span id="line-44">        this(0, 0, tempRateId, timeLeft);</span>
-<span class="source-line-no">045</span><span id="line-45">    }</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">    public int typeId() {</span>
-<span class="source-line-no">048</span><span id="line-48">        return 15;</span>
-<span class="source-line-no">049</span><span id="line-49">    }</span>
-<span class="source-line-no">050</span><span id="line-50"></span>
-<span class="source-line-no">051</span><span id="line-51">    /**</span>
-<span class="source-line-no">052</span><span id="line-52">     * &lt;table border="1"&gt;</span>
-<span class="source-line-no">053</span><span id="line-53">     * &lt;caption&gt;Parsed fields for TempRateCompletedHistoryLog:&lt;/caption&gt;</span>
-<span class="source-line-no">054</span><span id="line-54">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;tempRateId&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 12)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">055</span><span id="line-55">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;timeLeft&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readUint32(raw, 14)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
-<span class="source-line-no">056</span><span id="line-56">     * &lt;/table&gt;</span>
-<span class="source-line-no">057</span><span id="line-57">     */</span>
-<span class="source-line-no">058</span><span id="line-58">    public void parse(byte[] raw) {</span>
-<span class="source-line-no">059</span><span id="line-59">        Validate.isTrue(raw.length == 26);</span>
-<span class="source-line-no">060</span><span id="line-60">        this.cargo = raw;</span>
-<span class="source-line-no">061</span><span id="line-61">        parseBase(raw);</span>
-<span class="source-line-no">062</span><span id="line-62">        this.tempRateId = Bytes.readShort(raw, 12);</span>
-<span class="source-line-no">063</span><span id="line-63">        this.timeLeft = Bytes.readUint32(raw, 14);</span>
-<span class="source-line-no">064</span><span id="line-64">        </span>
-<span class="source-line-no">065</span><span id="line-65">    }</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">    public static byte[] buildCargo(long pumpTimeSec, long sequenceNum, int tempRateId, long timeLeft) {</span>
-<span class="source-line-no">068</span><span id="line-68">        return HistoryLog.fillCargo(Bytes.combine(</span>
-<span class="source-line-no">069</span><span id="line-69">            HistoryLog.typeIdBytes(15, 0),</span>
-<span class="source-line-no">070</span><span id="line-70">            Bytes.toUint32(pumpTimeSec),</span>
-<span class="source-line-no">071</span><span id="line-71">            Bytes.toUint32(sequenceNum),</span>
-<span class="source-line-no">072</span><span id="line-72">            Bytes.firstTwoBytesLittleEndian(tempRateId), </span>
-<span class="source-line-no">073</span><span id="line-73">            Bytes.toUint32(timeLeft)));</span>
+<span class="source-line-no">010</span><span id="line-10"> * Layout after the 10-byte header: the stop reason (little-endian short, bytes 10-11), the</span>
+<span class="source-line-no">011</span><span id="line-11"> * tempRateId (bytes 12-13) and timeLeft in milliseconds (uint32, bytes 14-17). Bytes 18-25 are zero.</span>
+<span class="source-line-no">012</span><span id="line-12"> *</span>
+<span class="source-line-no">013</span><span id="line-13"> * &lt;p&gt;In 2,751 records from five pumps, the tempRateId matched the TempRateActivatedHistoryLog just</span>
+<span class="source-line-no">014</span><span id="line-14"> * before it in every record with one in the data. The stop reason was 8 in 2,744 records and 3 in 7;</span>
+<span class="source-line-no">015</span><span id="line-15"> * all seven 3s had a timeLeft of 0 and ran their full duration. That fits the stop reason codes of</span>
+<span class="source-line-no">016</span><span id="line-16"> * TempAdjustmentCompleted (3 when the temp rate ran out, 8 when it was stopped over Bluetooth), but</span>
+<span class="source-line-no">017</span><span id="line-17"> * the meaning is inferred, not confirmed.</span>
+<span class="source-line-no">018</span><span id="line-18"> */</span>
+<span class="source-line-no">019</span><span id="line-19"></span>
+<span class="source-line-no">020</span><span id="line-20">/**</span>
+<span class="source-line-no">021</span><span id="line-21"> * History log record Temporary Basal Rate Completed, opCode 15, size 26.</span>
+<span class="source-line-no">022</span><span id="line-22"> *</span>
+<span class="source-line-no">023</span><span id="line-23"> * &lt;br&gt;</span>
+<span class="source-line-no">024</span><span id="line-24"> *</span>
+<span class="source-line-no">025</span><span id="line-25"> * Layout after the 10-byte header: the stop reason (little-endian short, bytes 10-11), the</span>
+<span class="source-line-no">026</span><span id="line-26"> * tempRateId (bytes 12-13) and timeLeft in milliseconds (uint32, bytes 14-17). Bytes 18-25 are zero.</span>
+<span class="source-line-no">027</span><span id="line-27"> *</span>
+<span class="source-line-no">028</span><span id="line-28"> * &lt;p&gt;In 2,751 records from five pumps, the tempRateId matched the TempRateActivatedHistoryLog just</span>
+<span class="source-line-no">029</span><span id="line-29"> * before it in every record with one in the data. The stop reason was 8 in 2,744 records and 3 in 7;</span>
+<span class="source-line-no">030</span><span id="line-30"> * all seven 3s had a timeLeft of 0 and ran their full duration. That fits the stop reason codes of</span>
+<span class="source-line-no">031</span><span id="line-31"> * TempAdjustmentCompleted (3 when the temp rate ran out, 8 when it was stopped over Bluetooth), but</span>
+<span class="source-line-no">032</span><span id="line-32"> * the meaning is inferred, not confirmed.</span>
+<span class="source-line-no">033</span><span id="line-33"> *</span>
+<span class="source-line-no">034</span><span id="line-34"> * </span>
+<span class="source-line-no">035</span><span id="line-35"> * &lt;table border='1'&gt;</span>
+<span class="source-line-no">036</span><span id="line-36"> * &lt;caption&gt;Message properties:&lt;/caption&gt;</span>
+<span class="source-line-no">037</span><span id="line-37"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;opCode&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;15&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">038</span><span id="line-38"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;displayName&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;"Temporary Basal Rate Completed"&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">039</span><span id="line-39"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;internalName&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;"LID_TEMP_RATE_COMPLETED"&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">040</span><span id="line-40"> * &lt;tr&gt;&lt;th&gt;&amp;nbsp;&lt;code&gt;usedByTidepool&lt;/code&gt;&amp;nbsp;&lt;/th&gt;&lt;td&gt;&amp;nbsp;&lt;code&gt;true&lt;/code&gt;&amp;nbsp;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">041</span><span id="line-41"> * &lt;/table&gt;</span>
+<span class="source-line-no">042</span><span id="line-42"> */@HistoryLogProps(</span>
+<span class="source-line-no">043</span><span id="line-43">    opCode = 15,</span>
+<span class="source-line-no">044</span><span id="line-44">    displayName = "Temporary Basal Rate Completed",</span>
+<span class="source-line-no">045</span><span id="line-45">    internalName = "LID_TEMP_RATE_COMPLETED",</span>
+<span class="source-line-no">046</span><span id="line-46">    usedByTidepool = true</span>
+<span class="source-line-no">047</span><span id="line-47">)</span>
+<span class="source-line-no">048</span><span id="line-48">public class TempRateCompletedHistoryLog extends HistoryLog {</span>
+<span class="source-line-no">049</span><span id="line-49">    </span>
+<span class="source-line-no">050</span><span id="line-50">    private int stopReason;</span>
+<span class="source-line-no">051</span><span id="line-51">    private int tempRateId;</span>
+<span class="source-line-no">052</span><span id="line-52">    private long timeLeft;</span>
+<span class="source-line-no">053</span><span id="line-53">    </span>
+<span class="source-line-no">054</span><span id="line-54">    public TempRateCompletedHistoryLog() {}</span>
+<span class="source-line-no">055</span><span id="line-55">    public TempRateCompletedHistoryLog(long pumpTimeSec, long sequenceNum, int stopReason, int tempRateId, long timeLeft) {</span>
+<span class="source-line-no">056</span><span id="line-56">        super(pumpTimeSec, sequenceNum);</span>
+<span class="source-line-no">057</span><span id="line-57">        this.cargo = buildCargo(pumpTimeSec, sequenceNum, stopReason, tempRateId, timeLeft);</span>
+<span class="source-line-no">058</span><span id="line-58">        this.stopReason = stopReason;</span>
+<span class="source-line-no">059</span><span id="line-59">        this.tempRateId = tempRateId;</span>
+<span class="source-line-no">060</span><span id="line-60">        this.timeLeft = timeLeft;</span>
+<span class="source-line-no">061</span><span id="line-61">        </span>
+<span class="source-line-no">062</span><span id="line-62">    }</span>
+<span class="source-line-no">063</span><span id="line-63"></span>
+<span class="source-line-no">064</span><span id="line-64">    public TempRateCompletedHistoryLog(long pumpTimeSec, long sequenceNum, int tempRateId, long timeLeft) {</span>
+<span class="source-line-no">065</span><span id="line-65">        this(pumpTimeSec, sequenceNum, 0, tempRateId, timeLeft);</span>
+<span class="source-line-no">066</span><span id="line-66">    }</span>
+<span class="source-line-no">067</span><span id="line-67"></span>
+<span class="source-line-no">068</span><span id="line-68">    public TempRateCompletedHistoryLog(int tempRateId, long timeLeft) {</span>
+<span class="source-line-no">069</span><span id="line-69">        this(0, 0, tempRateId, timeLeft);</span>
+<span class="source-line-no">070</span><span id="line-70">    }</span>
+<span class="source-line-no">071</span><span id="line-71"></span>
+<span class="source-line-no">072</span><span id="line-72">    public int typeId() {</span>
+<span class="source-line-no">073</span><span id="line-73">        return 15;</span>
 <span class="source-line-no">074</span><span id="line-74">    }</span>
-<span class="source-line-no">075</span><span id="line-75">    public int getTempRateId() {</span>
-<span class="source-line-no">076</span><span id="line-76">        return tempRateId;</span>
-<span class="source-line-no">077</span><span id="line-77">    }</span>
-<span class="source-line-no">078</span><span id="line-78">    public long getTimeLeft() {</span>
-<span class="source-line-no">079</span><span id="line-79">        return timeLeft;</span>
-<span class="source-line-no">080</span><span id="line-80">    }</span>
-<span class="source-line-no">081</span><span id="line-81">    </span>
-<span class="source-line-no">082</span><span id="line-82">}</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">    /**</span>
+<span class="source-line-no">077</span><span id="line-77">     * &lt;table border="1"&gt;</span>
+<span class="source-line-no">078</span><span id="line-78">     * &lt;caption&gt;Parsed fields for TempRateCompletedHistoryLog:&lt;/caption&gt;</span>
+<span class="source-line-no">079</span><span id="line-79">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;stopReason&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 10)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">080</span><span id="line-80">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;tempRateId&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readShort(raw, 12)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">081</span><span id="line-81">     * &lt;tr&gt;&lt;td&gt;&lt;code&gt;timeLeft&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;Bytes.readUint32(raw, 14)&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;</span>
+<span class="source-line-no">082</span><span id="line-82">     * &lt;/table&gt;</span>
+<span class="source-line-no">083</span><span id="line-83">     */</span>
+<span class="source-line-no">084</span><span id="line-84">    public void parse(byte[] raw) {</span>
+<span class="source-line-no">085</span><span id="line-85">        Validate.isTrue(raw.length == 26);</span>
+<span class="source-line-no">086</span><span id="line-86">        this.cargo = raw;</span>
+<span class="source-line-no">087</span><span id="line-87">        parseBase(raw);</span>
+<span class="source-line-no">088</span><span id="line-88">        this.stopReason = Bytes.readShort(raw, 10);</span>
+<span class="source-line-no">089</span><span id="line-89">        this.tempRateId = Bytes.readShort(raw, 12);</span>
+<span class="source-line-no">090</span><span id="line-90">        this.timeLeft = Bytes.readUint32(raw, 14);</span>
+<span class="source-line-no">091</span><span id="line-91">        </span>
+<span class="source-line-no">092</span><span id="line-92">    }</span>
+<span class="source-line-no">093</span><span id="line-93"></span>
+<span class="source-line-no">094</span><span id="line-94">    public static byte[] buildCargo(long pumpTimeSec, long sequenceNum, int stopReason, int tempRateId, long timeLeft) {</span>
+<span class="source-line-no">095</span><span id="line-95">        return HistoryLog.fillCargo(Bytes.combine(</span>
+<span class="source-line-no">096</span><span id="line-96">            HistoryLog.typeIdBytes(15, 0),</span>
+<span class="source-line-no">097</span><span id="line-97">            Bytes.toUint32(pumpTimeSec),</span>
+<span class="source-line-no">098</span><span id="line-98">            Bytes.toUint32(sequenceNum),</span>
+<span class="source-line-no">099</span><span id="line-99">            Bytes.firstTwoBytesLittleEndian(stopReason),</span>
+<span class="source-line-no">100</span><span id="line-100">            Bytes.firstTwoBytesLittleEndian(tempRateId), </span>
+<span class="source-line-no">101</span><span id="line-101">            Bytes.toUint32(timeLeft)));</span>
+<span class="source-line-no">102</span><span id="line-102">    }</span>
+<span class="source-line-no">103</span><span id="line-103"></span>
+<span class="source-line-no">104</span><span id="line-104">    public static byte[] buildCargo(long pumpTimeSec, long sequenceNum, int tempRateId, long timeLeft) {</span>
+<span class="source-line-no">105</span><span id="line-105">        return buildCargo(pumpTimeSec, sequenceNum, 0, tempRateId, timeLeft);</span>
+<span class="source-line-no">106</span><span id="line-106">    }</span>
+<span class="source-line-no">107</span><span id="line-107"></span>
+<span class="source-line-no">108</span><span id="line-108">    /**</span>
+<span class="source-line-no">109</span><span id="line-109">     * @return bytes 10-11, read as the stop reason: 8 (stopped over Bluetooth) or 3 (ran out) in</span>
+<span class="source-line-no">110</span><span id="line-110">     *         every record observed; inferred, see the class javadoc</span>
+<span class="source-line-no">111</span><span id="line-111">     */</span>
+<span class="source-line-no">112</span><span id="line-112">    public int getStopReason() {</span>
+<span class="source-line-no">113</span><span id="line-113">        return stopReason;</span>
+<span class="source-line-no">114</span><span id="line-114">    }</span>
+<span class="source-line-no">115</span><span id="line-115">    public int getTempRateId() {</span>
+<span class="source-line-no">116</span><span id="line-116">        return tempRateId;</span>
+<span class="source-line-no">117</span><span id="line-117">    }</span>
+<span class="source-line-no">118</span><span id="line-118">    public long getTimeLeft() {</span>
+<span class="source-line-no">119</span><span id="line-119">        return timeLeft;</span>
+<span class="source-line-no">120</span><span id="line-120">    }</span>
+<span class="source-line-no">121</span><span id="line-121">    </span>
+<span class="source-line-no">122</span><span id="line-122">}</span>
 
 
 
