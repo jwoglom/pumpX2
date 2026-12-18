@@ -223,9 +223,7 @@ public class IDPManager {
             if (profile.isPresent()) {
                 profile.get().processMessage(message);
             } else {
-                int activeSlot = profileStatusResponse.getActiveIdpSlotId();
-                int activeIdpId = profileStatusResponse.getIdpSlotIds().get(activeSlot);
-                boolean isActiveProfile = idpId == activeIdpId;
+                boolean isActiveProfile = idpId == profileStatusResponse.getActiveIdpSlotId();
                 int slotIndex = profileStatusResponse.getIdpSlotIds().indexOf(idpId);
                 profiles.add(new Profile((IDPSettingsResponse) message, isActiveProfile, slotIndex));
             }
@@ -256,9 +254,8 @@ public class IDPManager {
 
     public Profile getActiveProfile() {
         Validate.isTrue(isComplete());
-        int activeSlot = profileStatusResponse.getActiveIdpSlotId();
-        int activeIdpId = profileStatusResponse.getIdpSlotIds().get(activeSlot);
-        return getProfileWithIdpId(activeIdpId).orElseThrow();
+        // Slot 0 holds the active profile's id, not a position in the slot list.
+        return getProfileWithIdpId(profileStatusResponse.getActiveIdpSlotId()).orElseThrow();
     }
 
     public Optional<Profile> getProfileWithIdpId(int idpId) {
